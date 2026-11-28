@@ -1898,6 +1898,7 @@ body.gfs .rt-stage.playing .vpad{display:flex}
    direction glyphs show, and the game stays visible through them.
    A press answers with a brief brightening / widening bloom. */
 .vp-dpad{position:relative;display:grid;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(3,44px);gap:0;pointer-events:auto;touch-action:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;border-radius:50%}
+.vp-dpad::after{content:"";position:absolute;inset:-14px;border-radius:50%}
 .vp-dpad:before{content:"";position:absolute;inset:4px;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:radial-gradient(circle,rgba(255,255,255,.05) 0 62%,rgba(255,255,255,.02) 78%,transparent 92%);pointer-events:none}
 .vp-sp{background:transparent}
 .vp-c{background:transparent}
@@ -1914,7 +1915,7 @@ body.gfs .rt-stage.playing .vpad{display:flex}
    a little off the circle, so A and B never swap by accident.
    The wider gap + diagonal offset keeps the two aprons clear of
    each other. */
-.vp-abtn::after{content:"";position:absolute;inset:-14px;border-radius:50%}
+.vp-abtn::after{content:"";position:absolute;inset:-19px;border-radius:50%}
 .vp-a{width:72px;height:72px;font-size:21px;background:rgba(255,120,170,.08)}
 .vp-b{background:rgba(120,180,255,.08)}
 .vp-a.on,.vp-b.on{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.55);color:#fff;transform:scale(1.1)}
@@ -3392,7 +3393,7 @@ img{-webkit-user-drag:none}
           <div class="rt-ov-in">
             <img loading="lazy" decoding="async" class="kv-img" src="assets/kv_sky.webp" alt="スカイシューティング ― 音符ショットでドローンを迎撃する主人公" style="object-position:50% 42%">
             <p class="rt-ov-ttl">スカイシューティング</p>
-            <p class="rt-ov-tx">音符ショットでドローンを撃ち落とせ！<br>「🤝 合体」ボタンで相方と手をつないで合体 ― ショット強化！<br>合体中は「✋ はなす」ボタンでいつでも離れられる</p>
+            <p class="rt-ov-tx">音符ショットでドローンを撃ち落とせ！<br>ソロは1人で出撃 ― 🌐 2P協力では相方と手をつないで合体できる</p>
             <p class="rt-charlab">― 主人公を選ぶ ―</p>
             <div class="rt-chars" data-charsel></div>
             <button type="button" class="btn gold rt-start" id="tbStartBtn">▶ スタート</button>
@@ -3716,7 +3717,7 @@ img{-webkit-user-drag:none}
       <div class="sec-head"><h2>🧱 ブロック崩し</h2><p>ステージ制 ― ボトル＆グラスを割り尽くせ</p></div>
       <div class="rt-stage" id="bkStage">
         <div class="rt-hud"><span id="bkHudScore">SCORE 0</span><span id="bkHudStage">STAGE 1</span><span id="bkHudLife">❤️❤️❤️</span></div>
-        <canvas id="bkCanvas" width="480" height="640"></canvas>
+        <canvas id="bkCanvas" width="480" height="1040"></canvas>
         <div class="mg-confetti" id="bkConfetti"></div>
         <div class="bf-banner" id="bkBanner" hidden><div class="bf-bang">ステージクリア！</div><div class="bf-sub" id="bkBangSub"></div></div>
         <div class="rt-overlay" id="bkOverlay">
@@ -3787,7 +3788,7 @@ img{-webkit-user-drag:none}
           <span id="dgHudEnemy">👾 残り 0</span>
           <span id="dgHudLife">❤️❤️❤️</span>
         </div>
-        <canvas id="dgCanvas" width="480" height="760"></canvas>
+        <canvas id="dgCanvas" width="480" height="1040"></canvas>
         <div class="mg-confetti" id="dgConfetti"></div>
         <div class="bf-banner" id="dgBanner" hidden>
           <div class="bf-bang">ステージクリア！</div>
@@ -3830,7 +3831,7 @@ img{-webkit-user-drag:none}
           <span id="pmHudDot">● 残り 0</span>
           <span id="pmHudLife">❤️❤️❤️</span>
         </div>
-        <canvas id="pmCanvas" width="480" height="700"></canvas>
+        <canvas id="pmCanvas" width="480" height="1040"></canvas>
         <div class="mg-confetti" id="pmConfetti"></div>
         <div class="bf-banner" id="pmBanner" hidden>
           <div class="bf-bang">ステージクリア！</div>
@@ -9466,11 +9467,13 @@ var TB={on:false,raf:0,frame:0,score:0,bells:0,lives:3,pow:1,rate:1,barrier:0,st
 function tbStart(){
   TB.net=null;TB.p1char=null;TB.remoteIn=null;
   TB.union=false;TB.unionReq=false;TB.unionCD=0;TB.unionFireT=0;TB.relSeq=0;TB._relSeen=0;
-  /* solo play still gets a wingman : a CPU partner flies the
-     slot beside you and steers into hand-hold range by itself,
-     so the TwinBee union can be tried alone */
-  var cpuChar=["akari","kaede","nana","misa","momona"].filter(function(c){return c!==RTCHAR;})[0];
-  TB.p2={char:cpuChar,name:"CPU",x:252,y:544,tx:252,ty:544,invuln:0,fireT:36,active:true,ai:true,side:1};
+  /* solo play is truly solo (user report : ソロプレイなのにCPUが
+     出てくるのはやめて) : no CPU partner ship at all — TB.p2
+     stays null, so nothing draws, fires, picks up items or can
+     be hit beside the player, and the hand-hold union (which
+     needs a partner) simply never engages. The union exists
+     only in online 2P co-op, where tbStartNet creates TB.p2. */
+  TB.p2=null;
   TB.score=0;TB.bells=0;TB.lives=3;TB.pow=1;TB.rate=1;TB.barrier=0;TB.px=180;TB.tx=180;TB.py=520;TB.ty=520;TB.invuln=0;
   TB.bullets=[];TB.enemies=[];TB.ebullets=[];TB.items=[];TB.fx=[];TB.trail=[];TB.spawnT=40;TB.state="play";
   if(TB.stars.length===0)for(var i=0;i<40;i++)TB.stars.push({x:Math.random()*360,y:Math.random()*690,s:Math.random()*2+0.5});
@@ -9483,8 +9486,10 @@ function tbHud(){
   $("tbHudScore").textContent="SCORE "+TB.score;
   $("tbHudPow").textContent="SHOT Lv."+TB.pow+(TB.rate>1?" ⚡連射"+TB.rate:"")+(TB.barrier>0?" 🛡バリア":"")+(TB.union?" 🤝合体中":"");
   $("tbHudLife").textContent=TB.lives>0?("❤️".repeat(TB.lives)):"";
-  var ub=$("tbUnionBtn");if(ub)ub.hidden=!(TB.union&&TB.state==="play");
-  var ug=$("tbUnionGoBtn");if(ug)ug.hidden=!(!TB.union&&TB.state==="play"&&TB.p2&&TB.p2.ai);
+  /* union controls are an online-co-op-only surface : in solo
+     (TB.net null, TB.p2 null) neither button ever shows */
+  var ub=$("tbUnionBtn");if(ub)ub.hidden=!(TB.net&&TB.union&&TB.state==="play");
+  var ug=$("tbUnionGoBtn");if(ug)ug.hidden=!(!TB.union&&TB.state==="play"&&TB.net&&TB.p2&&TB.p2.ai);
 }
 /* ---- defeat & pickup effects : flash, shock ring, debris
    shards and a rising score popup. Bigger enemies burst bigger. */
@@ -9621,7 +9626,10 @@ function tbUpdate(){
      hand — the penlight item shortens the interval
      (rate Lv.1:9 / Lv.2:5 / Lv.3:4) */
   if(!TB.union&&--TB.fireT<=0){
-    TB.fireT=Math.max(4,Math.round(9/TB.rate));
+    /* solo balance : with no wingman doubling the volley, the
+       lone ship fires a little faster (interval 9→7 frames at
+       rate Lv.1) so one player can still clear the sky */
+    TB.fireT=Math.max(3,Math.round((TB.net?9:7)/TB.rate));
     if(TB.pow===1)TB.bullets.push({x:TB.px+15,y:TB.py-46,vx:0,vy:-7});
     else if(TB.pow===2){TB.bullets.push({x:TB.px+7,y:TB.py-43,vx:0,vy:-7});TB.bullets.push({x:TB.px+23,y:TB.py-43,vx:0,vy:-7});}
     else{TB.bullets.push({x:TB.px+15,y:TB.py-48,vx:0,vy:-7});TB.bullets.push({x:TB.px+1,y:TB.py-39,vx:-1.6,vy:-6.4});TB.bullets.push({x:TB.px+29,y:TB.py-39,vx:1.6,vy:-6.4});}
@@ -9707,7 +9715,8 @@ function tbUpdate(){
   TB.bullets.forEach(function(b){b.x+=b.vx;b.y+=b.vy;if(b.y<-12)b.dead=true;});
   /* spawn paparazzi drones */
   if(--TB.spawnT<=0){
-    TB.spawnT=Math.max(26,64-Math.floor(TB.frame/300));
+    /* solo spawns a touch slower, matching the one-ship balance */
+    TB.spawnT=TB.net?Math.max(26,64-Math.floor(TB.frame/300)):Math.max(30,72-Math.floor(TB.frame/300));
     var big=Math.random()<0.14;
     TB.enemies.push({x:26+Math.random()*308,y:-24,w:big?40:30,h:big?30:24,hp:big?3:1,ph:Math.random()*6.28,sp:1+Math.random()*0.7+TB.frame/9000,shootT:70+Math.random()*80,big:big});
   }
@@ -9994,7 +10003,7 @@ window.__tbReset=function(){
   if(TB.keys){TB.keys.l=false;TB.keys.r=false;TB.keys.u=false;TB.keys.d=false;}
   var ov=$("tbOverlay");
   ov.querySelector(".rt-ov-ttl").textContent="スカイシューティング";
-  ov.querySelector(".rt-ov-tx").innerHTML="音符ショットでドローンを撃ち落とせ！<br>「🤝 合体」ボタンで相方と手をつないで合体 ― ショット強化！<br>合体中は「✋ はなす」ボタンでいつでも離れられる";
+  ov.querySelector(".rt-ov-tx").innerHTML="音符ショットでドローンを撃ち落とせ！<br>ソロは1人で出撃 ― 🌐 2P協力では相方と手をつないで合体できる";
   $("tbStartBtn").textContent="▶ スタート";
   ov.hidden=false;
   mgPad("tbStage",false);tbHud();
@@ -10002,7 +10011,7 @@ window.__tbReset=function(){
 };
 window.__on("tbStartBtn",tbStart);
 window.__on("tbUnionBtn",function(){tbReleaseUnion();});
-window.__on("tbUnionGoBtn",function(){if(TB.state!=="play"||TB.union||!(TB.p2&&TB.p2.ai))return;TB.unionReq=true;toast("🤝 合体の合図！ 相方が寄ってくる！");tbHud();});
+window.__on("tbUnionGoBtn",function(){if(TB.state!=="play"||!TB.net||TB.union||!(TB.p2&&TB.p2.ai))return;TB.unionReq=true;toast("🤝 合体の合図！ 相方が寄ってくる！");tbHud();});
 window.__on("tbBack",function(){window.__tbStop();mgShow("hub");});
 (function(){
   var cv=$("tbCanvas");if(!cv)return;var drag=false;
@@ -11344,8 +11353,12 @@ function mgPad(stageId,on){
 })();
 function padHold(el,on,off){
   if(!el)return;
-  var dn=function(e){if(e.cancelable)e.preventDefault();el.classList.add("on");try{el.setPointerCapture(e.pointerId);}catch(err){}on();};
-  var up=function(){el.classList.remove("on");if(off)off();};
+  /* one press = one activation : a second pointerdown while the
+     button is already held (second finger, synthetic repeat)
+     must not fire the action again */
+  var held=false;
+  var dn=function(e){if(held)return;held=true;if(e.cancelable)e.preventDefault();el.classList.add("on");try{el.setPointerCapture(e.pointerId);}catch(err){}on();};
+  var up=function(){if(!held)return;held=false;el.classList.remove("on");if(off)off();};
   el.addEventListener("pointerdown",dn);
   el.addEventListener("pointerup",up);
   el.addEventListener("pointerleave",up);
@@ -11389,7 +11402,7 @@ function padDir(stageId,setters){
        on the current axis keeps a 45-degree thumb from
        flip-flopping between the two axes. */
     var cur=null;
-    if(Math.max(ax,ay)>11){
+    if(Math.max(ax,ay)>8){
       var horiz=ax>=ay;
       if(axis==="h"&&ax+4>=ay)horiz=true;
       else if(axis==="v"&&ay+4>=ax)horiz=false;
@@ -11774,6 +11787,7 @@ function soCardHTML(c,o){
   return '<div class="so-card'+(sel?" sel":"")+(o.shk?" shk":"")+'"'+at+' '+st+'>'+hd+'<div class="ct" style="color:'+su.col+'"><span class="ctr">'+SO_RANKS[c.r-1]+'</span><span class="ctm">'+su.mk+'</span></div></div>';
 }
 function soRender(){
+  soFixTab();
   var M=soMetrics();SO._m=M;
   var s='<div class="so-cell">';
   if(SO.stock.length)s+=soCardHTML(null,{back:true,loc:"stock"});
@@ -11823,6 +11837,35 @@ function soRemoveSel(){
   else SO.tab[SO.sel.col].splice(SO.sel.idx);
 }
 function soFlipTop(col){var c=SO.tab[col];if(c.length&&!c[c.length-1].up)c[c.length-1].up=true;}
+/* tableau face-up/face-down invariant (user report : a face-up
+   card with a face-DOWN card underneath it at the bottom of a
+   column, leaving the column head face-down and unplayable).
+   Root cause : cards drawn from the stock kept up:false — the
+   waste pile renders face-up regardless, so the flag went
+   unnoticed until such a card was stacked onto a tableau
+   column, where it rendered as a back at the very bottom.
+   The same could arrive via a foundation pile fed from the
+   waste. Defence in depth :
+   1. soDrawStock sets up:true on the way to the waste and
+      up:false again when the waste recycles into the stock.
+   2. soTryTab stamps up:true on every card it stacks.
+   3. soFixTab (below) repairs any column that still violates
+      the invariant — face-down cards may only sit ABOVE the
+      first face-up card; everything from the first face-up
+      card down stays face-up forever, and a non-empty column
+      always ends (its playable head) face-up. It runs at the
+      top of soRender, so even a game already corrupted in
+      memory heals on the next paint. */
+function soFixTab(){
+  for(var c=0;c<7;c++){
+    var col=SO.tab[c],seenUp=false,j;
+    for(j=0;j<col.length;j++){
+      if(col[j].up)seenUp=true;
+      else if(seenUp)col[j].up=true;
+    }
+    if(col.length&&!col[col.length-1].up)col[col.length-1].up=true;
+  }
+}
 function soTryTab(col){
   var cards=soSelCards();if(!cards.length)return false;
   if(SO.sel.type==="tab"&&SO.sel.col===col)return false;
@@ -11831,8 +11874,9 @@ function soTryTab(col){
   else if(!top.up||top.r!==b.r+1||SO_SUITS[top.s].grp===SO_SUITS[b.s].grp)return false;
   var from=SO.sel.type==="tab"?SO.sel.col:-1;
   soRemoveSel();
-  for(var i=0;i<cards.length;i++)SO.tab[col].push(cards[i]);
+  for(var i=0;i<cards.length;i++){cards[i].up=true;SO.tab[col].push(cards[i]);}
   if(from>=0)soFlipTop(from);
+  soFixTab();
   SO.moves++;return true;
 }
 function soTryFound(pile){
@@ -11858,8 +11902,8 @@ function soDbl(key){
   SO._tapKey=key;SO._tapT=n;return hit;
 }
 function soDrawStock(){
-  if(SO.stock.length)SO.waste.push(SO.stock.pop());
-  else if(SO.waste.length){SO.stock=SO.waste.reverse();SO.waste=[];}
+  if(SO.stock.length){var dc=SO.stock.pop();dc.up=true;SO.waste.push(dc);}
+  else if(SO.waste.length){SO.stock=SO.waste.reverse();SO.stock.forEach(function(c){c.up=false;});SO.waste=[];}
   SO.moves++;
 }
 /* one-tap auto move : tap a card once and it goes to its best legal
@@ -13413,6 +13457,7 @@ function tbHostFallback(){
   if(TB.netRaf){cancelAnimationFrame(TB.netRaf);TB.netRaf=0;}
   if(TB.p2){TB.px=TB.p2.x;TB.py=TB.p2.y;TB.invuln=Math.max(TB.invuln,TB.p2.invuln||0);}
   TB.net=null;TB.p2=null;TB.p1char=null;TB.union=false;TB.unionCD=0;
+  tbHud(); /* back to solo : union buttons hide at once */
   if(TB.state==="play"){TB._lt=0;TB._acc=0;TB.raf=requestAnimationFrame(tbLoop);}
 }
 /* ================= STORE (Mario Bros.) : net start / snapshot / guest ================= */
@@ -15127,7 +15172,7 @@ window.__on("m3Back",function(){window.__m3Stop();mgShow("hub");});
 /* ==================== RENSA : falling chain puzzle ==================== */
 var RN={on:false,raf:0,_lt:0,_acc:0,state:"ready",grid:[],pair:null,nextA:1,nextB:2,score:0,best:0,
   maxChain:0,chain:0,fallT:0,popSet:null,popT:0,paid:false,soft:false,repT:{},demo:null};
-var RN_C=6,RN_R=12,RN_CELL=57;
+var RN_C=6,RN_R=12,RN_CELL=76;
 var RN_TYPES=[
   {img:"assets/sk_drink_shot.webp",col:"#59c2ff"},
   {img:"assets/sk_drink_lemon.webp",col:"#ffd23f"},
@@ -15361,12 +15406,16 @@ function rnDraw(){
   var bg=g.createLinearGradient(0,0,0,920);bg.addColorStop(0,"#1d0c3e");bg.addColorStop(1,"#120826");
   g.fillStyle=bg;g.fillRect(0,0,480,920);
   /* gold cabinet frame around the 6x12 field (square cells, true
-     1:2 ratio), sized so all 12 rows stay above the control pad */
-  g.fillStyle="rgba(8,3,20,.72)";g.fillRect(8,0,356,698);
-  var fg=g.createLinearGradient(0,0,0,698);fg.addColorStop(0,"#ffe98a");fg.addColorStop(0.5,"#d99a16");fg.addColorStop(1,"#8a5c04");
-  g.strokeStyle=fg;g.lineWidth=5;g.strokeRect(8,2,356,696);
-  g.strokeStyle="rgba(255,255,255,.28)";g.lineWidth=1.4;g.strokeRect(13,7,346,686);
-  g.save();g.translate(14,6);
+     1:2 ratio). The field now FILLS the canvas (user report :
+     a wide empty band sat between the field's bottom edge and
+     the cabinet frame's bottom edge) : 6x12 cells of 76px are
+     456x912 inside the 480x920 canvas, so the frame hugs the
+     field on every side and no blank band remains. */
+  g.fillStyle="rgba(8,3,20,.72)";g.fillRect(6,0,468,920);
+  var fg=g.createLinearGradient(0,0,0,920);fg.addColorStop(0,"#ffe98a");fg.addColorStop(0.5,"#d99a16");fg.addColorStop(1,"#8a5c04");
+  g.strokeStyle=fg;g.lineWidth=5;g.strokeRect(6,2,468,916);
+  g.strokeStyle="rgba(255,255,255,.28)";g.lineWidth=1.4;g.strokeRect(11,7,458,906);
+  g.save();g.translate(12,4);
   g.fillStyle="rgba(255,255,255,.05)";
   for(var r=0;r<RN_R;r++)for(var c=0;c<RN_C;c++)if((r+c)%2===0)g.fillRect(c*RN_CELL,r*RN_CELL,RN_CELL,RN_CELL);
   g.strokeStyle="rgba(255,90,90,.55)";g.setLineDash([6,6]);g.lineWidth=2;
@@ -15438,24 +15487,93 @@ window.__rnReset=function(){
 window.__on("rnStartBtn",rnStart);
 window.__on("rnBack",function(){window.__rnStop();mgShow("hub");});
 (function(){
+  /* ---- pad input, rebuilt (user reports : 判定がシビアすぎる
+     ／ 1回のタップが2回押したことになる) ----
+     The old press() started a 120ms auto-repeat interval the
+     INSTANT the finger landed, so an ordinary ~150ms tap fired
+     the action twice (two moves, two rotations). Now :
+     - one pointerdown = exactly one action. A held flag swallows
+       any duplicate / second-finger pointerdown, and there is
+       no click handler anywhere on these buttons to double up.
+     - auto-repeat (directions only) starts only after a 300ms
+       HOLD, then ticks every 110ms — a normal tap can never
+       reach it, a deliberate hold still glides.
+     - the direction pad is tracked as ONE surface (same model
+       as padDir on the other games) : the direction is read
+       from the thumb position on every move, so sliding from
+       ◀ to ▶ switches instantly without lifting, and a tap
+       anywhere on the pad — even at a button's very edge —
+       registers on touch-down. */
   function press(id,down,up){
     var el=$(id);if(!el)return;
+    var held=false;
     el.addEventListener("pointerdown",function(e){
+      if(held)return;
       if(e.cancelable)e.preventDefault();
-      el.classList.add("on");down();
-      clearInterval(RN.repT[id]);
-      RN.repT[id]=setInterval(down,120);
+      held=true;el.classList.add("on");
+      try{el.setPointerCapture(e.pointerId);}catch(err){}
+      down();
     });
-    var end=function(){el.classList.remove("on");clearInterval(RN.repT[id]);if(up)up();};
+    var end=function(){if(!held)return;held=false;el.classList.remove("on");if(up)up();};
     el.addEventListener("pointerup",end);
-    el.addEventListener("pointerleave",end);
     el.addEventListener("pointercancel",end);
+    el.addEventListener("lostpointercapture",end);
     el.addEventListener("contextmenu",function(e){e.preventDefault();});
   }
-  press("rnBtnL",function(){if(RN.state==="play"&&!RN.popT)rnTryMove(-1);});
-  press("rnBtnR",function(){if(RN.state==="play"&&!RN.popT)rnTryMove(1);});
+  /* rotation is a discrete action : one tap, one turn, and no
+     auto-repeat at all — holding A must not spin the pair */
   press("rnBtnRot",function(){if(RN.state==="play"&&!RN.popT)rnRotate();});
-  press("rnBtnD",function(){RN.soft=true;},function(){RN.soft=false;});
+  (function(){
+    var stage=$("rnStage");if(!stage)return;
+    var pad=stage.querySelector(".vp-dpad");if(!pad)return;
+    var btns={l:$("rnBtnL"),r:$("rnBtnR"),d:$("rnBtnD")};
+    var pid=null,cur=null,repDelay=null,repInt=null;
+    function stopRep(){
+      if(repDelay){clearTimeout(repDelay);repDelay=null;}
+      if(repInt){clearInterval(repInt);repInt=null;}
+    }
+    function canAct(){return RN.on&&RN.state==="play"&&!RN.popT;}
+    function fire(k){if(k==="l")rnTryMove(-1);else if(k==="r")rnTryMove(1);}
+    function setDir(k){
+      if(k===cur)return;
+      stopRep();
+      if(cur==="d")RN.soft=false;
+      if(cur&&btns[cur])btns[cur].classList.remove("on");
+      cur=k;
+      if(!k)return;
+      if(btns[k])btns[k].classList.add("on");
+      if(k==="d"){RN.soft=true;return;}
+      if(canAct())fire(k);
+      var dir=k;
+      repDelay=setTimeout(function(){
+        repDelay=null;
+        if(cur!==dir||pid===null||!canAct())return;
+        fire(dir);
+        repInt=setInterval(function(){if(cur===dir&&canAct())fire(dir);},110);
+      },300);
+    }
+    function dirFromEvent(e){
+      var r=pad.getBoundingClientRect();
+      var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
+      var ax=Math.abs(dx),ay=Math.abs(dy);
+      if(Math.max(ax,ay)<=9)return null;
+      if(ax>=ay)return dx>0?"r":"l";
+      return dy>0?"d":null;
+    }
+    pad.addEventListener("pointerdown",function(e){
+      if(pid!==null)return;
+      pid=e.pointerId;
+      if(e.cancelable)e.preventDefault();
+      try{pad.setPointerCapture(pid);}catch(err){}
+      setDir(dirFromEvent(e));
+    });
+    pad.addEventListener("pointermove",function(e){if(e.pointerId===pid)setDir(dirFromEvent(e));});
+    function end(e){if(e.pointerId!==pid)return;pid=null;setDir(null);}
+    pad.addEventListener("pointerup",end);
+    pad.addEventListener("pointercancel",end);
+    pad.addEventListener("lostpointercapture",function(){if(pid!==null){pid=null;setDir(null);}});
+    pad.addEventListener("contextmenu",function(e){e.preventDefault();});
+  })();
   var cv=$("rnCanvas");
   if(cv){
     var sx=0,sy=0;
@@ -16738,7 +16856,12 @@ window.__on("mgToIndian",function(){mgShow("indian");});
 (function(){
 "use strict";
 function $(id){return document.getElementById(id);}
-var W=480,H=640,PAD_Y=H-58,PAD_H=14,BALL_R=9;
+/* the field uses the FULL screen height (user report : a wide
+   black band sat under the counter) — the logical canvas is
+   480x1040, the tall-phone ratio, so in fullscreen the stage
+   is filled edge to edge : shelf at the top, a long flight
+   area, paddle + character + counter at the very bottom */
+var W=480,H=1040,PAD_Y=H-118,PAD_H=14,BALL_R=9;
 var BK={on:false,raf:0,_lt:0,_acc:0,state:"ready",score:0,lives:3,stage:1,
   padX:W/2,padTX:W/2,padVel:0,ptr:false,keys:{l:false,r:false},
   ball:null,blocks:[],fx:[],trail:[],paid:false,clearT:0,frame:0,broken:0,
@@ -16746,7 +16869,7 @@ var BK={on:false,raf:0,_lt:0,_acc:0,state:"ready",score:0,lives:3,stage:1,
 var ROWCOLS=["#f5a623","#1fb6a6","#e5345e","#9a7bff","#ff5c9e","#57c84c","#ffd23f","#59c2ff"];
 function bkClamp(v,a,b){return v<a?a:v>b?b:v;}
 function bkPadW(){return BK.stage>=4?96:106;}
-function bkSpeed(){return Math.min(8.2,5.1+(BK.stage-1)*0.4);}
+function bkSpeed(){return Math.min(10.6,6.7+(BK.stage-1)*0.5);}
 function bkRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function bkConfettiFx(host,n){
   if(!host)return;host.innerHTML="";
@@ -17140,14 +17263,15 @@ function bkDraw(){
     g.fillStyle="rgba(20,10,4,.85)";
     g.fillRect(30,sy+7,5,7);g.fillRect(W-35,sy+7,5,7);
   }
-  /* neon ring sign between the shelf and the counter */
+  /* neon ring sign midway between the shelf and the paddle */
+  var signY=Math.round((BK.shelfBot+PAD_Y)/2);
   var glow=0.45+0.14*Math.sin(BK.frame*0.08)+(BK.hype?0.25:0);
   g.strokeStyle="rgba("+BKTH.neon+","+glow+")";g.lineWidth=3;
-  g.beginPath();g.arc(W/2,428,24,0,6.284);g.stroke();
+  g.beginPath();g.arc(W/2,signY,24,0,6.284);g.stroke();
   g.strokeStyle="rgba(89,194,255,.35)";
-  g.beginPath();g.arc(W/2,428,32,0,6.284);g.stroke();
+  g.beginPath();g.arc(W/2,signY,32,0,6.284);g.stroke();
   g.font="900 13px 'M PLUS Rounded 1c',sans-serif";g.textAlign="center";
-  g.fillStyle="rgba(255,190,220,.9)";g.fillText("BAR",W/2,433);
+  g.fillStyle="rgba(255,190,220,.9)";g.fillText("BAR",W/2,signY+5);
   /* counter */
   var cg=g.createLinearGradient(0,PAD_Y+26,0,H);
   cg.addColorStop(0,"#4a2c17");cg.addColorStop(1,"#241207");
@@ -17184,15 +17308,29 @@ function bkDraw(){
   g.fillStyle="rgba(0,0,0,.45)";
   g.beginPath();g.ellipse(BK.padX,PAD_Y+PAD_H+7,pw*0.52,4.5,0,0,6.284);g.fill();
   var drawn=false,im=SDIMG[RTCHAR];
-  if(im)drawn=drawChara(g,im,BK.padX-22,PAD_Y+15+bob,44,50,{});
-  if(!drawn)drawSD(g,RTCHAR,BK.padX-19,PAD_Y+20+bob,2.4,{frame:(BK.frame>>3)%2});
-  g.lineCap="round";
-  g.strokeStyle="rgba(70,35,10,.85)";g.lineWidth=7;
-  g.beginPath();g.moveTo(BK.padX-14,PAD_Y+34+bob);g.lineTo(BK.padX-pw/2+9,PAD_Y+11);g.stroke();
-  g.beginPath();g.moveTo(BK.padX+14,PAD_Y+34+bob);g.lineTo(BK.padX+pw/2-9,PAD_Y+11);g.stroke();
-  g.strokeStyle="#ffd9b8";g.lineWidth=4.6;
-  g.beginPath();g.moveTo(BK.padX-14,PAD_Y+34+bob);g.lineTo(BK.padX-pw/2+9,PAD_Y+11);g.stroke();
-  g.beginPath();g.moveTo(BK.padX+14,PAD_Y+34+bob);g.lineTo(BK.padX+pw/2-9,PAD_Y+11);g.stroke();
+  if(im)drawn=drawChara(g,im,BK.padX-31,PAD_Y+12+bob,62,71,{});
+  if(!drawn)drawSD(g,RTCHAR,BK.padX-27,PAD_Y+17+bob,3.4,{frame:(BK.frame>>3)%2});
+  /* natural arms (user report : the old ones stretched in
+     long thin diagonals to the tray's far ends and looked
+     creepy). The character is drawn BIGGER now, so her
+     shoulders sit close under the tray : each arm is two
+     short, thick segments — a sleeved upper arm out to a
+     bent elbow, then a forearm rising in to hands that prop
+     the tray right beside her head. Nothing has to reach. */
+  g.lineCap="round";g.lineJoin="round";
+  var armPts=[[-1],[1]];
+  for(var ai=0;ai<2;ai++){
+    var asg=armPts[ai][0];
+    var ashX=BK.padX+asg*17,ashY=PAD_Y+42+bob;
+    var aelX=BK.padX+asg*28,aelY=PAD_Y+27+bob;
+    var ahaX=BK.padX+asg*23,ahaY=PAD_Y+10;
+    g.strokeStyle="rgba(70,35,10,.85)";g.lineWidth=9.5;
+    g.beginPath();g.moveTo(ashX,ashY);g.lineTo(aelX,aelY);g.lineTo(ahaX,ahaY);g.stroke();
+    g.strokeStyle="#b03046";g.lineWidth=7;
+    g.beginPath();g.moveTo(ashX,ashY);g.lineTo(aelX,aelY);g.stroke();
+    g.strokeStyle="#ffd9b8";g.lineWidth=5.4;
+    g.beginPath();g.moveTo(aelX,aelY);g.lineTo(ahaX,ahaY);g.stroke();
+  }
   /* golden tray paddle */
   var tx=BK.padX-pw/2,ty=PAD_Y;
   var tg=g.createLinearGradient(0,ty,0,ty+PAD_H);
@@ -17202,11 +17340,11 @@ function bkDraw(){
   g.fillStyle="rgba(255,255,255,.5)";g.fillRect(tx+8,ty+3,pw-16,3);
   /* gloved hands gripping the tray's front edge */
   g.fillStyle="#fff6ea";
-  g.beginPath();g.ellipse(BK.padX-pw/2+9,PAD_Y+11,6.5,4.6,0,0,6.284);g.fill();
-  g.beginPath();g.ellipse(BK.padX+pw/2-9,PAD_Y+11,6.5,4.6,0,0,6.284);g.fill();
+  g.beginPath();g.ellipse(BK.padX-23,PAD_Y+10,6.2,4.4,0,0,6.284);g.fill();
+  g.beginPath();g.ellipse(BK.padX+23,PAD_Y+10,6.2,4.4,0,0,6.284);g.fill();
   g.strokeStyle="rgba(120,70,20,.45)";g.lineWidth=1;
-  g.beginPath();g.ellipse(BK.padX-pw/2+9,PAD_Y+11,6.5,4.6,0,0,6.284);g.stroke();
-  g.beginPath();g.ellipse(BK.padX+pw/2-9,PAD_Y+11,6.5,4.6,0,0,6.284);g.stroke();
+  g.beginPath();g.ellipse(BK.padX-23,PAD_Y+10,6.2,4.4,0,0,6.284);g.stroke();
+  g.beginPath();g.ellipse(BK.padX+23,PAD_Y+10,6.2,4.4,0,0,6.284);g.stroke();
   /* ball */
   var b=BK.ball,t;
   if(b){
@@ -17271,7 +17409,7 @@ function bkDraw(){
     g.font="900 17px 'M PLUS Rounded 1c',sans-serif";g.textAlign="center";
     g.lineWidth=5;g.strokeStyle="rgba(50,0,20,.85)";
     var ht=BK.hype===1?"ラスト1本！！":"あと "+BK.hype+" 本で全割り！";
-    g.strokeText(ht,W/2,376);g.fillStyle="#ff8fb8";g.fillText(ht,W/2,376);
+    g.strokeText(ht,W/2,BK.shelfBot+58);g.fillStyle="#ff8fb8";g.fillText(ht,W/2,BK.shelfBot+58);
   }
   g.globalAlpha=1;
 }
@@ -18203,7 +18341,10 @@ window.mgStopAll=function(){
 (function(){
 "use strict";
 function $(id){return document.getElementById(id);}
-var COLS=13,ROWS=16,CELL=36,OX=6,OY=110,W=480,H=760;
+/* field fills the full screen height (user report : a brown
+   band + dark margin sat under the field) — 13 x 25 cells on a
+   480x1040 tall-phone canvas, pad floating over the field */
+var COLS=13,ROWS=25,CELL=36,OX=6,OY=110,W=480,H=1040;
 var DG={on:false,raf:0,_lt:0,_acc:0,state:"ready",score:0,lives:3,stage:1,frame:0,
   keys:{u:false,d:false,l:false,r:false},dirStack:[],lastDir:"d",face:1,p:null,enemies:[],rocks:[],fx:[],
   dug:[],pump:null,hose:null,pumpHeld:false,paid:false,clearT:0,freezeT:0,veggie:null,rocksFallen:0};
@@ -18220,7 +18361,7 @@ function dgConfettiFx(host,n){
   setTimeout(function(){if(host)host.innerHTML="";},3400);
 }
 function dgPopup(x,y,txt,col){DG.fx.push({x:x,y:y,vy:-0.8,life:44,max:44,txt:txt,col:col||"#ffffff"});}
-function dgFxStep(){for(var i=DG.fx.length-1;i>=0;i--){var f=DG.fx[i];f.life--;f.y+=f.vy;if(f.life<=0)DG.fx.splice(i,1);}if(DG.dirt){for(var j=DG.dirt.length-1;j>=0;j--){var d=DG.dirt[j];d.life--;d.x+=d.vx;d.y+=d.vy;d.vy+=0.09;if(d.life<=0)DG.dirt.splice(j,1);}}}
+function dgFxStep(){for(var i=DG.fx.length-1;i>=0;i--){var f=DG.fx[i];f.life--;f.y+=f.vy;if(f.life<=0)DG.fx.splice(i,1);}if(DG.dirt){for(var j=DG.dirt.length-1;j>=0;j--){var d=DG.dirt[j];d.life--;d.x+=d.vx;d.y+=d.vy;d.vy+=0.09;if(d.life<=0)DG.dirt.splice(j,1);}}for(var k2=0;k2<DG.enemies.length;k2++)if(DG.enemies[k2]._kick>0)DG.enemies[k2]._kick--;}
 function dgHud(){
   var s=$("dgHudScore");if(s)s.textContent="SCORE "+DG.score;
   var t=$("dgHudStage");if(t)t.textContent="STAGE "+DG.stage;
@@ -18238,16 +18379,22 @@ function dgBuild(){
   var start=(DG.stage*3)%POCKETS.length;
   for(var i=0;i<n;i++){
     var pk=POCKETS[(start+i)%POCKETS.length];
-    DG.dug[pk[1]][pk[0]]=true;if(pk[0]+1<COLS)DG.dug[pk[1]][pk[0]+1]=true;
+    var pkR=Math.round(pk[1]*(ROWS-1)/15); /* pocket rows were authored for the old 16-row field — stretch them over the taller one */
+    DG.dug[pkR][pk[0]]=true;if(pk[0]+1<COLS)DG.dug[pkR][pk[0]+1]=true;
     var type=(i%2===1||(DG.stage>=3&&i%3===2))?"dragon":"mole";
-    DG.enemies.push({type:type,cx:dgCellX(pk[0]),cy:dgCellY(pk[1]),sx:dgCellX(pk[0]),sy:dgCellY(pk[1]),dir:{x:1,y:0},
+    DG.enemies.push({type:type,cx:dgCellX(pk[0]),cy:dgCellY(pkR),sx:dgCellX(pk[0]),sy:dgCellY(pkR),dir:{x:1,y:0},
       state:"roam",inflate:0,fireT:0,cool:60+((i*40)%80),stun:0,seed:i*1.37+DG.stage});
   }
   var rockSpots=[[3,2],[8,3],[5,6],[10,8],[2,10],[7,12],[11,13],[4,14]];
   var rn2=Math.min(3+(DG.stage>2?1:0),4),rs=(DG.stage*2)%rockSpots.length;
   for(var j=0;j<rn2;j++){
     var sp=rockSpots[(rs+j*2)%rockSpots.length];
-    DG.rocks.push({c:sp[0],r:sp[1],x:OX+sp[0]*CELL,y:OY+sp[1]*CELL,state:"rest",t:0,vy:0});
+    var spR=Math.round(sp[1]*(ROWS-1)/15);
+    /* a rock never spawns on a dug pocket cell (an enemy's home
+       — the rock would sit on its head) or on another rock */
+    if(DG.dug[spR]&&DG.dug[spR][sp[0]])continue;
+    if(dgRockAt(sp[0],spR))continue;
+    DG.rocks.push({c:sp[0],r:spR,x:OX+sp[0]*CELL,y:OY+spR*CELL,state:"rest",t:0,vy:0});
   }
 }
 function dgRespawn(){
@@ -18278,6 +18425,16 @@ function dgRockAt(c,r){for(var i=0;i<DG.rocks.length;i++)if(DG.rocks[i].c===c&&D
 function dgPumpTry(){
   if(DG.state!=="play"||DG.pump||DG.hose||!DG.p||DG.freezeT>0)return;
   DG.hose={dir:DG.lastDir,len:0,back:false};
+}
+/* one press of the pump button, from any of its bindings :
+   if the harpoon is already in an enemy, each press is a
+   visible PUSH of air (+8 on the meter, with a squash kick) —
+   on top of the steady growth while the button is held.
+   Otherwise the press fires the harpoon. */
+function dgPumpPress(){
+  DG.pumpHeld=true;
+  if(DG.pump){DG.pump.t=Math.min(79,DG.pump.t+8);DG.pump.e._kick=5;}
+  else dgPumpTry();
 }
 function dgHoseStep(){
   var h=DG.hose,p=DG.p;if(!h||!p)return;
@@ -18365,8 +18522,13 @@ function dgStep(){
       if(DG.pumpHeld)DG.pump.t+=1;else DG.pump.t-=2;
       if(DG.pump.t<=0&&!DG.pumpHeld){dgPumpDetach();}
       else{
-        pe.inflate=Math.min(4,Math.floor(Math.max(0,DG.pump.t)/26));
-        if(DG.pump.t>=104){
+        var prevStage=pe.inflate||0;
+        pe.inflate=Math.min(4,Math.floor(Math.max(0,DG.pump.t)/20));
+        /* every stage-up is ANNOUNCED on screen — a popup and a
+           squash kick — so the inflation can never read as
+           "nothing is happening" */
+        if(pe.inflate>prevStage){dgPopup(pe.cx,pe.cy-30,"プクッ！ "+pe.inflate+"段目","#ffd23f");pe._kick=6;}
+        if(DG.pump.t>=80){
           DG.enemies.splice(DG.enemies.indexOf(pe),1);
           DG.score+=300;DG.pump=null;
           dgPopup(pe.cx,pe.cy-16,"破裂！ +300","#ffd23f");
@@ -18390,18 +18552,44 @@ function dgStep(){
       /* lane-centre assist : ease onto the centre line of the
          lane being entered, so turning mid-dig slips into the
          new lane instead of scraping along its corner */
-      if(wdx!==0){var tcy=dgCellY(dgRow(p.cy));p.cy+=dgClamp(tcy-p.cy,-2.2,2.2);}
-      if(wdy!==0){var tcx=dgCellX(dgCol(p.cx));p.cx+=dgClamp(tcx-p.cx,-2.2,2.2);}
+      /* rock overlap test, shared by the lane assist and the
+         move itself */
+      var rockHit=function(px,py){
+        for(var rki=0;rki<DG.rocks.length;rki++){
+          var rk2=DG.rocks[rki];if(rk2.state==="fall")continue;
+          if(px+11>rk2.x+3&&px-11<rk2.x+CELL-3&&py+11>rk2.y+3&&py-11<rk2.y+CELL-3)return rk2;
+        }
+        return null;
+      };
+      /* lane-centre assist — but never let it shove her INTO a
+         rock (that was one way she could wedge at a corner) */
+      if(wdx!==0){var tcy=dgCellY(dgRow(p.cy)),acy=p.cy+dgClamp(tcy-p.cy,-3.2,3.2);if(!rockHit(p.cx,acy)||rockHit(p.cx,p.cy))p.cy=acy;}
+      if(wdy!==0){var tcx=dgCellX(dgCol(p.cx)),acx=p.cx+dgClamp(tcx-p.cx,-3.2,3.2);if(!rockHit(acx,p.cy)||rockHit(p.cx,p.cy))p.cx=acx;}
       var inTunnel=dgCellDug(p.cx,p.cy);
-      var spd=inTunnel?2.05:1.55;
+      /* player speed raised (and the lane-centre assist above
+         strengthened) so she answers the pad crisply and always
+         outruns a mole : 2.5 in tunnels, 1.85 while digging */
+      var spd=inTunnel?2.5:1.85;
       var nx=p.cx+wdx*spd,ny=p.cy+wdy*spd;
       nx=dgClamp(nx,OX+14,OX+COLS*CELL-14);
       ny=dgClamp(ny,OY+14,OY+ROWS*CELL-14);
-      /* resting rocks are solid */
+      /* resting rocks are solid — with an anti-wedge rule
+         (user report : she could get STUCK and no input moved
+         her). The old test rejected any move whose destination
+         overlapped a rock, so once she was touching one, EVERY
+         direction — including straight back out — still
+         overlapped and was rejected forever. Now a move is
+         blocked only if it ends overlapped AND does not take
+         her further from the rock's centre than she already
+         is : moving away, or sliding along its face, always
+         goes through, so an input can never be eaten whole. */
       var blocked=false;
-      for(var ri=0;ri<DG.rocks.length;ri++){
-        var rk=DG.rocks[ri];if(rk.state==="fall")continue;
-        if(nx+11>rk.x+3&&nx-11<rk.x+CELL-3&&ny+11>rk.y+3&&ny-11<rk.y+CELL-3){blocked=true;break;}
+      var hitRk=rockHit(nx,ny);
+      if(hitRk){
+        var dcx=hitRk.x+CELL/2,dcy=hitRk.y+CELL/2;
+        var dNow=Math.abs(p.cx-dcx)+Math.abs(p.cy-dcy);
+        var dNew=Math.abs(nx-dcx)+Math.abs(ny-dcy);
+        if(dNew<dNow-0.01)blocked=true;
       }
       if(!blocked){p.cx=nx;p.cy=ny;}
       if(wdx!==0)DG.face=wdx;
@@ -18477,12 +18665,47 @@ function dgStep(){
     if(e.cool>0)e.cool--;
     var spdMul=1+(DG.stage-1)*0.06;
     if(e.type==="mole"){
-      var inSoil=!dgCellDug(e.cx,e.cy);
-      var ms=(inSoil?0.55:1.18)*spdMul;
-      var ddx=p.cx-e.cx,ddy=p.cy-e.cy;
-      if(Math.abs(ddx)>Math.abs(ddy))e.dir={x:ddx>0?1:-1,y:0};else e.dir={x:0,y:ddy>0?1:-1};
-      e.cx=dgClamp(e.cx+e.dir.x*ms,OX+13,OX+COLS*CELL-13);
-      e.cy=dgClamp(e.cy+e.dir.y*ms,OY+13,OY+ROWS*CELL-13);
+      /* moles now move on the GRID, four directions only, cell
+         centre to cell centre — exactly like the player (user
+         report : they used to drift diagonally through the soil
+         in a free homing line, which felt unfair and made the
+         game unwinnable). At each cell centre the mole picks a
+         neighbouring cell (soil or tunnel, never a rock cell),
+         biased toward the player but with real wander mixed in,
+         so it hunts in steps instead of tracking like a missile.
+         Speeds sit BELOW the player's : 0.85/cell-step in soil
+         vs her 1.85 dig speed, 1.35 in tunnels vs her 2.5 — she
+         can always outrun one and find room to pump. */
+      var mec=dgCol(e.cx),mer=dgRow(e.cy);
+      var mAtC=Math.abs(e.cx-dgCellX(mec))<2&&Math.abs(e.cy-dgCellY(mer))<2;
+      if(mAtC&&(e.tx===null||e.tx===undefined)){
+        var mpc=dgCol(p.cx),mpr=dgRow(p.cy);
+        var mopts=[[1,0],[-1,0],[0,1],[0,-1]],mbest=null,mbd=1e9,mAlt=false;
+        for(var moi=0;moi<4;moi++){
+          var mnc=mec+mopts[moi][0],mnr=mer+mopts[moi][1];
+          if(mnc<0||mnc>=COLS||mnr<0||mnr>=ROWS)continue;
+          if(dgRockAt(mnc,mnr))continue;
+          var mRev=e.dir&&mopts[moi][0]===-e.dir.x&&mopts[moi][1]===-e.dir.y;
+          if(!mRev)mAlt=true;
+        }
+        for(var moj=0;moj<4;moj++){
+          var nc2=mec+mopts[moj][0],nr2=mer+mopts[moj][1];
+          if(nc2<0||nc2>=COLS||nr2<0||nr2>=ROWS)continue;
+          if(dgRockAt(nc2,nr2))continue;
+          var rev2=e.dir&&mopts[moj][0]===-e.dir.x&&mopts[moj][1]===-e.dir.y;
+          if(rev2&&mAlt)continue;
+          var mdd=(nc2-mpc)*(nc2-mpc)+(nr2-mpr)*(nr2-mpr)+Math.random()*2.4;
+          if(mdd<mbd){mbd=mdd;mbest=mopts[moj];}
+        }
+        if(mbest){e.dir={x:mbest[0],y:mbest[1]};e.tx=dgCellX(mec+mbest[0]);e.ty=dgCellY(mer+mbest[1]);}
+      }
+      if(e.tx!==null&&e.tx!==undefined){
+        var mInSoil=!dgCellDug(e.cx,e.cy);
+        var msp=(mInSoil?0.85:1.35)*spdMul;
+        var mmx=e.tx-e.cx,mmy=e.ty-e.cy;
+        if(Math.abs(mmx)<=msp&&Math.abs(mmy)<=msp){e.cx=e.tx;e.cy=e.ty;e.tx=null;e.ty=null;}
+        else{e.cx+=Math.sign(mmx)*Math.min(msp,Math.abs(mmx));e.cy+=Math.sign(mmy)*Math.min(msp,Math.abs(mmy));}
+      }
     }else{
       /* dragon : tunnel stalker + fire breath */
       if(e.state==="fire"){
@@ -18546,6 +18769,50 @@ function dgStep(){
 }
 /* ---------- drawing ---------- */
 var SOILBANDS=["#a06a34","#a06a34","#96622f","#96622f","#8a5727","#8a5727","#7d4e22","#7d4e22","#70451e","#70451e","#633c1a","#633c1a","#573416","#573416","#4d2d12","#4d2d12"];
+/* the field-wide soil texture : painted ONCE onto an offscreen
+   canvas the size of the whole field. Strata colour changes in
+   broad horizontal bands (two rows each, from SOILBANDS,
+   stretched over the taller field), then large soft blotches,
+   long wavy layer lines, speckles and pebbles are scattered
+   across the entire surface with a seeded RNG — nothing is
+   placed per-cell, so nothing can repeat per-cell. */
+function dgSoilTex(){
+  if(dgSoilTex._cv)return dgSoilTex._cv;
+  var tw=COLS*CELL,th=ROWS*CELL;
+  var cv2=document.createElement("canvas");cv2.width=tw;cv2.height=th;
+  var x=cv2.getContext("2d");
+  for(var r=0;r<ROWS;r++){
+    var bi=Math.min(SOILBANDS.length-1,Math.floor(r*SOILBANDS.length/ROWS));
+    x.fillStyle=SOILBANDS[bi];x.fillRect(0,r*CELL,tw,CELL+1);
+  }
+  var seed=987654321;
+  function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;}
+  for(var i=0;i<36;i++){
+    x.fillStyle=rnd()<0.5?"rgba(58,30,9,.10)":"rgba(255,214,150,.05)";
+    x.beginPath();x.ellipse(rnd()*tw,rnd()*th,44+rnd()*96,26+rnd()*54,rnd()*3,0,7);x.fill();
+  }
+  for(var s=0;s<11;s++){
+    var sy=(s+0.5)*th/11+(rnd()*22-11);
+    x.strokeStyle=s%2?"rgba(48,24,7,.20)":"rgba(255,220,160,.08)";
+    x.lineWidth=3+rnd()*5;x.beginPath();
+    for(var px=0;px<=tw;px+=22){
+      var py=sy+Math.sin(px*0.018+s*2.13)*5.5+(rnd()*2.4-1.2);
+      if(px===0)x.moveTo(px,py);else x.lineTo(px,py);
+    }
+    x.stroke();
+  }
+  for(var j=0;j<1000;j++){
+    x.fillStyle=rnd()<0.62?"rgba(40,20,6,.15)":"rgba(255,226,170,.10)";
+    x.fillRect(rnd()*tw,rnd()*th,1.4+rnd()*2.1,1.1+rnd()*1.7);
+  }
+  for(var k=0;k<52;k++){
+    var qx=rnd()*tw,qy=rnd()*th,qr=2+rnd()*3.6;
+    x.fillStyle="rgba(80,70,62,.55)";x.beginPath();x.ellipse(qx,qy+1.1,qr,qr*0.7,0.4,0,7);x.fill();
+    x.fillStyle="rgba(208,198,188,.55)";x.beginPath();x.ellipse(qx,qy,qr,qr*0.72,0.4,0,7);x.fill();
+  }
+  dgSoilTex._cv=cv2;
+  return cv2;
+}
 /* painted sprites + strata texture (generated art, cut out) */
 var DGIMG={};
 (function(){["rock","mole","dragon","soil"].forEach(function(k){var im=new Image();im.src="assets/gm_"+k+".webp";DGIMG[k]=im;});})();
@@ -18557,7 +18824,7 @@ function dgDrawEnemy(g,e){
        swells in step with DG.pump.t (and shrinks back smoothly
        when the button is released and t decays), straining
        harder the fuller it gets */
-    if(DG.pump&&DG.pump.e===e){var pt2=Math.min(104,Math.max(0,DG.pump.t));sc=(1+pt2/104*1.02)*(1+0.026*Math.sin(DG.frame*0.85));}
+    if(DG.pump&&DG.pump.e===e){var pt2=Math.min(80,Math.max(0,DG.pump.t));sc=(1+pt2/80*1.3)*(1+0.03*Math.sin(DG.frame*0.85))*(1+(e._kick||0)*0.022);}
     else sc=1+e.inflate*0.24;
   }
   var eim=DGIMG[e.type];
@@ -18568,6 +18835,13 @@ function dgDrawEnemy(g,e){
     if(inSoil&&e.state!=="pumped")g.globalAlpha=0.45;
     var ew=e.type==="dragon"?38:36,eh=ew*eim.naturalHeight/eim.naturalWidth;
     g.drawImage(eim,-ew/2,-eh/2,ew,eh);
+    /* strain flush while pumped : the fuller she blows it, the
+       redder it gets — the swelling is impossible to miss */
+    if(e.state==="pumped"&&(e.inflate||0)>=1){
+      g.globalAlpha=0.12*(e.inflate||0);
+      g.fillStyle="#ff3b30";g.beginPath();g.arc(0,0,ew*0.54,0,7);g.fill();
+      g.globalAlpha=1;
+    }
     if(e.state==="pumped"&&e.inflate>=2){
       g.fillStyle="rgba(120,200,255,.9)";
       g.beginPath();g.ellipse(-ew*0.52,-4,2.2,3.4,0.5,0,7);g.fill();
@@ -18664,30 +18938,24 @@ function dgDraw(){
       g.fillStyle="rgba(190,130,70,.20)";
       g.fillRect(x+6+dh1*3,y+CELL-9,3,2);g.fillRect(x+CELL-11-dh1*2,y+7,2.4,2);
     }
-    else if(soilReady){
-      g.save();g.translate(x,y);
-      g.fillStyle=dgDraw._pat;g.fillRect(0,0,CELL,CELL);
-      g.restore();
-      g.fillStyle="rgba(30,10,0,"+(r*0.016)+")";g.fillRect(x,y,CELL,CELL);
-      g.fillStyle="rgba(0,0,0,.16)";g.fillRect(x,y,CELL,2);
-      /* strata shading + embedded pebbles give the soil grain */
-      if(r%2===0){g.fillStyle="rgba(255,220,160,.05)";g.fillRect(x,y+CELL-3,CELL,3);}
-      var ph=(r*7+c*13)%9;
-      if(ph===0){g.fillStyle="rgba(200,190,180,.5)";g.beginPath();g.ellipse(x+CELL*0.62,y+CELL*0.6,3.4,2.4,0.4,0,7);g.fill();g.fillStyle="rgba(90,80,75,.6)";g.beginPath();g.ellipse(x+CELL*0.62,y+CELL*0.66,3.0,1.8,0.4,0,7);g.fill();}
-      else if(ph===3){g.fillStyle="rgba(60,30,8,.35)";g.fillRect(x+5+((r*11+c*5)%20),y+CELL*0.4,4,2.6);}
+    else{
+      /* continuous strata texture (user report : the old
+         per-cell gm_soil tile repeated identically in every
+         cell, seams and grid glaring). ONE field-wide texture
+         is generated once — broad strata bands, soft blotches,
+         wavy layer lines, speckles and pebbles laid over the
+         WHOLE field — and each cell merely samples its own
+         slice of it, so the ground reads as one unbroken mass
+         of earth with no tile, seam or repetition anywhere. */
+      var tex=dgSoilTex();
+      g.drawImage(tex,c*CELL,r*CELL,CELL,CELL,x,y,CELL,CELL);
+      g.fillStyle="rgba(30,10,0,"+(r*0.008)+")";g.fillRect(x,y,CELL,CELL);
       /* crumbly bright edge where this soil meets a tunnel */
       g.fillStyle="rgba(255,205,130,.28)";
       if(r>0&&DG.dug[r-1][c])g.fillRect(x,y,CELL,2.6);
       if(r<ROWS-1&&DG.dug[r+1][c])g.fillRect(x,y+CELL-2.6,CELL,2.6);
       if(c>0&&DG.dug[r][c-1])g.fillRect(x,y,2.6,CELL);
       if(c<COLS-1&&DG.dug[r][c+1])g.fillRect(x+CELL-2.6,y,2.6,CELL);
-    }
-    else{
-      g.fillStyle=SOILBANDS[r];g.fillRect(x,y,CELL,CELL);
-      g.fillStyle="rgba(0,0,0,.13)";
-      var h1=(r*31+c*17)%7,h2=(r*13+c*29)%11;
-      g.fillRect(x+4+h1*3,y+6+h2,CELL-10,3);
-      g.fillStyle="rgba(255,255,255,.06)";g.fillRect(x+3,y+3,7,3);
     }
   }
   if(DGTH.tint!=="rgba(0,0,0,0)"){g.fillStyle=DGTH.tint;g.fillRect(OX,OY,COLS*CELL,ROWS*CELL);}
@@ -18749,10 +19017,17 @@ function dgDraw(){
   /* air meter over the pumped enemy : fills with the pump and
      turns red at the bursting point */
   if(DG.pump&&p){
-    var pe3=DG.pump.e,pr3=Math.min(1,Math.max(0,DG.pump.t)/104);
-    g.fillStyle="rgba(10,6,2,.65)";dgRR(g,pe3.cx-17,pe3.cy-34,34,7,3.5);g.fill();
+    var pe3=DG.pump.e,pr3=Math.min(1,Math.max(0,DG.pump.t)/80);
+    /* bigger meter, floated clear of the swelling body, with a
+       rim, stage ticks at each inflation step, and a pulse once
+       it enters the red — fill and enemy always agree */
+    var mw=48,mx3=pe3.cx-mw/2,my3=pe3.cy-56-(pr3>0.85?Math.sin(DG.frame*0.7)*1.4:0);
+    g.fillStyle="rgba(10,6,2,.78)";dgRR(g,mx3-2,my3-2,mw+4,13,6);g.fill();
+    g.strokeStyle="rgba(255,233,168,.85)";g.lineWidth=1.2;dgRR(g,mx3-2,my3-2,mw+4,13,6);g.stroke();
     g.fillStyle=pr3>0.85?"#ff4040":(pr3>0.55?"#ffb300":"#7ce7ff");
-    if(pr3>0.02){dgRR(g,pe3.cx-15,pe3.cy-32,30*pr3,3.4,1.7);g.fill();}
+    if(pr3>0.02){dgRR(g,mx3,my3,mw*pr3,9,4.5);g.fill();}
+    g.fillStyle="rgba(10,6,2,.55)";
+    for(var tk=1;tk<4;tk++)g.fillRect(mx3+mw*tk/4-0.7,my3+1.4,1.4,6.2);
   }
   /* hose in flight (before it sticks) */
   if(DG.hose&&p){
@@ -18833,14 +19108,14 @@ function dgSetDir(k,on){
   if(on)st.push(k);
 }
 padDir("dgStage",{u:function(on){dgSetDir("u",on);},d:function(on){dgSetDir("d",on);},l:function(on){dgSetDir("l",on);},r:function(on){dgSetDir("r",on);}});
-padHold(vpBtn("dgStage","a"),function(){DG.pumpHeld=true;dgPumpTry();},function(){DG.pumpHeld=false;});
+padHold(vpBtn("dgStage","a"),function(){dgPumpPress();},function(){DG.pumpHeld=false;});
 holdBtn("dgUp",function(){dgSetDir("u",true);},function(){dgSetDir("u",false);});
 holdBtn("dgDown",function(){dgSetDir("d",true);},function(){dgSetDir("d",false);});
 holdBtn("dgLeft",function(){dgSetDir("l",true);},function(){dgSetDir("l",false);});
 holdBtn("dgRight",function(){dgSetDir("r",true);},function(){dgSetDir("r",false);});
 (function(){
   var pb=$("dgPumpBtn");if(!pb)return;
-  pb.addEventListener("pointerdown",function(e){if(e.cancelable)e.preventDefault();pb.classList.add("on");DG.pumpHeld=true;dgPumpTry();});
+  pb.addEventListener("pointerdown",function(e){if(e.cancelable)e.preventDefault();pb.classList.add("on");dgPumpPress();});
   pb.addEventListener("pointerup",function(){pb.classList.remove("on");DG.pumpHeld=false;});
   pb.addEventListener("pointerleave",function(){pb.classList.remove("on");DG.pumpHeld=false;});
 })();
@@ -18850,7 +19125,7 @@ document.addEventListener("keydown",function(e){
   else if(e.key==="ArrowDown"||e.key==="s"||e.key==="S"){dgSetDir("d",true);if(e.cancelable)e.preventDefault();}
   else if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A"){dgSetDir("l",true);if(e.cancelable)e.preventDefault();}
   else if(e.key==="ArrowRight"||e.key==="d"||e.key==="D"){dgSetDir("r",true);if(e.cancelable)e.preventDefault();}
-  else if(e.key===" "||e.key==="z"||e.key==="Z"){DG.pumpHeld=true;dgPumpTry();if(e.cancelable)e.preventDefault();}
+  else if(e.key===" "||e.key==="z"||e.key==="Z"){dgPumpPress();if(e.cancelable)e.preventDefault();}
 });
 document.addEventListener("keyup",function(e){
   if(e.key==="ArrowUp"||e.key==="w"||e.key==="W")DG.keys.u=false;
@@ -18902,7 +19177,13 @@ window.mgStopAll=function(){
 (function(){
 "use strict";
 function $(id){return document.getElementById(id);}
-var COLS=15,ROWS=17,CELL=31,OX=7,OY=86,W=480,H=700;
+/* the maze fills the full screen height (user report : it
+   hugged the top with a wide blank under it) — 15 x 30 cells
+   of 32px on a 480x1040 tall-phone canvas. The ghost house
+   sits at the centre (rows 14-15, door row 13, side tunnel
+   on row 14), player spawn row 19. */
+var COLS=15,ROWS=30,CELL=32,OX=0,OY=48,W=480,H=1040;
+var HOUSE_R=14,DOOR_R=13,SPAWN_R=19,FRUIT_R=18;
 var MAP=[
 "###############",
 "#.............#",
@@ -18911,14 +19192,27 @@ var MAP=[
 "#.............#",
 "#.##.#.###.#.##",
 "#....#.....#..#",
+"#.##.##.##.##.#",
+"#.............#",
+"#.##.#.###.#.##",
+"#....#.....#..#",
+"#.##.#.###.#.##",
+"#.............#",
 "####.##-##.####",
 "    .#...#.    ",
-"####.#.###.####",
+"####.#...#.####",
 "#....#.....#..#",
 "#.##.#.###.#.##",
 "#.............#",
 "#.##.#.....#.##",
 "#o...#.....#..o",
+"#....#.....#..#",
+"#.##.##.##.##.#",
+"#.............#",
+"#.##.#.###.#.##",
+"#....#.....#..#",
+"#.##.#.....#.##",
+"#.............#",
 "#....#.....#..#",
 "###############"
 ];
@@ -18932,11 +19226,11 @@ function pmCol(x){return Math.floor((x-OX)/CELL);}
 function pmRow(y){return Math.floor((y-OY)/CELL);}
 function pmRR(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();}
 function pmCell(c,r){
-  if(r===8&&(c<0||c>=COLS))return " ";            /* side tunnel */
+  if(r===HOUSE_R&&(c<0||c>=COLS))return " ";            /* side tunnel */
   if(c<0||c>=COLS||r<0||r>=ROWS)return "#";
   return MAP[r].charAt(c);
 }
-function pmIsHouse(c,r){return r===8&&c>=6&&c<=8;}
+function pmIsHouse(c,r){return (r===HOUSE_R||r===HOUSE_R+1)&&c>=6&&c<=8;}
 function pmWalk(c,r,forGhost){
   var ch=pmCell(c,r);
   if(ch==="#")return false;
@@ -18959,23 +19253,23 @@ function pmHud(){
 }
 /* ---------- build ---------- */
 var GHOSTDEF=[
-  {kind:"chase", col:"#ff4040",home:[7,8], delay:0},
-  {kind:"ambush",col:"#ff9de2",home:[6,8], delay:200},
-  {kind:"patrol",col:"#33d6f5",home:[8,8], delay:420},
-  {kind:"shy",   col:"#ffb84d",home:[7,8], delay:640}
+  {kind:"chase", col:"#ff4040",home:[7,14], delay:0},
+  {kind:"ambush",col:"#ff9de2",home:[6,14], delay:200},
+  {kind:"patrol",col:"#33d6f5",home:[8,14], delay:420},
+  {kind:"shy",   col:"#ffb84d",home:[7,15], delay:640}
 ];
 function pmBuildDots(){
   PM.dots=[];PM.dotsLeft=0;PM.dotsEaten=0;PM.fruit=null;PM.fruitSpawned=false;
   for(var r=0;r<ROWS;r++)for(var c=0;c<COLS;c++){
     var ch=MAP[r].charAt(c);
     if(pmIsHouse(c,r))continue;
-    if(c===7&&r===13)continue;                    /* player spawn */
+    if(c===7&&r===SPAWN_R)continue;                    /* player spawn */
     if(ch==="."||ch==="o"){PM.dots.push({c:c,r:r,power:ch==="o",dead:false});PM.dotsLeft++;}
   }
 }
 function pmResetActors(){
-  PM.p={x:pmCX(7),y:pmCY(13),dir:{x:1,y:0},invuln:0};
-  PM.want={x:1,y:0};
+  PM.p={x:pmCX(7),y:pmCY(SPAWN_R),dir:{x:0,y:0},invuln:0};
+  PM.want={x:0,y:0};PM.held=null;
   PM.ghosts=GHOSTDEF.map(function(d,i){
     return {kind:d.kind,col:d.col,x:pmCX(d.home[0]),y:pmCY(d.home[1]),
       dir:{x:0,y:-1},mode:"house",timer:d.delay,wp:0,seed:i*2.39+PM.stage};
@@ -19018,18 +19312,18 @@ function pmCentered(e){
 }
 function pmGhostTarget(gh){
   var p=PM.p,pc=pmCol(p.x),pr=pmRow(p.y);
-  if(gh.mode==="eyes")return {c:7,r:7};
+  if(gh.mode==="eyes")return {c:7,r:DOOR_R};
   if(gh.kind==="chase")return {c:pc,r:pr};
   if(gh.kind==="ambush")return {c:pc+p.dir.x*4,r:pr+p.dir.y*4};
   if(gh.kind==="patrol"){
-    var corners=[{c:1,r:1},{c:13,r:1},{c:13,r:15},{c:1,r:15}];
+    var corners=[{c:1,r:1},{c:13,r:1},{c:13,r:28},{c:1,r:28}];
     var t=corners[gh.wp%4];
     if(pmCol(gh.x)===t.c&&pmRow(gh.y)===t.r)gh.wp++;
     return corners[gh.wp%4];
   }
   /* shy : press in from afar, chicken out up close */
   var d2=(pmCol(gh.x)-pc)*(pmCol(gh.x)-pc)+(pmRow(gh.y)-pr)*(pmRow(gh.y)-pr);
-  return d2>36?{c:pc,r:pr}:{c:1,r:15};
+  return d2>36?{c:pc,r:pr}:{c:1,r:28};
 }
 function pmGhostStep(gh){
   var fr=PM.frightT>0&&gh.mode==="roam";
@@ -19037,25 +19331,50 @@ function pmGhostStep(gh){
   if(pmCentered(gh)){
     var c=pmCol(gh.x),r=pmRow(gh.y);
     if(gh.dir.x!==0)gh.y=pmCY(r); else if(gh.dir.y!==0)gh.x=pmCX(c);
-    if(gh.mode==="eyes"&&c===7&&r===7){gh.mode="house";gh.timer=50;gh.x=pmCX(7);gh.y=pmCY(8);return;}
+    if(gh.mode==="eyes"&&c===7&&r===DOOR_R){
+      /* back at the door : take a FREE house cell (never stack
+         onto a waiting ghost) and rejoin the exit queue */
+      var hcells=[[7,14],[6,14],[8,14],[7,15]],hplaced=false;
+      for(var hci=0;hci<hcells.length;hci++){
+        var hocc=false;
+        for(var hoi=0;hoi<PM.ghosts.length;hoi++){var hog=PM.ghosts[hoi];if(hog!==gh&&Math.abs(hog.x-pmCX(hcells[hci][0]))<6&&Math.abs(hog.y-pmCY(hcells[hci][1]))<6)hocc=true;}
+        if(!hocc){gh.x=pmCX(hcells[hci][0]);gh.y=pmCY(hcells[hci][1]);hplaced=true;break;}
+      }
+      if(!hplaced){gh.x=pmCX(7);gh.y=pmCY(15);}
+      gh.mode="house";gh.timer=50;return;
+    }
     if(gh.mode==="house"){
       if(gh.timer>0){gh.timer--;return;}
-      /* leave through the door */
-      if(c!==7){gh.dir={x:c<7?1:-1,y:0};}
-      else if(r===8){gh.dir={x:0,y:-1};}
+      /* exit queue : ONE ghost leaves at a time (user report :
+         three ghosts piled up overlapped at the house exit).
+         The rest wait in their own cells until the lane is free. */
+      var xbusy=false;
+      for(var xqi=0;xqi<PM.ghosts.length;xqi++)if(PM.ghosts[xqi].mode==="leaving")xbusy=true;
+      if(xbusy)return;
+      gh.mode="leaving";
+    }
+    if(gh.mode==="leaving"){
+      if(r===HOUSE_R+1){gh.dir={x:0,y:-1};}
+      else if(c!==7){gh.dir={x:c<7?1:-1,y:0};}
+      else if(r===HOUSE_R){gh.dir={x:0,y:-1};}
       else gh.mode="roam";
     }
     if(gh.mode==="roam"||gh.mode==="eyes"){
       var t=pmGhostTarget(gh);
       var opts=[{x:0,y:-1},{x:-1,y:0},{x:0,y:1},{x:1,y:0}],best=null,bd=1e18;
+      /* a roaming ghost never re-enters the house or its door
+         cell — the doorway belongs to the exit queue alone */
+      var roamBlocked=function(nx,ny){return gh.mode==="roam"&&(pmIsHouse(nx,ny)||(nx===7&&ny===DOOR_R));};
       var hasNonReverse=false;
       for(var i=0;i<4;i++){
         if(opts[i].x===-gh.dir.x&&opts[i].y===-gh.dir.y)continue;
+        if(roamBlocked(c+opts[i].x,r+opts[i].y))continue;
         if(pmWalk(c+opts[i].x,r+opts[i].y,true))hasNonReverse=true;
       }
       for(var j=0;j<4;j++){
         var o=opts[j];
         if(o.x===-gh.dir.x&&o.y===-gh.dir.y&&hasNonReverse)continue;
+        if(roamBlocked(c+o.x,r+o.y))continue;
         if(!pmWalk(c+o.x,r+o.y,true))continue;
         var dd;
         if(fr)dd=Math.random()*100;
@@ -19087,19 +19406,37 @@ function pmStep(){
   if(p.invuln>0)p.invuln--;
   if(PM.freezeT>0){PM.freezeT--;return;}
   if(PM.frightT>0){PM.frightT--;if(PM.frightT===0)PM.chain=0;}
-  /* --- player : the original's feel. The pressed direction is
-     buffered and turns at the next junction; pressing BACK flips
-     instantly, even mid-tile; and a turn pressed a few px before
-     a tile centre corners onto that centre instead of scraping
-     the wall. Input never waits for a tile centre to register. --- */
-  if((p.dir.x||p.dir.y)&&(PM.want.x===-p.dir.x&&PM.want.y===-p.dir.y))
-    p.dir={x:PM.want.x,y:PM.want.y};
-  if((p.dir.x||p.dir.y)&&(PM.want.x||PM.want.y)&&(PM.want.x!==p.dir.x||PM.want.y!==p.dir.y)&&!(PM.want.x===-p.dir.x&&PM.want.y===-p.dir.y)){
-    var ncc=pmCol(p.x),nrr=pmRow(p.y);
-    var along=p.dir.x!==0?(p.x-pmCX(ncc)):(p.y-pmCY(nrr));
-    var across=p.dir.x!==0?(p.y-pmCY(nrr)):(p.x-pmCX(ncc));
-    if(Math.abs(across)<3&&Math.abs(along)<=8&&pmWalk(ncc+PM.want.x,nrr+PM.want.y,false)){
-      p.x=pmCX(ncc);p.y=pmCY(nrr);p.dir={x:PM.want.x,y:PM.want.y};
+  /* --- player : HOLD-TO-MOVE (user re-report : the buffered
+     keep-going control was NOT what was asked for). She moves
+     only while a direction is actually held ; release the pad
+     and she stops on the spot, mid-tile included. While held,
+     the original's feel applies : pressing BACK flips instantly,
+     and a turn pressed a few px before a tile centre corners
+     onto that centre instead of scraping the wall. --- */
+  var held=(PM.held&&(PM.held.x||PM.held.y))?PM.held:null;
+  if(held)PM.want={x:held.x,y:held.y};
+  if(!held){
+    p.dir={x:0,y:0};
+  }else{
+    if((p.dir.x||p.dir.y)&&(PM.want.x===-p.dir.x&&PM.want.y===-p.dir.y))
+      p.dir={x:PM.want.x,y:PM.want.y};
+    if((p.dir.x||p.dir.y)&&(PM.want.x!==p.dir.x||PM.want.y!==p.dir.y)&&!(PM.want.x===-p.dir.x&&PM.want.y===-p.dir.y)){
+      var ncc=pmCol(p.x),nrr=pmRow(p.y);
+      var along=p.dir.x!==0?(p.x-pmCX(ncc)):(p.y-pmCY(nrr));
+      var across=p.dir.x!==0?(p.y-pmCY(nrr)):(p.x-pmCX(ncc));
+      if(Math.abs(across)<3&&Math.abs(along)<=8&&pmWalk(ncc+PM.want.x,nrr+PM.want.y,false)){
+        p.x=pmCX(ncc);p.y=pmCY(nrr);p.dir={x:PM.want.x,y:PM.want.y};
+      }
+    }
+    if(p.dir.x===0&&p.dir.y===0){
+      /* resume from a standstill : glide back to the tile centre
+         first, then set off in the held direction — no pop, and
+         she can never wedge herself off-lane */
+      var rc2=pmCol(p.x),rr3=pmRow(p.y),cx2=pmCX(rc2),cy2=pmCY(rr3);
+      var dx2=cx2-p.x,dy2=cy2-p.y;
+      if(Math.abs(dx2)<=3.2&&Math.abs(dy2)<=3.2){p.x=cx2;p.y=cy2;if(pmWalk(rc2+held.x,rr3+held.y,false))p.dir={x:held.x,y:held.y};}
+      else if(Math.abs(dx2)>=Math.abs(dy2))p.x+=Math.sign(dx2)*Math.min(3.2,Math.abs(dx2));
+      else p.y+=Math.sign(dy2)*Math.min(3.2,Math.abs(dy2));
     }
   }
   if(pmCentered(p)){
@@ -19108,7 +19445,7 @@ function pmStep(){
        moving axis too re-triggers "centered" next step (speed
        2.5 < tolerance 2.6) and pins the actor to its spawn tile */
     if(p.dir.x!==0)p.y=pmCY(pr); else if(p.dir.y!==0)p.x=pmCX(pc);
-    if((PM.want.x!==p.dir.x||PM.want.y!==p.dir.y)&&pmWalk(pc+PM.want.x,pr+PM.want.y,false))p.dir={x:PM.want.x,y:PM.want.y};
+    if(held&&(PM.want.x!==p.dir.x||PM.want.y!==p.dir.y)&&pmWalk(pc+PM.want.x,pr+PM.want.y,false))p.dir={x:PM.want.x,y:PM.want.y};
     if(!pmWalk(pc+p.dir.x,pr+p.dir.y,false))p.dir={x:0,y:0};
     /* eat whatever is on this tile */
     for(var di=0;di<PM.dots.length;di++){
@@ -19124,7 +19461,7 @@ function pmStep(){
         pmPopup(p.x,p.y-16,"逆転！","#9be7ff");
       }else PM.score+=10;
       pmHud();
-      if(PM.dotsEaten>=60&&!PM.fruitSpawned){PM.fruitSpawned=true;PM.fruit={c:7,r:11,t:540};}
+      if(PM.dotsEaten>=60&&!PM.fruitSpawned){PM.fruitSpawned=true;PM.fruit={c:7,r:FRUIT_R,t:540};}
       if(PM.dotsLeft<=0){pmStageClear();return;}
       break;
     }
@@ -19221,7 +19558,7 @@ function pmDraw(){
     }
   }
   /* ghost house door */
-  g.fillStyle="#ff9de2";g.fillRect(pmCX(7)-13,pmCY(7)-14,26,4);
+  g.fillStyle="#ff9de2";g.fillRect(pmCX(7)-13,pmCY(DOOR_R)-14,26,4);
   /* dots */
   for(var i=0;i<PM.dots.length;i++){
     var d=PM.dots[i];if(d.dead)continue;
@@ -19299,20 +19636,21 @@ window.__pmState=function(){
 };
 /* ---------- input : pad buttons set the buffered want,
    and a swipe anywhere on the stage does the same -------- */
-function pmSetWant(x,y){PM.want={x:x,y:y};}
-/* the shared slide-tracking cross key (same as 店内バトル):
-   the thumb slides across the pad and every direction it crosses
-   is buffered — no lift-and-repress, no dead zones */
+function pmSetWant(x,y){PM.want={x:x,y:y};PM.held={x:x,y:y};}
+function pmClearWant(x,y){if(PM.held&&PM.held.x===x&&PM.held.y===y)PM.held=null;}
+/* the shared slide-tracking cross key : while the thumb holds a
+   direction she moves that way ; sliding across the pad turns
+   her ; lifting the thumb (every direction off) stops her */
 padDir("pmStage",{
-  u:function(on){if(on)pmSetWant(0,-1);},
-  d:function(on){if(on)pmSetWant(0,1);},
-  l:function(on){if(on)pmSetWant(-1,0);},
-  r:function(on){if(on)pmSetWant(1,0);}
+  u:function(on){if(on)pmSetWant(0,-1);else pmClearWant(0,-1);},
+  d:function(on){if(on)pmSetWant(0,1);else pmClearWant(0,1);},
+  l:function(on){if(on)pmSetWant(-1,0);else pmClearWant(-1,0);},
+  r:function(on){if(on)pmSetWant(1,0);else pmClearWant(1,0);}
 });
-holdBtn("pmUp",function(){pmSetWant(0,-1);},null);
-holdBtn("pmDown",function(){pmSetWant(0,1);},null);
-holdBtn("pmLeft",function(){pmSetWant(-1,0);},null);
-holdBtn("pmRight",function(){pmSetWant(1,0);},null);
+holdBtn("pmUp",function(){pmSetWant(0,-1);},function(){pmClearWant(0,-1);});
+holdBtn("pmDown",function(){pmSetWant(0,1);},function(){pmClearWant(0,1);});
+holdBtn("pmLeft",function(){pmSetWant(-1,0);},function(){pmClearWant(-1,0);});
+holdBtn("pmRight",function(){pmSetWant(1,0);},function(){pmClearWant(1,0);});
 (function(){
   var st=$("pmStage");if(!st)return;
   var sx=0,sy=0,tracking=false;
@@ -19330,8 +19668,8 @@ holdBtn("pmRight",function(){pmSetWant(1,0);},null);
     if(Math.abs(dx)>Math.abs(dy))pmSetWant(dx>0?1:-1,0);else pmSetWant(0,dy>0?1:-1);
     tracking=false;
   });
-  st.addEventListener("pointerup",function(){tracking=false;});
-  st.addEventListener("pointercancel",function(){tracking=false;});
+  st.addEventListener("pointerup",function(){tracking=false;PM.held=null;});
+  st.addEventListener("pointercancel",function(){tracking=false;PM.held=null;});
 })();
 document.addEventListener("keydown",function(e){
   var scr=$("mgPac");if(!scr||scr.style.display==="none")return;
@@ -19339,6 +19677,13 @@ document.addEventListener("keydown",function(e){
   else if(e.key==="ArrowDown"||e.key==="s"||e.key==="S"){pmSetWant(0,1);if(e.cancelable)e.preventDefault();}
   else if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A"){pmSetWant(-1,0);if(e.cancelable)e.preventDefault();}
   else if(e.key==="ArrowRight"||e.key==="d"||e.key==="D"){pmSetWant(1,0);if(e.cancelable)e.preventDefault();}
+});
+document.addEventListener("keyup",function(e){
+  var scr=$("mgPac");if(!scr||scr.style.display==="none")return;
+  if(e.key==="ArrowUp"||e.key==="w"||e.key==="W")pmClearWant(0,-1);
+  else if(e.key==="ArrowDown"||e.key==="s"||e.key==="S")pmClearWant(0,1);
+  else if(e.key==="ArrowLeft"||e.key==="a"||e.key==="A")pmClearWant(-1,0);
+  else if(e.key==="ArrowRight"||e.key==="d"||e.key==="D")pmClearWant(1,0);
 });
 /* ---------- hub navigation ---------- */
 window.__on("pmStartBtn",pmStart);
