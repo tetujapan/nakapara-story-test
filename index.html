@@ -12680,23 +12680,40 @@ body.vn-playing #vnEnd .btn{min-height:40px;padding:7px 14px;font-size:12.5px}
    pill (lbl-main, bottom centre) keeps its seat inside the stage.
    pat-b's centre is bottom-anchored (bottom 1.5% / height 96%,
    feet on the floor) with no top seat to raise, so it stays. */
+/* v138 : CENTRE REBALANCE (user: 「中央デカすぎない？」) — on the
+   real device the oshi's face read at nearly TWICE the width of
+   the four around her, the back pair was pushed to the edges and
+   the front pair dwarfed. Slot-level fix, so ANY member swapped
+   into a slot gets the same balance (no per-costume tuning) :
+   pat-a centre img 188% -> 140% of its box (stage width 82.7% ->
+   61.6%), re-centred on the same stage centre (left -48% -> -24%) ;
+   the four side imgs grow ~x1.12 around their own image centres
+   (offsets recomputed so no face changes seat, only size), which
+   lands the centre face at roughly 1.3-1.4x the others — still
+   clearly the largest, no longer double. Tap boxes unchanged :
+   the centre keeps her generous hit area. pat-b below gets the
+   same rebalance in heights. */
 .stage-home.pat-a .cut-main{left:30%;right:auto;top:0.5%;bottom:auto;width:44%;height:86%;transform:none;z-index:4}
-.stage-home.pat-a .cut-main img{left:-48%;top:0;width:188%}
+.stage-home.pat-a .cut-main img{left:-24%;top:0;width:140%}
 .stage-home.pat-a .cut-p0{left:1%;right:auto;top:0.5%;bottom:auto;width:20%;height:26%;z-index:2}
-.stage-home.pat-a .cut-p0 img{left:-68.5%;top:3.8%;width:327%}
+.stage-home.pat-a .cut-p0 img{left:-87.5%;top:3.8%;width:365%}
 .stage-home.pat-a .cut-p1{left:69%;right:auto;top:0.5%;bottom:auto;width:22%;height:26%;z-index:2}
-.stage-home.pat-a .cut-p1 img{left:-34.3%;top:3.8%;width:235.5%}
+.stage-home.pat-a .cut-p1 img{left:-49%;top:3.8%;width:265%}
 .stage-home.pat-a .cut-p2{left:1%;right:auto;top:37.5%;bottom:auto;width:30%;height:34%;z-index:6}
-.stage-home.pat-a .cut-p2 img{left:-53.3%;top:-2.9%;width:222%}
+.stage-home.pat-a .cut-p2 img{left:-66.3%;top:-2.9%;width:248%}
 .stage-home.pat-a .cut-p3{left:66%;right:auto;top:39.3%;bottom:auto;width:30%;height:34%;z-index:6}
-.stage-home.pat-a .cut-p3 img{left:-46.5%;top:-2.9%;width:172%}
+.stage-home.pat-a .cut-p3 img{left:-58%;top:-2.9%;width:195%}
 .stage-home.pat-a .cutbtn::after{display:none}
 /* ---------- pattern B : 全身 (screenshot measured) ---------- */
-.stage-home.pat-b .cut-main{left:50%;right:auto;top:auto;bottom:1.5%;width:auto;height:96%;transform:translateX(-50%);z-index:4}
-.stage-home.pat-b .cut-p0{left:3%;right:auto;top:2.5%;bottom:auto;width:auto;height:38%;z-index:2}
-.stage-home.pat-b .cut-p1{left:auto;right:3%;top:2%;bottom:auto;width:auto;height:37%;z-index:2}
-.stage-home.pat-b .cut-p2{left:2.5%;right:auto;top:auto;bottom:1.5%;width:auto;height:60%;z-index:6}
-.stage-home.pat-b .cut-p3{left:auto;right:2.5%;top:auto;bottom:1.5%;width:auto;height:60%;z-index:6}
+/* v138 (cont.) : pat-b heights rebalanced the same way — centre
+   96% -> 84% (still the largest, feet stay on the floor at
+   bottom 1.5%), back row 38/37% -> 42/41%, front row 60% -> 62%,
+   so the five read as one cast instead of one giant + four. */
+.stage-home.pat-b .cut-main{left:50%;right:auto;top:auto;bottom:1.5%;width:auto;height:84%;transform:translateX(-50%);z-index:4}
+.stage-home.pat-b .cut-p0{left:3%;right:auto;top:2.5%;bottom:auto;width:auto;height:42%;z-index:2}
+.stage-home.pat-b .cut-p1{left:auto;right:3%;top:2%;bottom:auto;width:auto;height:41%;z-index:2}
+.stage-home.pat-b .cut-p2{left:2.5%;right:auto;top:auto;bottom:1.5%;width:auto;height:62%;z-index:6}
+.stage-home.pat-b .cut-p3{left:auto;right:2.5%;top:auto;bottom:1.5%;width:auto;height:62%;z-index:6}
 .stage-home.pat-b .cutbtn img{width:auto;height:100%}
 /* ---------- v52 : kill the backdrop-only band at the stage top ----------
    On the real device a band of bare backdrop (curtains + spotlights
