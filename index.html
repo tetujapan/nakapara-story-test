@@ -3173,6 +3173,14 @@ img{-webkit-user-drag:none}
         <h3>👻 パックマン式</h3>
         <p>ドットを全部食べて、パワーエサで逆転だ！</p></span>
       </button>
+      <button type="button" class="mg-entry" id="mgToHighLow">
+        <img loading="lazy" decoding="async" class="mg-bg" src="assets/mg_highlow.webp" alt="ハイアンドロー ― エースのカードと裏向きのカード、上下の矢印" style="object-position:50% 42%">
+        <span class="mg-shade"></span>
+        <span class="mg-badge">🃏 スコア÷10パラコイン（最大500）</span>
+        <span class="mg-tx">
+        <h3>🃏 ハイアンドロー</h3>
+        <p>次は高い？低い？ ― 当て続けて連勝を伸ばせ！</p></span>
+      </button>
     </section>
   </div>
   <!-- battle -->
@@ -3855,6 +3863,53 @@ img{-webkit-user-drag:none}
             <span class="vp-sp"></span><button type="button" class="vp-btn vp-dir" id="pmUp" data-vp="u" aria-label="上へ">▲</button><span class="vp-sp"></span>
             <button type="button" class="vp-btn vp-dir" id="pmLeft" data-vp="l" aria-label="左へ">◀</button><span class="vp-c"></span><button type="button" class="vp-btn vp-dir" id="pmRight" data-vp="r" aria-label="右へ">▶</button>
             <span class="vp-sp"></span><button type="button" class="vp-btn vp-dir" id="pmDown" data-vp="d" aria-label="下へ">▼</button><span class="vp-sp"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <!-- high & low : trump streak guessing game -->
+  <div id="mgHighLow" style="display:none">
+    <section style="margin-top:0">
+      <button type="button" class="mg-back" id="hlBack">‹ ゲーセン一覧へ</button>
+      <div class="sec-head"><h2>🃏 ハイアンドロー</h2><p>次は高い？ 低い？ ― 連勝スコアアタック</p></div>
+      <div class="hl-stage" id="hlStage">
+        <div class="rt-hud"><span id="hlHudScore">SCORE 0</span><span id="hlHudBest">BEST 0</span></div>
+        <div class="hl-streak" id="hlStreak">連勝 0</div>
+        <div class="hl-cards">
+          <div class="hl-slot">
+            <span class="hl-lab now">いまのカード</span>
+            <div id="hlCur"></div>
+          </div>
+          <div class="hl-vs">▶<span>つぎは？</span></div>
+          <div class="hl-slot">
+            <span class="hl-lab next">つぎのカード</span>
+            <div id="hlNext"></div>
+          </div>
+        </div>
+        <div class="hl-scale"><span class="hl-scale-end weak">2 弱い</span><div class="hl-scale-bar"><i id="hlScaleMark"></i></div><span class="hl-scale-end strong">A 強い</span></div>
+        <p class="hl-msg" id="hlMsg">次に出るカードは、いまのカードより高い？ 低い？</p>
+        <div class="hl-btns">
+          <button type="button" class="hl-btn high" id="hlBtnHigh" aria-label="次は高い（HIGH）"><span class="hl-btn-arrow">▲</span><span class="hl-btn-tx">HIGH<small>もっと高い</small></span></button>
+          <button type="button" class="hl-btn low" id="hlBtnLow" aria-label="次は低い（LOW）"><span class="hl-btn-arrow">▼</span><span class="hl-btn-tx">LOW<small>もっと低い</small></span></button>
+        </div>
+        <div class="pz-bang" id="hlBang" hidden></div>
+        <div class="mg-confetti" id="hlConfetti"></div>
+        <div class="mg-flash" id="hlFlash"></div>
+        <div class="sk-overlay" id="hlOverlay">
+          <div class="rt-ov-in">
+            <img loading="lazy" decoding="async" class="kv-img" src="assets/mg_highlow.webp" alt="ハイアンドロー ― エースのカードと裏向きのカード、上下の矢印" style="object-position:50% 42%">
+            <p class="rt-ov-ttl">ハイアンドロー</p>
+            <p class="rt-ov-tx" id="hlOvTx">次は <b class="hl-t-high">▲高い</b> か <b class="hl-t-low">▼低い</b> か、当て続けろ！</p>
+            <div class="hl-rules">
+              <span class="hl-rule"><b>A</b> が最強</span>
+              <span class="hl-rule"><b>2</b> が最弱</span>
+              <span class="hl-rule warn">同じ数字は <b>外れ</b></span>
+            </div>
+            <div id="hlUe" hidden></div>
+            <button type="button" class="btn gold rt-start" id="hlStartBtn">▶ スタート</button>
+            <p class="hs-bestline" data-hsbest="hl"></p>
+            <button type="button" class="hs-rankbtn" data-hsrank="hl">🏆 ランキング</button>
           </div>
         </div>
       </div>
@@ -20622,5 +20677,296 @@ body.gfs #rnStage .vpad{position:relative;left:auto;right:auto;bottom:auto;
   flex:none;width:100%;margin-top:14px;padding:0 18px}
 #rnStage .rn-side{top:56px;right:max(6px,calc(50% - 206px))}
 </style>
+<style>
+/* ============================================================
+   v122 — HIGH & LOW （ハイアンドロー) : the current trump is
+   face-up ; call whether the next card is HIGHER or LOWER
+   (A strongest, 2 weakest, a tie loses). Every hit grows the
+   streak and the points per hit with it ; one miss ends the
+   run and the score is recorded. Cards reuse the indian-poker
+   trump face + 3D flip, so the deck looks identical across
+   the arcade. Score / 10 coins (cap 500) via ueStack, HS
+   rankings under the key "hl".
+   ============================================================ */
+#mgHighLow .mg-back{min-height:24px;padding:2px 2px}
+#mgHighLow .sec-head{margin-bottom:2px}
+#mgHighLow .sec-head h2{font-size:15px}
+.hl-stage{position:relative;margin-top:3px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,217,122,.6);
+  background:radial-gradient(120% 100% at 50% 0%,#2c1656,#140a2c 75%);box-shadow:0 16px 32px rgba(0,0,0,.5);
+  padding-bottom:12px;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
+  min-height:calc(100dvh - 202px);display:flex;flex-direction:column}
+.hl-cards{flex:1;align-items:center}
+.hl-streak{text-align:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:19px;color:#e9dcff;
+  padding:9px 6px 1px;min-height:38px;line-height:1.2}
+.hl-streak b{color:#ffd23f;font-size:31px;vertical-align:-3px;text-shadow:0 2px 0 rgba(122,52,0,.8),0 0 18px rgba(255,190,40,.55)}
+.hl-streak.hot{color:#ffb3c8}
+.hl-streak.hot b{color:#ff9de2;text-shadow:0 2px 0 rgba(120,0,70,.85),0 0 22px rgba(255,80,190,.8)}
+.hl-streak.pop{animation:hlStreakPop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes hlStreakPop{0%{transform:scale(.62)}55%{transform:scale(1.2)}100%{transform:scale(1)}}
+.hl-cards{display:flex;align-items:flex-start;justify-content:center;gap:4px;padding:3px 6px 0}
+.hl-slot{display:flex;flex-direction:column;align-items:center;gap:7px}
+.hl-lab{font-size:11px;font-weight:900;letter-spacing:.08em;color:#ffe9a8;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,217,122,.55);border-radius:99px;padding:3px 11px;white-space:nowrap}
+.hl-lab.next{color:#bfe3ff;border-color:rgba(120,190,255,.55)}
+.hl-vs{align-self:center;font-size:25px;color:#ffd23f;text-align:center;line-height:1.15;padding:0 1px;
+  text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.hl-vs span{display:block;font-size:11px;font-weight:900;color:#fff;letter-spacing:.06em;margin-top:3px}
+#mgHighLow .ip-flip{--ipw:min(38.5vw,160px);width:min(38.5vw,160px);cursor:default}
+.hl-scale{display:flex;align-items:center;gap:8px;padding:12px 16px 0}
+.hl-scale-bar{position:relative;flex:1;height:10px;border-radius:99px;
+  background:linear-gradient(90deg,#59c2ff,#ffe98a,#ff5c5c);box-shadow:inset 0 1px 3px rgba(0,0,0,.55)}
+.hl-scale-bar i{position:absolute;top:50%;left:50%;width:19px;height:19px;border-radius:50%;background:#fff;
+  border:3px solid #2a1454;transform:translate(-50%,-50%);box-shadow:0 2px 7px rgba(0,0,0,.55);transition:left .3s ease}
+.hl-scale-end{font-size:11px;font-weight:900;white-space:nowrap}
+.hl-scale-end.weak{color:#bfe3ff}.hl-scale-end.strong{color:#ffc9c9}
+.hl-msg{text-align:center;font-size:13.5px;font-weight:800;color:#ffe9a8;margin:11px 12px 0;line-height:1.55;min-height:1.55em}
+.hl-msg b{color:#ffd23f}
+.hl-btns{display:flex;gap:10px;padding:12px 12px 2px}
+.hl-btn{position:relative;flex:1 1 0;min-width:0;border:none;padding:0;background-color:transparent;background-size:100% 100%;
+  background-repeat:no-repeat;height:88px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;filter:drop-shadow(0 9px 15px rgba(0,0,0,.5));transition:transform .07s}
+.hl-btn.high{background-image:url(assets/hl_btn_high.webp)}
+.hl-btn.low{background-image:url(assets/hl_btn_low.webp)}
+.hl-btn:active{transform:scale(.955)}
+.hl-btn:disabled{opacity:.42;filter:grayscale(.45)}
+.hl-btn-arrow{font-size:23px;line-height:1;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+.hl-btn.high .hl-btn-arrow{color:#ffe98a}
+.hl-btn.low .hl-btn-arrow{color:#bfe3ff}
+.hl-btn-tx{font-family:"M PLUS Rounded 1c",sans-serif;font-size:26px;font-weight:900;letter-spacing:.05em;line-height:1.02;
+  display:flex;flex-direction:column;align-items:flex-start;
+  text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 16px rgba(0,0,0,.4)}
+.hl-btn-tx small{font-size:10.5px;font-weight:900;letter-spacing:.14em;opacity:.92}
+.hl-rules{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.hl-rule{background:rgba(255,255,255,.1);border:1px solid rgba(255,217,122,.55);color:#ffe9a8;
+  font-size:12.5px;font-weight:900;border-radius:99px;padding:5px 12px}
+.hl-rule b{color:#ffd23f}
+.hl-rule.warn{border-color:rgba(255,90,90,.75);color:#ffb3b3}
+.hl-rule.warn b{color:#ff8f8f}
+.hl-t-high{color:#ff8f8f}.hl-t-low{color:#8fd0ff}
+#hlOverlay .rt-ov-in{gap:7px;padding:10px 12px;overflow:hidden;justify-content:center}
+#hlOverlay .kv-img{height:104px}
+#hlOverlay .rt-ov-ttl{font-size:22px}
+#hlOverlay .hs-bestline{margin:2px 0 0}
+@media (prefers-reduced-motion: reduce){.hl-streak.pop{animation:none}.hl-btn{transition:none}}
+</style>
+<script>
+/* ================================================================
+   v122 — HIGH & LOW （ハイアンドロー)
+   One face-up trump on the table. Call HIGH (next card is
+   stronger) or LOW (weaker) : strength is A > K > Q > J >
+   10 ... > 2, and the SAME rank loses, like the real game.
+   A hit pays 100 + (streak-1) x 50, so the longer the run,
+   the bigger each call ; milestones get the bang + confetti
+   treatment. One miss (or a tie) ends the game : the score
+   is recorded via HS.record("hl") and pays score / 10 coins
+   (cap 500) with the shared ueStack 上乗せ. The next card is
+   drawn face-down and flips over with the indian-poker 3D
+   flip (.ip-flip / ipHugecardHTML) — the same trump face as
+   the rest of the arcade. Leaving the screen stops every
+   pending timer and resets to the start overlay
+   (__hlStop / __hlReset), per house rules.
+   ================================================================ */
+(function(){
+"use strict";
+function $(id){return document.getElementById(id);}
+if(window.HS&&HS.defs&&!HS.defs.hl){
+  HS.defs.hl={n:"ハイアンドロー",ov:"hlOverlay"};
+  if(HS.badges)HS.badges();
+}
+var HL={state:"ready",score:0,streak:0,deck:[],cur:null,next:null,busy:false,paid:false,timers:[]};
+function hlLater(fn,ms){var t=setTimeout(fn,ms);HL.timers.push(t);return t;}
+function hlClearTimers(){for(var i=0;i<HL.timers.length;i++)clearTimeout(HL.timers[i]);HL.timers=[];}
+function hlDraw(){if(!HL.deck.length)HL.deck=pkShuffled();return HL.deck.pop();}
+/* the trump face, drawn with the exact markup / classes of the
+   indian-poker huge card (.ip-hugecard) so the deck is identical
+   across the arcade — ipHugecardHTML itself lives inside the
+   v94 IIFE and cannot be called from here, so the renderer is
+   reproduced locally (same corner indices, same standard pip
+   positions, ace / court treatments) */
+var HL_PIPS={
+  2:[[50,6],[50,94,1]],
+  3:[[50,6],[50,50],[50,94,1]],
+  4:[[27,6],[73,6],[27,94,1],[73,94,1]],
+  5:[[27,6],[73,6],[50,50],[27,94,1],[73,94,1]],
+  6:[[27,6],[73,6],[27,50],[73,50],[27,94,1],[73,94,1]],
+  7:[[27,6],[73,6],[50,28],[27,50],[73,50],[27,94,1],[73,94,1]],
+  8:[[27,6],[73,6],[50,28],[27,50],[73,50],[50,72,1],[27,94,1],[73,94,1]],
+  9:[[27,6],[73,6],[27,37],[73,37],[50,50],[27,63,1],[73,63,1],[27,94,1],[73,94,1]],
+  10:[[27,6],[73,6],[50,17],[27,37],[73,37],[27,63,1],[73,63,1],[50,83,1],[27,94,1],[73,94,1]]
+};
+function hlCardHTML(c){
+  if(!c)return '<div class="ip-hugecard backd"></div>';
+  var suit=PK_SUITS[c.s], rk=pkRankTxt(c.r);
+  var corner='<span class="ip-corner tl"><b>'+rk+'</b><i>'+suit+'</i></span>'
+    +'<span class="ip-corner br"><b>'+rk+'</b><i>'+suit+'</i></span>';
+  var mid="";
+  if(c.r===14){
+    mid='<div class="ip-ace"><span>'+suit+'</span></div>';
+  }else if(c.r>=11){
+    mid='<div class="ip-court"><span class="ip-court-s">'+suit+'</span>'
+      +'<span class="ip-court-l">'+rk+'</span>'
+      +'<span class="ip-court-s cs-b">'+suit+'</span></div>';
+  }else{
+    var ps=HL_PIPS[c.r]||[];
+    mid='<div class="ip-pips">'+ps.map(function(p){
+      return '<span class="ip-pip'+(p[2]?" inv":"")+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+suit+'</span>';
+    }).join("")+'</div>';
+  }
+  return '<div class="ip-hugecard'+((c.s===1||c.s===2)?" red":"")+((c.r>=13)?" hot":"")+'">'
+    +corner+mid+'</div>';
+}
+function hlFlipHTML(c,mode){
+  var inner=(mode==="back")?" showback":"";
+  var cls=(mode==="going")?" going":(mode==="done")?" done":"";
+  return '<div class="ip-flip'+cls+'"><div class="ip-flip-in'+inner+'">'
+    +'<div class="ip-flip-f face">'+hlCardHTML(c)+'</div>'
+    +'<div class="ip-flip-f back">'+hlCardHTML(null)+'</div>'
+    +'<i class="ip-edge l"></i><i class="ip-edge r"></i></div></div>';
+}
+function hlHud(){
+  var s=$("hlHudScore");if(s)s.textContent="SCORE "+HL.score;
+  var b=$("hlHudBest");if(b){var best=window.HS?(HS.best("hl")||0):0;b.textContent="BEST "+Math.max(best,HL.score);}
+  var st=$("hlStreak");
+  if(st){
+    if(HL.streak>=2)st.innerHTML="🔥 <b>"+HL.streak+"</b> 連勝中！";
+    else if(HL.streak===1)st.innerHTML="連勝 <b>1</b>";
+    else st.textContent="連勝 0";
+    st.classList.toggle("hot",HL.streak>=5);
+  }
+  var mk=$("hlScaleMark");if(mk&&HL.cur)mk.style.left=((HL.cur.r-2)/12*100)+"%";
+}
+function hlRenderCards(nextMode){
+  var cur=$("hlCur"),nx=$("hlNext");
+  if(cur&&HL.cur)cur.innerHTML=hlFlipHTML(HL.cur,"done");
+  if(nx&&HL.next)nx.innerHTML=hlFlipHTML(HL.next,nextMode||"back");
+}
+function hlBang(txt,cls){
+  var el=$("hlBang");if(!el)return;
+  el.textContent=txt;
+  el.className="pz-bang"+(cls?" "+cls:"");
+  el.hidden=false;
+  void el.offsetWidth;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){el.hidden=true;},1250);
+}
+function hlSetBtns(on){
+  var h=$("hlBtnHigh"),l=$("hlBtnLow");
+  if(h)h.disabled=!on;
+  if(l)l.disabled=!on;
+}
+function hlStart(){
+  hlClearTimers();
+  HL.deck=pkShuffled();
+  HL.score=0;HL.streak=0;HL.paid=false;HL.busy=false;
+  HL.cur=hlDraw();HL.next=hlDraw();
+  HL.state="play";
+  var ov=$("hlOverlay");if(ov)ov.hidden=true;
+  var ue=$("hlUe");if(ue){ue.hidden=true;ue.innerHTML="";}
+  var cf=$("hlConfetti");if(cf)cf.innerHTML="";
+  var msg=$("hlMsg");if(msg)msg.textContent="次に出るカードは、いまのカードより高い？ 低い？";
+  hlRenderCards("back");hlHud();hlSetBtns(true);
+}
+function hlGuess(high){
+  if(HL.state!=="play"||HL.busy||!HL.cur||!HL.next)return;
+  HL.busy=true;hlSetBtns(false);
+  var nx=$("hlNext");
+  if(nx)nx.innerHTML=hlFlipHTML(HL.next,"going");
+  try{if(navigator.vibrate)navigator.vibrate(30);}catch(e){}
+  hlLater(function(){
+    if(HL.state!=="play")return;
+    if(nx)nx.innerHTML=hlFlipHTML(HL.next,"done");
+    var tie=HL.next.r===HL.cur.r;
+    var win=!tie&&(high?(HL.next.r>HL.cur.r):(HL.next.r<HL.cur.r));
+    var msg=$("hlMsg");
+    if(win){
+      HL.streak++;
+      var pts=100+(HL.streak-1)*50;
+      HL.score+=pts;
+      hlHud();
+      var st=$("hlStreak");
+      if(st){st.classList.remove("pop");void st.offsetWidth;st.classList.add("pop");}
+      if(HL.streak===5||HL.streak===7||HL.streak>=10)hlBang(HL.streak+"連勝！！","fever");
+      else if(HL.streak>=3)hlBang(HL.streak+"連勝！","");
+      else hlBang("正解！ +"+pts,"");
+      if(HL.streak>=5)mgConfetti($("hlConfetti"),30,["#ffd23f","#ff5c9e","#59c2ff","#2fbf71","#ff9f1e"]);
+      if(msg)msg.innerHTML="正解！ <b>+"+pts+"点</b>（ "+pkRankTxt(HL.cur.r)+" → "+pkRankTxt(HL.next.r)+" ）次も当てよう！";
+      hlLater(function(){
+        if(HL.state!=="play")return;
+        HL.cur=HL.next;HL.next=hlDraw();
+        HL.busy=false;
+        hlRenderCards("back");hlHud();hlSetBtns(true);
+        if(msg)msg.textContent="次に出るカードは、いまのカードより高い？ 低い？";
+      },820);
+    }else{
+      hlBang(tie?"同じ数字…外れ！":"外れ！","");
+      var fl=$("hlFlash");if(fl)mgFlash(fl,false);
+      try{if(navigator.vibrate)navigator.vibrate([60,40,60]);}catch(e){}
+      if(msg)msg.innerHTML=(tie?"同じ数字は外れ… ":(high?"高くなかった… ":"低くなかった… "))
+        +pkRankTxt(HL.cur.r)+" → "+pkRankTxt(HL.next.r)+" でゲームオーバー";
+      hlLater(hlGameOver,1100);
+    }
+  },980);
+}
+function hlGameOver(){
+  if(HL.state!=="play")return;
+  HL.state="over";HL.busy=false;
+  if(window.HS)HS.record("hl",HL.score);
+  var reward=Math.max(0,Math.min(500,Math.floor(HL.score/10)));
+  var ov=$("hlOverlay");if(!ov)return;
+  var ttl=ov.querySelector(".rt-ov-ttl");if(ttl)ttl.textContent="ゲームオーバー";
+  var tx=$("hlOvTx");
+  if(tx)tx.innerHTML="SCORE <b>"+HL.score+"</b> ・ <b>"+HL.streak+"連勝</b>で終了<br>報酬 <b>"+reward+"パラコイン</b>";
+  var sb=$("hlStartBtn");if(sb)sb.textContent="▶ もう一度";
+  ov.hidden=false;
+  hlHud();
+  if(HL.streak>=5)mgConfetti($("hlConfetti"),26,["#ffd23f","#ff5c9e","#59c2ff","#2fbf71"]);
+  if(reward>0&&!HL.paid){
+    HL.paid=true;
+    hlLater(function(){ueStack($("hlUe"),ueChunks(reward),{onChunk:function(a){S.coin+=a;renderStats();}});},450);
+  }
+}
+window.__hlStop=function(){hlClearTimers();};
+window.__hlReset=function(){
+  hlClearTimers();
+  HL.state="ready";HL.score=0;HL.streak=0;HL.busy=false;HL.paid=false;
+  if(!HL.cur){HL.deck=pkShuffled();HL.cur=hlDraw();HL.next=hlDraw();}
+  var ov=$("hlOverlay");if(!ov)return;
+  var ttl=ov.querySelector(".rt-ov-ttl");if(ttl)ttl.textContent="ハイアンドロー";
+  var tx=$("hlOvTx");
+  if(tx)tx.innerHTML='次は <b class="hl-t-high">▲高い</b> か <b class="hl-t-low">▼低い</b> か、当て続けろ！';
+  var sb=$("hlStartBtn");if(sb)sb.textContent="▶ スタート";
+  var ue=$("hlUe");if(ue){ue.hidden=true;ue.innerHTML="";}
+  var cf=$("hlConfetti");if(cf)cf.innerHTML="";
+  ov.hidden=false;
+  hlRenderCards("back");hlHud();hlSetBtns(false);
+};
+/* read-only state snapshot (play-testing / debugging) */
+window.__hlState=function(){
+  return {state:HL.state,score:HL.score,streak:HL.streak,busy:HL.busy,
+    cur:HL.cur?HL.cur.r:null,next:HL.next?HL.next.r:null,
+    best:(window.HS?(HS.best("hl")||0):0)};
+};
+window.__hlGuess=hlGuess;
+window.__on("hlStartBtn",hlStart);
+window.__on("hlBtnHigh",function(){hlGuess(true);});
+window.__on("hlBtnLow",function(){hlGuess(false);});
+window.__on("hlBack",function(){window.__hlStop();mgShow("hub");});
+window.__on("mgToHighLow",function(){mgShow("highlow");});
+var _hlShow=window.mgShow;
+window.mgShow=function(which){
+  _hlShow(which);
+  var el=$("mgHighLow");if(el)el.style.display=(which==="highlow")?"":"none";
+  if(which!=="highlow"&&window.__hlStop){window.__hlStop();if(window.__hlReset)window.__hlReset();}
+  if(which==="highlow"&&window.__hlReset)window.__hlReset();
+};
+var _hlStopAll=window.mgStopAll;
+window.mgStopAll=function(){
+  _hlStopAll();
+  if(window.__hlStop){window.__hlStop();if(window.__hlReset)window.__hlReset();}
+};
+})();
+</script>
 </body>
 </html>
