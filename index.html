@@ -3937,10 +3937,19 @@ img{-webkit-user-drag:none}
           <div class="c1-progress" aria-hidden="true"><i id="c1ProgFill"></i></div>
           <button type="button" class="c1-bigcard" id="c1BigCard" aria-label="カードをめくる">
             <span class="c1-bigcard-inner" id="c1BigInner">
-              <span class="c1-bigface">
+              <span class="c1-face c1-face-front" id="c1FaceF">
+                <span class="c1-pip tl">101</span>
                 <span class="c1-biglabel">NEXT CARD</span>
-                <span class="c1-bignum" id="c1BigNum">101</span>
-                <span class="c1-bigsub" id="c1BigSub">タップしてめくる</span>
+                <span class="c1-bignum">101</span>
+                <span class="c1-bigsub">タップしてめくる</span>
+                <span class="c1-pip br">101</span>
+              </span>
+              <span class="c1-face c1-face-back" id="c1FaceB">
+                <span class="c1-pip tl">101</span>
+                <span class="c1-biglabel">NEXT CARD</span>
+                <span class="c1-bignum">101</span>
+                <span class="c1-bigsub">タップしてめくる</span>
+                <span class="c1-pip br">101</span>
               </span>
             </span>
           </button>
@@ -21056,19 +21065,30 @@ window.mgStopAll=function(){
 .c1-progress{width:min(300px,84%);height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
 .c1-progress i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff5c9e);transition:width .25s ease}
 .c1-stage.danger .c1-progress i{background:linear-gradient(90deg,#ff5040,#ffb300)}
-.c1-bigcard{position:relative;width:min(248px,68vw);aspect-ratio:3/4.15;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:900px;filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
+/* a real playing card : 5:7 trump proportions, a white paper margin,
+   corner indices top-left / bottom-right, a printed inner frame, a gloss
+   sheen, and the rest of the deck peeking out underneath the top card */
+.c1-bigcard{position:relative;width:min(244px,68vw);aspect-ratio:5/7;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:1100px;filter:drop-shadow(0 20px 18px rgba(0,0,0,.55))}
+.c1-bigcard:before,.c1-bigcard:after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(155deg,#402a6e,#22113f);border:2px solid rgba(255,243,176,.4);box-shadow:inset 0 0 0 5px rgba(255,255,255,.07),inset 0 0 0 7px rgba(0,0,0,.25)}
+.c1-bigcard:before{transform:rotate(-2.8deg) translate(-4px,3px)}
+.c1-bigcard:after{transform:rotate(2deg) translate(4px,2px)}
 .c1-bigcard:active{transform:scale(.985)}
 .c1-bigcard:disabled{cursor:default}
-.c1-bigcard-inner{display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .13s ease-in}
-.c1-bigcard.flipping .c1-bigcard-inner{transform:rotateY(88deg) scale(1.05)}
-.c1-bigcard.fastflip .c1-bigcard-inner{transition-duration:.05s}
-.c1-bigface{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;border-radius:20px;
+.c1-bigcard-inner{position:relative;z-index:1;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .48s cubic-bezier(.25,.75,.3,1)}
+.c1-face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;overflow:hidden;
   background:linear-gradient(165deg,#fffdf4 0%,#fff3c4 38%,#ffe082 72%,#f5c542 100%);color:#4a2c00;
-  border:3px solid #fff3b0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(160,110,10,.28),0 0 0 2px rgba(122,82,0,.55),0 0 26px rgba(255,190,40,.35);
-  outline:2px dashed rgba(122,82,0,.35);outline-offset:-11px}
-.c1-bigcard.is-danger .c1-bigface{background:linear-gradient(165deg,#fff7e8,#ffd9a8 45%,#ffb26b);border-color:#ffe1b0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(160,60,10,.3),0 0 0 2px rgba(140,50,0,.55),0 0 30px rgba(255,140,40,.5)}
-.c1-bigcard.is-last .c1-bigface{background:linear-gradient(165deg,#ff9a8a,#e5322d 55%,#a31212);color:#fff;border-color:#ffb3ab;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -14px 24px rgba(60,0,0,.45),0 0 0 2px rgba(90,0,0,.7),0 0 38px rgba(255,60,40,.75);outline-color:rgba(255,255,255,.5);animation:c1LastPulse .38s ease-in-out infinite alternate}
-@keyframes c1LastPulse{from{transform:scale(1)}to{transform:scale(1.025)}}
+  border:2px solid #fff6c8;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(160,110,10,.28),inset 0 0 0 5px #fffdf6,inset 0 0 0 6.5px rgba(122,82,0,.4),0 0 26px rgba(255,190,40,.35);
+  backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.c1-face:before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(115deg,rgba(255,255,255,.38) 0%,rgba(255,255,255,0) 42%);pointer-events:none}
+.c1-face:after{content:"";position:absolute;inset:11px;border:1.5px solid rgba(122,82,0,.32);border-radius:8px;pointer-events:none}
+.c1-face-back{transform:rotateY(180deg)}
+.c1-biglabel,.c1-bignum,.c1-bigsub{position:relative}
+.c1-pip{position:absolute;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:20px;line-height:1;opacity:.9}
+.c1-pip.tl{top:16px;left:17px}
+.c1-pip.br{bottom:16px;right:17px;transform:rotate(180deg)}
+.c1-bigcard.is-danger .c1-face{background:linear-gradient(165deg,#fff7e8,#ffd9a8 45%,#ffb26b);border-color:#ffe1b0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(160,60,10,.3),inset 0 0 0 5px #fff8ea,inset 0 0 0 6.5px rgba(140,50,0,.45),0 0 30px rgba(255,140,40,.5)}
+.c1-bigcard.is-last .c1-face{background:linear-gradient(165deg,#ff9a8a,#e5322d 55%,#a31212);color:#fff;border-color:#ffb3ab;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -14px 24px rgba(60,0,0,.45),inset 0 0 0 5px #ff8a7a,inset 0 0 0 6.5px rgba(255,255,255,.5),0 0 38px rgba(255,60,40,.75)}
+.c1-bigcard.is-last .c1-face:after{border-color:rgba(255,255,255,.55)}
 .c1-biglabel{font-size:11px;font-weight:900;letter-spacing:.28em;color:rgba(122,82,0,.75)}
 .c1-bigcard.is-last .c1-biglabel{color:rgba(255,255,255,.85)}
 .c1-bignum{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:104px;line-height:.95;letter-spacing:-.02em;text-shadow:0 4px 0 rgba(122,52,0,.35)}
@@ -21092,13 +21112,14 @@ window.mgStopAll=function(){
 .c1-stage.z3 .c1-single:before{color:rgba(255,70,45,.07)}
 .c1-stage.z4 .c1-single:before{color:rgba(255,60,40,.14)}
 .c1-stage.z5 .c1-single:before{color:rgba(255,60,40,.2)}
-.c1-bigcard.z1 .c1-bigface{background:linear-gradient(165deg,#fff8dc 0%,#ffe9a0 40%,#ffc95e 75%,#eda32c 100%)}
-.c1-bigcard.z2 .c1-bigface{background:linear-gradient(165deg,#ffedc2 0%,#ffb85e 42%,#ff8a2a 78%,#e56a00 100%);border-color:#ffd9a0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(140,60,0,.35),0 0 0 2px rgba(110,50,0,.6),0 0 30px rgba(255,130,30,.5)}
+.c1-bigcard.z1 .c1-face{background:linear-gradient(165deg,#fff8dc 0%,#ffe9a0 40%,#ffc95e 75%,#eda32c 100%)}
+.c1-bigcard.z2 .c1-face{background:linear-gradient(165deg,#ffedc2 0%,#ffb85e 42%,#ff8a2a 78%,#e56a00 100%);border-color:#ffd9a0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(140,60,0,.35),inset 0 0 0 5px #fff3d0,inset 0 0 0 6.5px rgba(110,50,0,.45),0 0 30px rgba(255,130,30,.5)}
 .c1-bigcard.z2 .c1-bignum{text-shadow:0 4px 0 rgba(110,45,0,.45)}
-.c1-bigcard.z3 .c1-bigface{background:linear-gradient(165deg,#ffd9a8 0%,#ff8a4d 40%,#f4501e 78%,#c22e0d 100%);color:#3d0d00;border-color:#ffc9a3;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -14px 24px rgba(90,15,0,.4),0 0 0 2px rgba(90,20,0,.65),0 0 36px rgba(255,80,30,.65)}
+.c1-bigcard.z3 .c1-face{background:linear-gradient(165deg,#ffd9a8 0%,#ff8a4d 40%,#f4501e 78%,#c22e0d 100%);color:#3d0d00;border-color:#ffc9a3;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -14px 24px rgba(90,15,0,.4),inset 0 0 0 5px #ffb98a,inset 0 0 0 6.5px rgba(90,20,0,.5),0 0 36px rgba(255,80,30,.65)}
 .c1-bigcard.z3 .c1-bignum{color:#fff;text-shadow:0 4px 0 rgba(90,10,0,.75),0 0 18px rgba(255,255,255,.3)}
 .c1-bigcard.z3 .c1-biglabel{color:rgba(255,255,255,.85)}
-.c1-bigcard.z4 .c1-bigface{background:linear-gradient(165deg,#ff9a7a 0%,#f43d1e 48%,#b31212 100%);color:#fff;border-color:#ffb3ab;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -14px 24px rgba(60,0,0,.5),0 0 0 2px rgba(90,0,0,.7),0 0 42px rgba(255,50,30,.8)}
+.c1-bigcard.z4 .c1-face{background:linear-gradient(165deg,#ff9a7a 0%,#f43d1e 48%,#b31212 100%);color:#fff;border-color:#ffb3ab;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -14px 24px rgba(60,0,0,.5),inset 0 0 0 5px #ff9a7a,inset 0 0 0 6.5px rgba(255,255,255,.45),0 0 42px rgba(255,50,30,.8)}
+.c1-bigcard.z3 .c1-face:after,.c1-bigcard.z4 .c1-face:after{border-color:rgba(255,255,255,.5)}
 .c1-bigcard.z4 .c1-bignum{color:#fff;text-shadow:0 4px 0 rgba(90,0,0,.8),0 0 22px rgba(255,255,255,.35)}
 .c1-bigcard.z4 .c1-biglabel{color:rgba(255,255,255,.9)}
 .c1-bigcard.z4{animation:c1Beat 0.95s ease-in-out infinite}
@@ -21150,7 +21171,7 @@ window.mgStopAll=function(){
 .c1-lose{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:27px;color:#ff8f8f;line-height:1.4;
   text-shadow:0 3px 0 rgba(90,0,0,.9),0 0 20px rgba(255,60,60,.6)}
 @media (prefers-reduced-motion: reduce){
-  .c1-stage.danger .c1-turnbar-num,.c1-bigcard.is-last .c1-bigface,.c1-bigcard.z4,.c1-bigcard.z5,.c1-stage.z4,.c1-stage.z5{animation:none}
+  .c1-stage.danger .c1-turnbar-num,.c1-bigcard.z4,.c1-bigcard.z5,.c1-stage.z4,.c1-stage.z5{animation:none}
   .c1-role.show,.c1-dirarrow.go,.c1-fx-inner.pop,.c1-fx-arrow.spin{animation:none}
   .c1-bigcard-inner,.c1-stage,.c1-single:before{transition:none}
 }
@@ -21165,8 +21186,10 @@ window.mgStopAll=function(){
    a flip, fate may strike : SKIP 10 / 20 / 30 flips that many
    cards in a row for the SAME player (if the chain reaches
    the "1", that player loses on the spot), or REVERSE flips
-   the turn rotation (shown by the HUD, the big arrow and a
-   handover overlay). Whoever flips the "1" loses ; all other
+   the turn rotation (shown by the HUD and the big arrow).
+   Turn changes never cover the card : the flipped card stays
+   face-up on the table and only the turn indicator moves.
+   Whoever flips the "1" loses ; all other
    players win. No score, no ranking, no coins — win / lose
    only. Leaving the screen stops every timer and resets to
    the setup overlay (__c1Stop / __c1Reset), per house rules.
@@ -21175,7 +21198,7 @@ window.mgStopAll=function(){
 "use strict";
 function $(id){return document.getElementById(id);}
 var C1_COLS=["#ffd23f","#59c2ff","#ff5c9e","#3ddc84"];
-var C1={state:"setup",count:2,turn:0,dir:1,next:101,busy:false,loser:-1,timers:[]};
+var C1={state:"setup",count:2,turn:0,dir:1,next:101,busy:false,loser:-1,timers:[],faceBack:false};
 function c1Later(fn,ms){var t=setTimeout(fn,ms);C1.timers.push(t);return t;}
 function c1ClearTimers(){for(var i=0;i<C1.timers.length;i++)clearTimeout(C1.timers[i]);C1.timers=[];}
 function c1Name(i){return "プレイヤー"+(i+1);}
@@ -21200,21 +21223,36 @@ function c1ZoneMsg(){
   else if(n===1)c1Msg("💀 つぎは「1」…めくったら負け！ 誰の番だ…！？");
 }
 function c1BuildGrid(){ /* single-card mode: no grid to build */ }
+function c1SubText(n){
+  if(n===1)return "💀 めくったら負け！";
+  if(n<=5)return "💀 あと"+(n-1)+"回で「1」…！";
+  if(n<=15)return "⚠ 「1」が近い…タップしてめくる";
+  return "タップしてめくる";
+}
+/* paint one card face (centre number + both corner indices + sub line) */
+function c1FillFace(face,n){
+  if(!face)return;
+  var num=face.querySelector(".c1-bignum");if(num)num.textContent=n;
+  var pips=face.querySelectorAll(".c1-pip");
+  for(var i=0;i<pips.length;i++)pips[i].textContent=n;
+  var sub=face.querySelector(".c1-bigsub");if(sub)sub.textContent=c1SubText(n);
+}
+function c1ResetCardFace(){
+  C1.faceBack=false;
+  var inn=$("c1BigInner");
+  if(inn)inn.style.transform="rotateY(0deg)";
+}
 function c1SyncCard(){
-  var card=$("c1BigCard"),num=$("c1BigNum"),sub=$("c1BigSub");
+  var card=$("c1BigCard");
   if(!card)return;
   var n=C1.next,z=c1ZoneOf(Math.max(1,n));
   card.classList.remove("z0","z1","z2","z3","z4","z5");
   card.classList.add("z"+z);
   card.classList.toggle("is-danger",n<=15&&n>1);
   card.classList.toggle("is-last",n===1);
-  if(num)num.textContent=(C1.state==="over")?"1":(n>=1?n:"―");
-  if(sub){
-    if(n===1)sub.textContent="💀 めくったら負け！";
-    else if(n<=5)sub.textContent="💀 あと"+(n-1)+"回で「1」…！";
-    else if(n<=15)sub.textContent="⚠ 「1」が近い…タップしてめくる";
-    else sub.textContent="タップしてめくる";
-  }
+  var disp=n>=1?n:1;
+  c1FillFace($("c1FaceF"),disp);
+  c1FillFace($("c1FaceB"),disp);
   card.disabled=!!C1.busy||C1.state!=="play";
   var pile=$("c1PileTxt");if(pile)pile.textContent="残り "+c1Remaining()+"枚";
   var bar=$("c1ProgFill");if(bar)bar.style.width=(c1Remaining()/101*100)+"%";
@@ -21299,20 +21337,14 @@ function c1SetupOv(){
   c1Msg("人数を選んでスタート！");
   c1Render();
 }
-function c1Handover(){
-  c1Ov('<p class="rt-ov-tx">スマホを渡してね</p>'
-    +'<img class="kv-img" src="assets/mg_count101.webp" alt="101カウントダウン" style="object-position:50% 30%">'
-    +'<p class="cn-ovname" style="color:'+C1_COLS[C1.turn]+'">'+c1Name(C1.turn)+' さんの番です</p>'
-    +'<p class="rt-ov-tx">つぎにめくるのは <b style="color:#ffd23f;font-size:19px">'+C1.next+'</b> ― 残り '+c1Remaining()+'枚 ・ '+(C1.dir>0?"➡ 順まわり":"⬅ 逆まわり")+'</p>'
-    +'<button type="button" class="btn gold rt-start" id="c1GoBtn">▶ 準備OK</button>');
-}
 function c1StartGame(){
   c1ClearTimers();c1HideFx();
   C1.turn=0;C1.dir=1;C1.next=101;C1.busy=false;C1.loser=-1;
   C1.state="play";
+  c1ResetCardFace();
   var cf=$("c1Confetti");if(cf)cf.innerHTML="";
   c1Render();c1ZoneMsg();
-  c1Handover();
+  c1RolePop();
 }
 /* flip the current card (logic only) ; returns true when the "1" fell */
 function c1FlipOne(){
@@ -21322,27 +21354,36 @@ function c1FlipOne(){
   try{if(navigator.vibrate)navigator.vibrate(wasOne?[80,40,120]:18);}catch(e){}
   return wasOne;
 }
-/* one visual flip : card tips edge-on, number swaps at the midpoint, tips back.
-   fast=true is the rapid-fire version used inside a SKIP chain. */
+/* one visual flip : a REAL 180° turn of the physical card. The hidden
+   face is pre-loaded with the card this flip reveals, so the card turns
+   over and lands on the next number — flips alternate front/back like a
+   card being turned again and again. fast=true is the SKIP-chain speed :
+   still slow enough that every single flip reads as one card turning. */
 function c1VisualFlip(fast,cb){
-  var card=$("c1BigCard");
-  var half=fast?52:135;
-  if(card){card.classList.add("flipping");if(fast)card.classList.add("fastflip");}
+  var inner=$("c1BigInner");
+  var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var dur=rm?60:(fast?230:480);
+  var reveal=Math.max(1,C1.next-1);
+  c1FillFace($(C1.faceBack?"c1FaceF":"c1FaceB"),reveal);
+  var fell=false;
+  if(inner){
+    inner.style.transitionDuration=dur+"ms";
+    inner.style.transform=C1.faceBack?"rotateY(0deg)":"rotateY(180deg)";
+  }
+  C1.faceBack=!C1.faceBack;
   c1Later(function(){
-    var fell=c1FlipOne();
+    fell=c1FlipOne();
     c1Render();
-    c1Later(function(){
-      if(card){card.classList.remove("flipping");card.classList.remove("fastflip");}
-      cb(fell);
-    },half);
-  },half);
+  },Math.round(dur/2));
+  c1Later(function(){cb(fell);},dur+30);
 }
-function c1NextTurn(dramatic){
+function c1NextTurn(){
   C1.turn=((C1.turn+C1.dir)%C1.count+C1.count)%C1.count;
   C1.busy=false;
   c1Render();c1ZoneMsg();
-  if(dramatic){c1Handover();}
-  else c1RolePop();
+  /* the flipped card stays face-up on the table — only the turn
+     indicator changes ; no handover screen ever covers the card */
+  c1RolePop();
 }
 function c1DoTurn(){
   if(C1.state!=="play"||C1.busy)return;
@@ -21365,17 +21406,20 @@ function c1DoTurn(){
       var done=0;
       var step=function(){
         if(C1.state!=="play")return;
-        if(done>=skipN){c1HideFx();c1NextTurn(true);return;}
+        if(done>=skipN){c1NextTurn();return;}
         done++;
         c1VisualFlip(true,function(f){
           if(C1.state!=="play")return;
-          if(f){c1HideFx();c1Later(c1GameOver,650);return;}
+          if(f){c1Later(c1GameOver,650);return;}
           if(C1.next===15||C1.next===10||C1.next===5)c1Bang("⚠ あと"+C1.next+"枚…！","");
+          if(done<skipN)c1Msg("⚡ スキップ"+skipN+"！ 一気にめくれている… 残り "+(skipN-done)+"枚");
           step();
         });
       };
-      /* the pause IS the show : everyone reads スキップN before the storm */
-      c1Later(step,1150);
+      /* the pause IS the show : everyone reads スキップN first — then the
+         announcement clears off the table so every single flip of the
+         chain is visible on the card, one card turning at a time */
+      c1Later(function(){c1HideFx();step();},1150);
     }else if(r<0.16){
       /* REVERSE : announce BIG with a spinning direction arrow */
       C1.dir*=-1;
@@ -21388,9 +21432,9 @@ function c1DoTurn(){
       try{if(navigator.vibrate)navigator.vibrate([60,40,60]);}catch(e){}
       c1Render();
       c1Msg("🔄 リバース！ 回転が逆になった ― つぎは "+nxt+" から");
-      c1Later(function(){c1HideFx();c1NextTurn(true);},1500);
+      c1Later(function(){c1HideFx();c1NextTurn();},1500);
     }else{
-      c1Later(function(){c1NextTurn(false);},260);
+      c1Later(function(){c1NextTurn();},260);
     }
   });
 }
@@ -21420,6 +21464,7 @@ window.__c1Stop=function(){c1ClearTimers();c1HideFx();};
 window.__c1Reset=function(){
   c1ClearTimers();c1HideFx();
   C1.state="setup";C1.busy=false;C1.turn=0;C1.dir=1;C1.next=101;C1.loser=-1;
+  c1ResetCardFace();
   var cf=$("c1Confetti");if(cf)cf.innerHTML="";
   var st=$("c1Stage");if(st)st.classList.remove("danger");
   c1SetupOv();
@@ -21447,7 +21492,6 @@ window.__c1TestFx=function(kind,n){
       }
       if(el.id==="c1BigCard"){c1DoTurn();return;}
       if(el.id==="c1StartBtn"){c1OvHide();c1StartGame();return;}
-      if(el.id==="c1GoBtn"){c1OvHide();return;}
       if(el.id==="c1AgainBtn"){c1OvHide();c1StartGame();return;}
       if(el.id==="c1SetupBtn"){c1OvHide();c1SetupOv();return;}
       if(el.id==="c1TurnBar"){c1DoTurn();return;}
