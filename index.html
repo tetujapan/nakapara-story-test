@@ -3933,8 +3933,28 @@ img{-webkit-user-drag:none}
         <div class="rt-hud"><span id="c1HudLeft">残り 101枚</span><span id="c1HudDir">回転 ➡︎ 順まわり</span><span id="c1HudTurn">―</span></div>
         <div class="c1-players" id="c1Players"></div>
         <div class="c1-turnbar" id="c1TurnBar"><span class="c1-turnbar-lb">つぎにめくるのは</span><b class="c1-turnbar-num" id="c1NextNum">101</b><span class="c1-turnbar-turn" id="c1TurnName">プレイヤー1 の番</span></div>
-        <div class="c1-grid" id="c1Grid"></div>
-        <p class="c1-msg" id="c1Msg">光っているカードをタップしてめくろう！</p>
+        <div class="c1-single" id="c1Single">
+          <div class="c1-progress" aria-hidden="true"><i id="c1ProgFill"></i></div>
+          <button type="button" class="c1-bigcard" id="c1BigCard" aria-label="カードをめくる">
+            <span class="c1-bigcard-inner" id="c1BigInner">
+              <span class="c1-bigface">
+                <span class="c1-biglabel">NEXT CARD</span>
+                <span class="c1-bignum" id="c1BigNum">101</span>
+                <span class="c1-bigsub" id="c1BigSub">タップしてめくる</span>
+              </span>
+            </span>
+          </button>
+          <div class="c1-pile" aria-hidden="true"><span id="c1PileTxt">残り 101枚</span><span class="c1-pile-dot">•</span><span>「1」をめくったら負け</span></div>
+        </div>
+        <p class="c1-msg" id="c1Msg">カードをタップしてめくろう！</p>
+        <div class="c1-fx" id="c1Fx" hidden>
+          <div class="c1-fx-inner" id="c1FxInner">
+            <div class="c1-fx-kicker" id="c1FxKicker">⚡ スキップ発生！</div>
+            <div class="c1-fx-big" id="c1FxBig">スキップ20！</div>
+            <div class="c1-fx-arrow" id="c1FxArrow" hidden>➡</div>
+            <div class="c1-fx-sub" id="c1FxSub"></div>
+          </div>
+        </div>
         <div class="c1-dirarrow" id="c1DirArrow" aria-hidden="true">➡︎</div>
         <div class="pz-bang" id="c1Bang" hidden></div>
         <div class="mg-confetti" id="c1Confetti"></div>
@@ -21031,25 +21051,76 @@ window.mgStopAll=function(){
 .c1-turnbar-turn{flex:1;text-align:right;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:19px;line-height:1.25;color:#fff}
 .c1-stage.danger .c1-turnbar-num{color:#ff6b6b;text-shadow:0 3px 0 rgba(90,0,0,.9),0 0 26px rgba(255,60,60,.8);animation:c1Heart 0.62s ease-in-out infinite}
 @keyframes c1Heart{0%,100%{transform:scale(1)}30%{transform:scale(1.13)}}
-.c1-grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(9,1fr);grid-auto-rows:1fr;gap:3px;padding:6px 7px 2px}
-.c1-card{position:relative;border:1px solid rgba(255,217,122,.5);border-radius:6px;padding:0;cursor:pointer;min-height:0;
-  background:linear-gradient(180deg,#fff8e1,#ffe9a8);color:#4a2c00;
-  font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(11px,3.7vw,16px);line-height:1;
-  display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;
-  box-shadow:0 2px 4px rgba(0,0,0,.35)}
-.c1-card.last{background:linear-gradient(180deg,#ff8a7a,#e5322d);color:#fff;border-color:#ffb3ab;
-  text-shadow:0 1px 0 rgba(90,0,0,.8)}
-.c1-card.off{background:#1d1038;color:#574a85;border-color:rgba(255,255,255,.08);box-shadow:inset 0 2px 6px rgba(0,0,0,.6);
-  cursor:default;animation:c1Off .32s ease-out}
-.c1-card.off.last{background:#3d0f1e;color:#8a4455}
-@keyframes c1Off{0%{transform:rotateX(0)}45%{transform:rotateX(88deg) scale(1.12)}100%{transform:rotateX(0)}}
-.c1-card.next{border-color:#fff;z-index:2;transform:scale(1.13);
-  animation:c1NextPulse .5s ease-in-out infinite alternate}
-@keyframes c1NextPulse{from{box-shadow:0 0 0 2px #ffd23f,0 0 8px rgba(255,210,63,.65)}to{box-shadow:0 0 0 3px #ffd23f,0 0 20px rgba(255,210,63,1)}}
-.c1-card.next.last{transform:scale(1.18);animation:c1LastPulse .34s ease-in-out infinite alternate}
-@keyframes c1LastPulse{from{box-shadow:0 0 0 2px #ff5040,0 0 10px rgba(255,60,40,.8)}to{box-shadow:0 0 0 3.5px #ff5040,0 0 26px rgba(255,60,40,1)}}
-.c1-card.wrong{animation:c1Wrong .3s ease-in-out}
-@keyframes c1Wrong{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+/* --- single-card stage (v124) : ONE big card only --- */
+.c1-single{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 16px 2px;position:relative}
+.c1-progress{width:min(300px,84%);height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.c1-progress i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff5c9e);transition:width .25s ease}
+.c1-stage.danger .c1-progress i{background:linear-gradient(90deg,#ff5040,#ffb300)}
+.c1-bigcard{position:relative;width:min(248px,68vw);aspect-ratio:3/4.15;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:900px;filter:drop-shadow(0 22px 22px rgba(0,0,0,.55))}
+.c1-bigcard:active{transform:scale(.985)}
+.c1-bigcard:disabled{cursor:default}
+.c1-bigcard-inner{display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .13s ease-in}
+.c1-bigcard.flipping .c1-bigcard-inner{transform:rotateY(88deg) scale(1.05)}
+.c1-bigcard.fastflip .c1-bigcard-inner{transition-duration:.05s}
+.c1-bigface{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:100%;border-radius:20px;
+  background:linear-gradient(165deg,#fffdf4 0%,#fff3c4 38%,#ffe082 72%,#f5c542 100%);color:#4a2c00;
+  border:3px solid #fff3b0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(160,110,10,.28),0 0 0 2px rgba(122,82,0,.55),0 0 26px rgba(255,190,40,.35);
+  outline:2px dashed rgba(122,82,0,.35);outline-offset:-11px}
+.c1-bigcard.is-danger .c1-bigface{background:linear-gradient(165deg,#fff7e8,#ffd9a8 45%,#ffb26b);border-color:#ffe1b0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(160,60,10,.3),0 0 0 2px rgba(140,50,0,.55),0 0 30px rgba(255,140,40,.5)}
+.c1-bigcard.is-last .c1-bigface{background:linear-gradient(165deg,#ff9a8a,#e5322d 55%,#a31212);color:#fff;border-color:#ffb3ab;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -14px 24px rgba(60,0,0,.45),0 0 0 2px rgba(90,0,0,.7),0 0 38px rgba(255,60,40,.75);outline-color:rgba(255,255,255,.5);animation:c1LastPulse .38s ease-in-out infinite alternate}
+@keyframes c1LastPulse{from{transform:scale(1)}to{transform:scale(1.025)}}
+.c1-biglabel{font-size:11px;font-weight:900;letter-spacing:.28em;color:rgba(122,82,0,.75)}
+.c1-bigcard.is-last .c1-biglabel{color:rgba(255,255,255,.85)}
+.c1-bignum{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:104px;line-height:.95;letter-spacing:-.02em;text-shadow:0 4px 0 rgba(122,52,0,.35)}
+.c1-bigcard.is-last .c1-bignum{text-shadow:0 4px 0 rgba(90,0,0,.7),0 0 24px rgba(255,255,255,.35)}
+.c1-bigsub{font-size:13px;font-weight:900;color:rgba(74,44,0,.8);background:rgba(255,255,255,.55);border-radius:99px;padding:5px 14px}
+.c1-bigcard.is-last .c1-bigsub{color:#7a0d0d;background:#fff}
+.c1-pile{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#c9b6ea}
+.c1-pile #c1PileTxt{color:#ffe9a8;font-size:13px}
+.c1-pile-dot{opacity:.5}
+/* --- dread stages (v124) : the whole table darkens as "1" approaches ---
+   Zone 0: 101-61 bright gold / Zone 1: 60-31 amber / Zone 2: 30-16 orange
+   Zone 3: 15-6 red-dark / Zone 4: 5-2 critical heartbeat / Zone 5: the "1" */
+.c1-stage{transition:background .6s ease,border-color .6s ease,box-shadow .6s ease}
+.c1-stage.z1{border-color:rgba(255,180,60,.75);background:radial-gradient(120% 100% at 50% 0%,#3a1c3a,#180c26 75%)}
+.c1-stage.z2{border-color:rgba(255,130,40,.85);background:radial-gradient(120% 100% at 50% 0%,#3d1a10,#170a18 78%);box-shadow:0 0 0 1px rgba(255,120,30,.25),0 16px 32px rgba(0,0,0,.6)}
+.c1-stage.z3{border-color:rgba(255,80,50,.9);background:radial-gradient(120% 110% at 50% 0%,#3a0d12,#12040c 80%);box-shadow:0 0 0 2px rgba(255,60,40,.3),0 16px 32px rgba(0,0,0,.65)}
+.c1-stage.z4{border-color:#ff3b2f;background:radial-gradient(120% 110% at 50% 40%,#2b050a,#0a0206 82%);box-shadow:0 0 0 2px rgba(255,50,40,.5),0 0 34px rgba(255,40,30,.35),0 16px 32px rgba(0,0,0,.7);animation:c1StagePulse 0.95s ease-in-out infinite}
+.c1-stage.z5{border-color:#ff3b2f;background:radial-gradient(120% 110% at 50% 40%,#33060a,#070103 85%);box-shadow:0 0 0 2px rgba(255,50,40,.65),0 0 44px rgba(255,40,30,.5),0 16px 32px rgba(0,0,0,.75);animation:c1StagePulse 0.62s ease-in-out infinite}
+@keyframes c1StagePulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.13)}}
+.c1-single:before{content:"1";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:300px;color:rgba(255,60,40,0);pointer-events:none;line-height:1;transition:color .6s ease}
+.c1-stage.z3 .c1-single:before{color:rgba(255,70,45,.07)}
+.c1-stage.z4 .c1-single:before{color:rgba(255,60,40,.14)}
+.c1-stage.z5 .c1-single:before{color:rgba(255,60,40,.2)}
+.c1-bigcard.z1 .c1-bigface{background:linear-gradient(165deg,#fff8dc 0%,#ffe9a0 40%,#ffc95e 75%,#eda32c 100%)}
+.c1-bigcard.z2 .c1-bigface{background:linear-gradient(165deg,#ffedc2 0%,#ffb85e 42%,#ff8a2a 78%,#e56a00 100%);border-color:#ffd9a0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(140,60,0,.35),0 0 0 2px rgba(110,50,0,.6),0 0 30px rgba(255,130,30,.5)}
+.c1-bigcard.z2 .c1-bignum{text-shadow:0 4px 0 rgba(110,45,0,.45)}
+.c1-bigcard.z3 .c1-bigface{background:linear-gradient(165deg,#ffd9a8 0%,#ff8a4d 40%,#f4501e 78%,#c22e0d 100%);color:#3d0d00;border-color:#ffc9a3;box-shadow:inset 0 2px 0 rgba(255,255,255,.8),inset 0 -14px 24px rgba(90,15,0,.4),0 0 0 2px rgba(90,20,0,.65),0 0 36px rgba(255,80,30,.65)}
+.c1-bigcard.z3 .c1-bignum{color:#fff;text-shadow:0 4px 0 rgba(90,10,0,.75),0 0 18px rgba(255,255,255,.3)}
+.c1-bigcard.z3 .c1-biglabel{color:rgba(255,255,255,.85)}
+.c1-bigcard.z4 .c1-bigface{background:linear-gradient(165deg,#ff9a7a 0%,#f43d1e 48%,#b31212 100%);color:#fff;border-color:#ffb3ab;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -14px 24px rgba(60,0,0,.5),0 0 0 2px rgba(90,0,0,.7),0 0 42px rgba(255,50,30,.8)}
+.c1-bigcard.z4 .c1-bignum{color:#fff;text-shadow:0 4px 0 rgba(90,0,0,.8),0 0 22px rgba(255,255,255,.35)}
+.c1-bigcard.z4 .c1-biglabel{color:rgba(255,255,255,.9)}
+.c1-bigcard.z4{animation:c1Beat 0.95s ease-in-out infinite}
+.c1-bigcard.z5{animation:c1Beat 0.62s ease-in-out infinite}
+@keyframes c1Beat{0%,100%{transform:scale(1)}18%{transform:scale(1.035)}36%{transform:scale(1)}52%{transform:scale(1.028)}70%{transform:scale(1)}}
+/* --- big event FX : SKIP / REVERSE announcements (v124) --- */
+.c1-fx{position:absolute;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;background:radial-gradient(90% 70% at 50% 50%,rgba(10,2,24,.42),rgba(10,2,24,.86));pointer-events:none}
+.c1-fx[hidden]{display:none}
+.c1-fx-inner{text-align:center;padding:0 14px;max-width:100%}
+.c1-fx-inner.pop{animation:c1FxPop .95s cubic-bezier(.16,1.4,.3,1) both}
+@keyframes c1FxPop{0%{transform:scale(.35) rotate(-4deg);opacity:0}18%{transform:scale(1.14) rotate(1deg);opacity:1}32%{transform:scale(1)}78%{transform:scale(1.02);opacity:1}100%{transform:scale(1);opacity:1}}
+.c1-fx-kicker{display:inline-block;font-size:14px;font-weight:900;letter-spacing:.12em;color:#1a0b00;background:linear-gradient(180deg,#ffe98a,#f5c542);border-radius:99px;padding:6px 16px;box-shadow:0 4px 0 #8a5f00,0 10px 22px rgba(0,0,0,.5)}
+.c1-fx.is-rev .c1-fx-kicker{background:linear-gradient(180deg,#bfe3ff,#59c2ff);box-shadow:0 4px 0 #14507a,0 10px 22px rgba(0,0,0,.5)}
+.c1-fx-big{margin-top:12px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(52px,15vw,74px);line-height:1.02;color:#ffd23f;
+  -webkit-text-stroke:2px #7a5200;text-shadow:0 5px 0 #7a5200,0 0 34px rgba(255,190,40,.95),0 14px 30px rgba(0,0,0,.65);letter-spacing:.01em}
+.c1-fx.is-rev .c1-fx-big{color:#8fd0ff;-webkit-text-stroke:2px #0b3d5c;text-shadow:0 5px 0 #0b3d5c,0 0 34px rgba(90,200,255,.95),0 14px 30px rgba(0,0,0,.65)}
+.c1-fx-arrow{font-size:88px;line-height:1;font-weight:900;color:#8fd0ff;text-shadow:0 0 36px rgba(90,200,255,1),0 5px 0 rgba(0,60,90,.9);margin-top:2px}
+.c1-fx-arrow.spin{animation:c1FxSpin .8s cubic-bezier(.2,1.3,.4,1) both}
+@keyframes c1FxSpin{0%{transform:rotate(0) scale(.4);opacity:0}35%{opacity:1}100%{transform:rotate(360deg) scale(1);opacity:1}}
+.c1-fx-sub{margin-top:10px;font-size:15px;font-weight:900;color:#fff;line-height:1.55;text-shadow:0 2px 8px rgba(0,0,0,.8)}
+.c1-fx-sub b{color:#ffd23f}
+.c1-fx.is-rev .c1-fx-sub b{color:#8fd0ff}
 .c1-msg{text-align:center;font-size:13px;font-weight:800;color:#ffe9a8;margin:0;padding:5px 12px 9px;line-height:1.5;min-height:2.6em}
 .c1-stage.danger .c1-msg{color:#ffb3b3}
 .c1-role{position:absolute;left:50%;top:33%;transform:translateX(-50%);z-index:5;white-space:nowrap;pointer-events:none;
@@ -21079,8 +21150,9 @@ window.mgStopAll=function(){
 .c1-lose{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:27px;color:#ff8f8f;line-height:1.4;
   text-shadow:0 3px 0 rgba(90,0,0,.9),0 0 20px rgba(255,60,60,.6)}
 @media (prefers-reduced-motion: reduce){
-  .c1-card.next,.c1-card.next.last,.c1-stage.danger .c1-turnbar-num{animation:none}
-  .c1-card.off,.c1-card.wrong,.c1-role.show,.c1-dirarrow.go{animation:none}
+  .c1-stage.danger .c1-turnbar-num,.c1-bigcard.is-last .c1-bigface,.c1-bigcard.z4,.c1-bigcard.z5,.c1-stage.z4,.c1-stage.z5{animation:none}
+  .c1-role.show,.c1-dirarrow.go,.c1-fx-inner.pop,.c1-fx-arrow.spin{animation:none}
+  .c1-bigcard-inner,.c1-stage,.c1-single:before{transition:none}
 }
 </style>
 <script>
@@ -21109,22 +21181,44 @@ function c1ClearTimers(){for(var i=0;i<C1.timers.length;i++)clearTimeout(C1.time
 function c1Name(i){return "プレイヤー"+(i+1);}
 function c1Remaining(){return Math.max(0,C1.next);}
 function c1Msg(t){var m=$("c1Msg");if(m)m.textContent=t;}
+function c1ZoneOf(n){
+  if(n>60)return 0;
+  if(n>30)return 1;
+  if(n>15)return 2;
+  if(n>5)return 3;
+  if(n>1)return 4;
+  return 5;
+}
 function c1ZoneMsg(){
   var n=C1.next;
-  if(n>30)c1Msg("光っているカードをタップしてめくろう！");
-  else if(n>15)c1Msg("折り返し地点…油断するとスキップが襲ってくるぞ");
-  else if(n>10)c1Msg("⚠ あと"+n+"枚…「1」が見えてきた");
-  else if(n>5)c1Msg("⚠⚠ 「1」はすぐそこ！ 誰が踏むか…！");
-  else if(n>1)c1Msg("💀 あと"+n+"枚…つぎの人が踏むかも！");
-  else if(n===1)c1Msg("💀 つぎは「1」…めくったら負け！");
+  if(n>60)c1Msg("カードをタップしてめくろう！");
+  else if(n>30)c1Msg("少しずつ「1」が近づいてきた…油断するとスキップが襲ってくるぞ");
+  else if(n>15)c1Msg("⚠ 空気が変わってきた…あと"+n+"枚で「1」だ");
+  else if(n>10)c1Msg("⚠ あと"+n+"枚…「1」が見えてきた。誰が踏むか分からない");
+  else if(n>5)c1Msg("⚠⚠ 「1」はすぐそこ！ 心臓がうるさい…！");
+  else if(n>1)c1Msg("💀 あと"+n+"枚…つぎの人が踏むかも！ もう逃げ場なし！");
+  else if(n===1)c1Msg("💀 つぎは「1」…めくったら負け！ 誰の番だ…！？");
 }
-function c1BuildGrid(){
-  var g=$("c1Grid");if(!g)return;
-  var html="";
-  for(var n=101;n>=1;n--)html+='<button type="button" class="c1-card'+(n===1?" last":"")+'" data-c1n="'+n+'" aria-label="カード'+n+'">'+n+'</button>';
-  g.innerHTML=html;
+function c1BuildGrid(){ /* single-card mode: no grid to build */ }
+function c1SyncCard(){
+  var card=$("c1BigCard"),num=$("c1BigNum"),sub=$("c1BigSub");
+  if(!card)return;
+  var n=C1.next,z=c1ZoneOf(Math.max(1,n));
+  card.classList.remove("z0","z1","z2","z3","z4","z5");
+  card.classList.add("z"+z);
+  card.classList.toggle("is-danger",n<=15&&n>1);
+  card.classList.toggle("is-last",n===1);
+  if(num)num.textContent=(C1.state==="over")?"1":(n>=1?n:"―");
+  if(sub){
+    if(n===1)sub.textContent="💀 めくったら負け！";
+    else if(n<=5)sub.textContent="💀 あと"+(n-1)+"回で「1」…！";
+    else if(n<=15)sub.textContent="⚠ 「1」が近い…タップしてめくる";
+    else sub.textContent="タップしてめくる";
+  }
+  card.disabled=!!C1.busy||C1.state!=="play";
+  var pile=$("c1PileTxt");if(pile)pile.textContent="残り "+c1Remaining()+"枚";
+  var bar=$("c1ProgFill");if(bar)bar.style.width=(c1Remaining()/101*100)+"%";
 }
-function c1CardEl(n){var g=$("c1Grid");return g?g.querySelector('[data-c1n="'+n+'"]'):null;}
 function c1Render(){
   var left=$("c1HudLeft");if(left)left.textContent="残り "+c1Remaining()+"枚";
   var dir=$("c1HudDir");if(dir)dir.textContent=C1.dir>0?"回転 ➡ 順まわり":"回転 ⬅ 逆まわり";
@@ -21141,13 +21235,32 @@ function c1Render(){
     }
     pl.innerHTML=html;
   }
-  var g=$("c1Grid");
-  if(g){
-    var prev=g.querySelector(".c1-card.next");if(prev)prev.classList.remove("next");
-    if(C1.state==="play"&&C1.next>=1){var nx=c1CardEl(C1.next);if(nx)nx.classList.add("next");}
+  var st=$("c1Stage");
+  if(st){
+    var z=c1ZoneOf(Math.max(1,C1.next));
+    st.classList.remove("z0","z1","z2","z3","z4","z5");
+    if(C1.state==="play"||C1.state==="over")st.classList.add("z"+z);
+    st.classList.toggle("danger",C1.state==="play"&&C1.next<=15||C1.state==="over");
   }
-  var st=$("c1Stage");if(st)st.classList.toggle("danger",C1.state==="play"&&C1.next<=15);
+  c1SyncCard();
 }
+function c1ShowFx(kind,main,kicker,subHtml,arrowChar){
+  var fx=$("c1Fx");if(!fx)return;
+  var inner=$("c1FxInner"),big=$("c1FxBig"),kick=$("c1FxKicker"),sub=$("c1FxSub"),arr=$("c1FxArrow");
+  fx.classList.toggle("is-rev",kind==="rev");
+  fx.classList.toggle("is-skip",kind==="skip");
+  if(big)big.textContent=main;
+  if(kick)kick.textContent=kicker;
+  if(sub)sub.innerHTML=subHtml||"";
+  if(arr){
+    if(arrowChar){arr.textContent=arrowChar;arr.hidden=false;arr.classList.remove("spin");void arr.offsetWidth;arr.classList.add("spin");}
+    else arr.hidden=true;
+  }
+  fx.hidden=false;
+  if(inner){inner.classList.remove("pop");void inner.offsetWidth;inner.classList.add("pop");}
+  var fl=$("c1Flash");if(fl&&window.mgFlash)mgFlash(fl,kind==="skip");
+}
+function c1HideFx(){var fx=$("c1Fx");if(fx)fx.hidden=true;}
 function c1Bang(txt,cls){
   var el=$("c1Bang");if(!el)return;
   el.textContent=txt;
@@ -21194,23 +21307,35 @@ function c1Handover(){
     +'<button type="button" class="btn gold rt-start" id="c1GoBtn">▶ 準備OK</button>');
 }
 function c1StartGame(){
-  c1ClearTimers();
+  c1ClearTimers();c1HideFx();
   C1.turn=0;C1.dir=1;C1.next=101;C1.busy=false;C1.loser=-1;
   C1.state="play";
-  c1BuildGrid();
   var cf=$("c1Confetti");if(cf)cf.innerHTML="";
   c1Render();c1ZoneMsg();
   c1Handover();
 }
-/* flip the current card ; returns true when the "1" fell */
+/* flip the current card (logic only) ; returns true when the "1" fell */
 function c1FlipOne(){
   if(C1.next<1)return false;
-  var el=c1CardEl(C1.next);
-  if(el){el.classList.add("off");el.classList.remove("next");}
   var wasOne=(C1.next===1);
   C1.next--;
   try{if(navigator.vibrate)navigator.vibrate(wasOne?[80,40,120]:18);}catch(e){}
   return wasOne;
+}
+/* one visual flip : card tips edge-on, number swaps at the midpoint, tips back.
+   fast=true is the rapid-fire version used inside a SKIP chain. */
+function c1VisualFlip(fast,cb){
+  var card=$("c1BigCard");
+  var half=fast?52:135;
+  if(card){card.classList.add("flipping");if(fast)card.classList.add("fastflip");}
+  c1Later(function(){
+    var fell=c1FlipOne();
+    c1Render();
+    c1Later(function(){
+      if(card){card.classList.remove("flipping");card.classList.remove("fastflip");}
+      cb(fell);
+    },half);
+  },half);
 }
 function c1NextTurn(dramatic){
   C1.turn=((C1.turn+C1.dir)%C1.count+C1.count)%C1.count;
@@ -21222,47 +21347,56 @@ function c1NextTurn(dramatic){
 function c1DoTurn(){
   if(C1.state!=="play"||C1.busy)return;
   var ov=$("c1Overlay");if(ov&&!ov.hidden)return;
-  C1.busy=true;
-  var fell=c1FlipOne();
-  c1Render();
-  if(fell){c1Later(c1GameOver,650);return;}
-  var before=C1.next+1;
-  if(before>15&&(C1.next===15||C1.next===10||C1.next===5))c1Bang("⚠ あと"+C1.next+"枚…！","");
-  var r=Math.random();
-  if(r<0.09){
-    /* SKIP : 10 / 20 / 30 cards flip in a row, all on this player */
-    var skipN=[10,20,30][Math.floor(Math.random()*3)];
-    c1Bang("⚡ スキップ"+skipN+"!!","fever");
-    c1Msg("⚡ スキップ"+skipN+"！ "+c1Name(C1.turn)+" のカードが一気にめくれる…！");
-    try{if(navigator.vibrate)navigator.vibrate([40,30,40]);}catch(e){}
-    var done=0;
-    var step=function(){
-      if(C1.state!=="play")return;
-      if(done>=skipN){c1NextTurn(true);return;}
-      done++;
-      var f=c1FlipOne();
+  var fx=$("c1Fx");if(fx&&!fx.hidden)return;
+  C1.busy=true;c1Render();
+  c1VisualFlip(false,function(fell){
+    if(C1.state!=="play")return;
+    if(fell){c1Later(c1GameOver,650);return;}
+    var before=C1.next+1;
+    if(before>15&&(C1.next===15||C1.next===10||C1.next===5))c1Bang("⚠ あと"+C1.next+"枚…！","");
+    var r=Math.random();
+    if(r<0.09){
+      /* SKIP : announce BIG first, hold a beat, THEN rapid-fire flips */
+      var skipN=[10,20,30][Math.floor(Math.random()*3)];
+      var who=c1Name(C1.turn);
+      c1ShowFx("skip","スキップ"+skipN+"！","⚡ スキップ発生！",who+" のカードが <b>"+skipN+"枚</b> 一気にめくれる…！",null);
+      c1Msg("⚡ スキップ"+skipN+"！ "+who+" のカードが一気にめくれる…！");
+      try{if(navigator.vibrate)navigator.vibrate([60,40,60,40,60]);}catch(e){}
+      var done=0;
+      var step=function(){
+        if(C1.state!=="play")return;
+        if(done>=skipN){c1HideFx();c1NextTurn(true);return;}
+        done++;
+        c1VisualFlip(true,function(f){
+          if(C1.state!=="play")return;
+          if(f){c1HideFx();c1Later(c1GameOver,650);return;}
+          if(C1.next===15||C1.next===10||C1.next===5)c1Bang("⚠ あと"+C1.next+"枚…！","");
+          step();
+        });
+      };
+      /* the pause IS the show : everyone reads スキップN before the storm */
+      c1Later(step,1150);
+    }else if(r<0.16){
+      /* REVERSE : announce BIG with a spinning direction arrow */
+      C1.dir*=-1;
+      var nxt=c1Name(((C1.turn+C1.dir)%C1.count+C1.count)%C1.count);
+      var arrow=C1.dir>0?"➡":"⬅";
+      var dirWord=C1.dir>0?"順まわり":"逆まわり";
+      c1ShowFx("rev","リバース！","🔄 順番が逆になった！","回転は <b>"+arrow+" "+dirWord+"</b> に変更 ― つぎは <b>"+nxt+"</b> から",arrow);
+      var da=$("c1DirArrow");
+      if(da){da.textContent=arrow;da.classList.remove("go");void da.offsetWidth;da.classList.add("go");}
+      try{if(navigator.vibrate)navigator.vibrate([60,40,60]);}catch(e){}
       c1Render();
-      if(f){c1Later(c1GameOver,650);return;}
-      if(C1.next===15||C1.next===10||C1.next===5)c1Bang("⚠ あと"+C1.next+"枚…！","");
-      c1Later(step,120);
-    };
-    c1Later(step,620);
-  }else if(r<0.16){
-    /* REVERSE : the rotation flips */
-    C1.dir*=-1;
-    c1Bang("🔄 リバース!!","");
-    var fl=$("c1Flash");if(fl)mgFlash(fl,false);
-    var da=$("c1DirArrow");
-    if(da){da.textContent=C1.dir>0?"➡":"⬅";da.classList.remove("go");void da.offsetWidth;da.classList.add("go");}
-    try{if(navigator.vibrate)navigator.vibrate([40,30,40]);}catch(e){}
-    c1Msg("🔄 リバース！ 回転が逆になった ― つぎは "+c1Name(((C1.turn+C1.dir)%C1.count+C1.count)%C1.count)+" から");
-    c1Later(function(){c1NextTurn(true);},780);
-  }else{
-    c1Later(function(){c1NextTurn(false);},300);
-  }
+      c1Msg("🔄 リバース！ 回転が逆になった ― つぎは "+nxt+" から");
+      c1Later(function(){c1HideFx();c1NextTurn(true);},1500);
+    }else{
+      c1Later(function(){c1NextTurn(false);},260);
+    }
+  });
 }
 function c1GameOver(){
   if(C1.state!=="play")return;
+  c1HideFx();
   C1.state="over";C1.busy=false;
   C1.loser=C1.turn;
   var fl=$("c1Flash");if(fl)mgFlash(fl,false);
@@ -21282,20 +21416,26 @@ function c1GameOver(){
       +'<button type="button" class="btn ghost" id="c1SetupBtn">人数を変える</button>');
   },500);
 }
-window.__c1Stop=function(){c1ClearTimers();};
+window.__c1Stop=function(){c1ClearTimers();c1HideFx();};
 window.__c1Reset=function(){
-  c1ClearTimers();
+  c1ClearTimers();c1HideFx();
   C1.state="setup";C1.busy=false;C1.turn=0;C1.dir=1;C1.next=101;C1.loser=-1;
-  c1BuildGrid();
   var cf=$("c1Confetti");if(cf)cf.innerHTML="";
   var st=$("c1Stage");if(st)st.classList.remove("danger");
   c1SetupOv();
 };
 /* read-only state snapshot (play-testing / debugging) */
 window.__c1State=function(){
-  return {state:C1.state,count:C1.count,turn:C1.turn,dir:C1.dir,next:C1.next,busy:C1.busy,loser:C1.loser,remaining:c1Remaining()};
+  return {state:C1.state,count:C1.count,turn:C1.turn,dir:C1.dir,next:C1.next,busy:C1.busy,loser:C1.loser,remaining:c1Remaining(),zone:c1ZoneOf(Math.max(1,C1.next))};
 };
 window.__c1Flip=c1DoTurn;
+/* test hooks : jump the deck / force the next fate (play-testing only) */
+window.__c1SetNext=function(n){n=Math.max(1,Math.min(101,+n||101));C1.next=n;c1Render();c1ZoneMsg();return window.__c1State();};
+window.__c1TestFx=function(kind,n){
+  if(kind==="skip")c1ShowFx("skip","スキップ"+(n||20)+"！","⚡ スキップ発生！","テスト表示",null);
+  else c1ShowFx("rev","リバース！","🔄 順番が逆になった！","テスト表示","⬅");
+  return true;
+};
 (function(){
   var wrap=$("c1Stage");if(!wrap)return;
   wrap.addEventListener("click",function(ev){
@@ -21304,15 +21444,8 @@ window.__c1Flip=c1DoTurn;
       if(el.getAttribute){
         var cnt=el.getAttribute("data-c1-count");
         if(cnt){C1.count=+cnt;c1SetupOv();return;}
-        var n=el.getAttribute("data-c1n");
-        if(n){
-          if(C1.state==="play"&&!C1.busy){
-            if(+n===C1.next)c1DoTurn();
-            else if(+n<C1.next){el.classList.remove("wrong");void el.offsetWidth;el.classList.add("wrong");c1Msg("それじゃない！ 光っている「"+C1.next+"」をタップ");}
-          }
-          return;
-        }
       }
+      if(el.id==="c1BigCard"){c1DoTurn();return;}
       if(el.id==="c1StartBtn"){c1OvHide();c1StartGame();return;}
       if(el.id==="c1GoBtn"){c1OvHide();return;}
       if(el.id==="c1AgainBtn"){c1OvHide();c1StartGame();return;}
