@@ -3965,6 +3965,22 @@ img{-webkit-user-drag:none}
           </div>
         </div>
         <div class="c1-dirarrow" id="c1DirArrow" aria-hidden="true">➡︎</div>
+        <div class="c1-batsu" id="c1Batsu" hidden>
+          <div class="c1-batsu-beams" aria-hidden="true"></div>
+          <div class="c1-batsu-glow" aria-hidden="true"></div>
+          <div class="c1-batsu-head" id="c1BatsuHead">
+            <div class="c1-batsu-kicker">💀 「1」をめくった！</div>
+            <div class="c1-batsu-big">罰ゲーム！</div>
+            <div class="c1-batsu-loser" id="c1BatsuLoser">プレイヤー1 の負け…！</div>
+          </div>
+          <div class="c1-batsu-foot">
+            <div class="c1-batsu-win" id="c1BatsuWin"></div>
+            <div class="c1-batsu-btns">
+              <button type="button" class="btn gold rt-start" id="c1AgainBtn2">▶ もう一度</button>
+              <button type="button" class="btn ghost" id="c1SetupBtn2">人数を変える</button>
+            </div>
+          </div>
+        </div>
         <div class="pz-bang" id="c1Bang" hidden></div>
         <div class="mg-confetti" id="c1Confetti"></div>
         <div class="mg-flash" id="c1Flash"></div>
@@ -21045,7 +21061,7 @@ window.mgStopAll=function(){
 .c1-stage{position:relative;margin-top:3px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,217,122,.6);
   background:radial-gradient(120% 100% at 50% 0%,#2c1656,#140a2c 75%);box-shadow:0 16px 32px rgba(0,0,0,.5);
   -webkit-touch-callout:none;-webkit-user-select:none;user-select:none;
-  height:calc(100dvh - 203px);min-height:470px;display:flex;flex-direction:column}
+  min-height:calc(100dvh - 203px);display:flex;flex-direction:column}
 .c1-stage.danger{border-color:rgba(255,92,92,.85);box-shadow:0 0 0 2px rgba(255,60,60,.35),0 16px 32px rgba(0,0,0,.5)}
 .c1-players{display:flex;gap:5px;flex-wrap:nowrap;padding:5px 6px 0}
 .c1-pl{flex:1;min-width:0;text-align:center;font-size:11px;font-weight:900;color:#c9b6ea;background:rgba(255,255,255,.06);
@@ -21053,22 +21069,24 @@ window.mgStopAll=function(){
   transition:transform .18s,box-shadow .18s}
 .c1-pl .c1-dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:4px;vertical-align:0}
 .c1-pl.turn{transform:scale(1.07);color:#fff;background:rgba(255,255,255,.13)}
-.c1-turnbar{display:flex;align-items:center;gap:8px;padding:4px 12px 2px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.c1-turnbar{display:flex;align-items:center;gap:8px;padding:2px 12px 0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .c1-turnbar-lb{font-size:10.5px;font-weight:900;color:#b7a6e8;letter-spacing:.05em;white-space:nowrap;line-height:1.3}
-.c1-turnbar-num{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:47px;line-height:1;color:#ffd23f;
-  text-shadow:0 3px 0 rgba(122,52,0,.85),0 0 22px rgba(255,190,40,.55);min-width:86px;text-align:center}
-.c1-turnbar-turn{flex:1;text-align:right;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:19px;line-height:1.25;color:#fff}
+.c1-turnbar-num{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:33px;line-height:1;color:#ffd23f;
+  text-shadow:0 3px 0 rgba(122,52,0,.85),0 0 22px rgba(255,190,40,.55);min-width:62px;text-align:center}
+.c1-turnbar-turn{flex:1;text-align:right;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:16.5px;line-height:1.25;color:#fff}
 .c1-stage.danger .c1-turnbar-num{color:#ff6b6b;text-shadow:0 3px 0 rgba(90,0,0,.9),0 0 26px rgba(255,60,60,.8);animation:c1Heart 0.62s ease-in-out infinite}
 @keyframes c1Heart{0%,100%{transform:scale(1)}30%{transform:scale(1.13)}}
 /* --- single-card stage (v124) : ONE big card only --- */
-.c1-single{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px 16px 2px;position:relative}
-.c1-progress{width:min(300px,84%);height:8px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.c1-single{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:6px 10px 2px;position:relative}
+.c1-progress{width:min(320px,86%);height:6px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
 .c1-progress i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#ffd23f,#ff5c9e);transition:width .25s ease}
 .c1-stage.danger .c1-progress i{background:linear-gradient(90deg,#ff5040,#ffb300)}
-/* a real playing card : 5:7 trump proportions, a white paper margin,
-   corner indices top-left / bottom-right, a printed inner frame, a gloss
-   sheen, and the rest of the deck peeking out underneath the top card */
-.c1-bigcard{position:relative;width:min(244px,68vw);aspect-ratio:5/7;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:1100px;filter:drop-shadow(0 20px 18px rgba(0,0,0,.55))}
+/* a real playing card : POKER size proportions (63 x 88 mm), shown
+   at near real-life size on a phone — almost the full screen width,
+   so the card is the star of the stage. White paper margin, corner
+   indices top-left / bottom-right, a printed inner frame, a gloss
+   sheen, and the rest of the deck peeking out underneath */
+.c1-bigcard{position:relative;width:min(352px,calc(100vw - 44px));aspect-ratio:63/88;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:1100px;filter:drop-shadow(0 20px 18px rgba(0,0,0,.55))}
 .c1-bigcard:before,.c1-bigcard:after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(155deg,#402a6e,#22113f);border:2px solid rgba(255,243,176,.4);box-shadow:inset 0 0 0 5px rgba(255,255,255,.07),inset 0 0 0 7px rgba(0,0,0,.25)}
 .c1-bigcard:before{transform:rotate(-2.8deg) translate(-4px,3px)}
 .c1-bigcard:after{transform:rotate(2deg) translate(4px,2px)}
@@ -21083,17 +21101,17 @@ window.mgStopAll=function(){
 .c1-face:after{content:"";position:absolute;inset:11px;border:1.5px solid rgba(122,82,0,.32);border-radius:8px;pointer-events:none}
 .c1-face-back{transform:rotateY(180deg)}
 .c1-biglabel,.c1-bignum,.c1-bigsub{position:relative}
-.c1-pip{position:absolute;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:20px;line-height:1;opacity:.9}
-.c1-pip.tl{top:16px;left:17px}
-.c1-pip.br{bottom:16px;right:17px;transform:rotate(180deg)}
+.c1-pip{position:absolute;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:25px;line-height:1;opacity:.9}
+.c1-pip.tl{top:19px;left:20px}
+.c1-pip.br{bottom:19px;right:20px;transform:rotate(180deg)}
 .c1-bigcard.is-danger .c1-face{background:linear-gradient(165deg,#fff7e8,#ffd9a8 45%,#ffb26b);border-color:#ffe1b0;box-shadow:inset 0 2px 0 #fff,inset 0 -14px 24px rgba(160,60,10,.3),inset 0 0 0 5px #fff8ea,inset 0 0 0 6.5px rgba(140,50,0,.45),0 0 30px rgba(255,140,40,.5)}
 .c1-bigcard.is-last .c1-face{background:linear-gradient(165deg,#ff9a8a,#e5322d 55%,#a31212);color:#fff;border-color:#ffb3ab;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),inset 0 -14px 24px rgba(60,0,0,.45),inset 0 0 0 5px #ff8a7a,inset 0 0 0 6.5px rgba(255,255,255,.5),0 0 38px rgba(255,60,40,.75)}
 .c1-bigcard.is-last .c1-face:after{border-color:rgba(255,255,255,.55)}
-.c1-biglabel{font-size:11px;font-weight:900;letter-spacing:.28em;color:rgba(122,82,0,.75)}
+.c1-biglabel{font-size:12px;font-weight:900;letter-spacing:.28em;color:rgba(122,82,0,.75)}
 .c1-bigcard.is-last .c1-biglabel{color:rgba(255,255,255,.85)}
-.c1-bignum{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:104px;line-height:.95;letter-spacing:-.02em;text-shadow:0 4px 0 rgba(122,52,0,.35)}
+.c1-bignum{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:140px;line-height:.95;letter-spacing:-.02em;text-shadow:0 4px 0 rgba(122,52,0,.35)}
 .c1-bigcard.is-last .c1-bignum{text-shadow:0 4px 0 rgba(90,0,0,.7),0 0 24px rgba(255,255,255,.35)}
-.c1-bigsub{font-size:13px;font-weight:900;color:rgba(74,44,0,.8);background:rgba(255,255,255,.55);border-radius:99px;padding:5px 14px}
+.c1-bigsub{font-size:14.5px;font-weight:900;color:rgba(74,44,0,.8);background:rgba(255,255,255,.55);border-radius:99px;padding:6px 16px}
 .c1-bigcard.is-last .c1-bigsub{color:#7a0d0d;background:#fff}
 .c1-pile{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#c9b6ea}
 .c1-pile #c1PileTxt{color:#ffe9a8;font-size:13px}
@@ -21144,6 +21162,30 @@ window.mgStopAll=function(){
 .c1-fx.is-rev .c1-fx-sub b{color:#8fd0ff}
 .c1-msg{text-align:center;font-size:13px;font-weight:800;color:#ffe9a8;margin:0;padding:5px 12px 9px;line-height:1.5;min-height:2.6em}
 .c1-stage.danger .c1-msg{color:#ffb3b3}
+/* --- game over : BATSU-GAME presentation (v142) ---
+   The flipped "1" card is NEVER covered : the punishment show
+   plays AROUND it — rotating spotlight beams and a pulsing glow
+   behind the card, a huge 罰ゲーム！ headline bursting in at
+   the top of the stage, and the result + buttons in a slim bar
+   at the bottom, so the "1" stays on the table in full view */
+.c1-batsu{position:absolute;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;overflow:hidden}
+.c1-batsu[hidden]{display:none}
+.c1-batsu-beams{position:absolute;inset:-25%;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(255,240,180,.17) 12deg,transparent 27deg,transparent 88deg,rgba(255,240,180,.13) 102deg,transparent 117deg,transparent 178deg,rgba(255,240,180,.17) 192deg,transparent 207deg,transparent 268deg,rgba(255,240,180,.13) 282deg,transparent 297deg);animation:c1Beams 8s linear infinite}
+@keyframes c1Beams{to{transform:rotate(360deg)}}
+.c1-batsu-glow{position:absolute;left:50%;top:47%;width:135%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(circle,rgba(255,236,170,.36) 0,rgba(255,120,60,.15) 42%,transparent 68%);animation:c1GlowPulse .95s ease-in-out infinite}
+@keyframes c1GlowPulse{0%,100%{opacity:.65}50%{opacity:1}}
+.c1-batsu-head{position:relative;text-align:center;padding:14px 10px 0}
+.c1-batsu-kicker{display:inline-block;font-size:14.5px;font-weight:900;letter-spacing:.1em;color:#fff;background:linear-gradient(180deg,#ff6a5e,#c40f0f);border-radius:99px;padding:6px 18px;box-shadow:0 4px 0 #5e0505,0 10px 22px rgba(0,0,0,.55)}
+.c1-batsu-big{margin-top:8px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(54px,16vw,86px);line-height:1.02;letter-spacing:.02em;white-space:nowrap;
+  background:linear-gradient(180deg,#fff6c8 5%,#ffd23f 36%,#ff7a1a 70%,#e5322d 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 rgba(90,0,0,.9)) drop-shadow(0 0 26px rgba(255,80,40,.8)) drop-shadow(0 12px 24px rgba(0,0,0,.55))}
+.c1-batsu-head.pop{animation:c1BatsuPop .8s cubic-bezier(.16,1.5,.3,1) both}
+@keyframes c1BatsuPop{0%{transform:scale(2.4);opacity:0}55%{transform:scale(.94);opacity:1}75%{transform:scale(1.05)}100%{transform:scale(1)}}
+.c1-batsu-loser{margin-top:6px;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:clamp(23px,6.8vw,31px);line-height:1.3;color:#fff;text-shadow:0 3px 0 rgba(90,0,0,.9),0 0 22px rgba(255,60,40,.85),0 6px 16px rgba(0,0,0,.65)}
+.c1-batsu-foot{position:relative;pointer-events:auto;text-align:center;padding:0 12px calc(10px + env(safe-area-inset-bottom))}
+.c1-batsu-win{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:16.5px;color:#ffd23f;text-shadow:0 2px 0 rgba(122,52,0,.85),0 0 16px rgba(255,190,40,.5);margin-bottom:8px}
+.c1-batsu-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.c1-batsu-btns .btn{flex:0 1 auto}
 .c1-role{position:absolute;left:50%;top:33%;transform:translateX(-50%);z-index:5;white-space:nowrap;pointer-events:none;
   font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:34px;padding:0 4px}
 .c1-role.show{animation:cnRolePop .8s cubic-bezier(.2,1.6,.4,1) both}
@@ -21173,6 +21215,7 @@ window.mgStopAll=function(){
 @media (prefers-reduced-motion: reduce){
   .c1-stage.danger .c1-turnbar-num,.c1-bigcard.z4,.c1-bigcard.z5,.c1-stage.z4,.c1-stage.z5{animation:none}
   .c1-role.show,.c1-dirarrow.go,.c1-fx-inner.pop,.c1-fx-arrow.spin{animation:none}
+  .c1-batsu-beams,.c1-batsu-glow,.c1-batsu-head.pop{animation:none}
   .c1-bigcard-inner,.c1-stage,.c1-single:before{transition:none}
 }
 </style>
@@ -21184,8 +21227,12 @@ window.mgStopAll=function(){
    the glowing card is the next one, and tapping it flips it
    (turned dark, so flipped / unflipped is unmistakable). After
    a flip, fate may strike : SKIP 10 / 20 / 30 flips that many
-   cards in a row for the SAME player (if the chain reaches
-   the "1", that player loses on the spot), or REVERSE flips
+   cards in a row for the SAME player — but a skip chain NEVER
+   flips the "1" : near the end of the deck an oversized skip
+   is replaced by the biggest size that still fits above the
+   "1", and the announcement always shows the size really
+   used. The game ends only when a normal single flip turns
+   up the "1". REVERSE flips
    the turn rotation (shown by the HUD and the big arrow).
    Turn changes never cover the card : the flipped card stays
    face-up on the table and only the turn indicator moves.
@@ -21299,6 +21346,7 @@ function c1ShowFx(kind,main,kicker,subHtml,arrowChar){
   var fl=$("c1Flash");if(fl&&window.mgFlash)mgFlash(fl,kind==="skip");
 }
 function c1HideFx(){var fx=$("c1Fx");if(fx)fx.hidden=true;}
+function c1HideBatsu(){var b=$("c1Batsu");if(b)b.hidden=true;}
 function c1Bang(txt,cls){
   var el=$("c1Bang");if(!el)return;
   el.textContent=txt;
@@ -21326,6 +21374,7 @@ function c1Ov(html){var o=$("c1Overlay"),inn=$("c1OvIn");if(!o||!inn)return;inn.
 function c1OvHide(){var o=$("c1Overlay");if(o)o.hidden=true;}
 function c1SetupOv(){
   C1.state="setup";
+  c1HideBatsu();
   var cnt="",i;
   for(i=2;i<=4;i++)cnt+='<button type="button" class="cn-choice'+(C1.count===i?" on":"")+'" data-c1-count="'+i+'">'+i+'人</button>';
   c1Ov('<img class="kv-img" src="assets/mg_count101.webp" alt="101カウントダウン ― 金の数字カードから赤い1のカードへ" style="object-position:50% 30%">'
@@ -21338,7 +21387,7 @@ function c1SetupOv(){
   c1Render();
 }
 function c1StartGame(){
-  c1ClearTimers();c1HideFx();
+  c1ClearTimers();c1HideFx();c1HideBatsu();c1OvHide();
   C1.turn=0;C1.dir=1;C1.next=101;C1.busy=false;C1.loser=-1;
   C1.state="play";
   c1ResetCardFace();
@@ -21396,23 +21445,32 @@ function c1DoTurn(){
     var before=C1.next+1;
     if(before>15&&(C1.next===15||C1.next===10||C1.next===5))c1Bang("⚠ あと"+C1.next+"枚…！","");
     var r=Math.random();
-    if(r<0.09){
+    /* a skip chain may NEVER flip the "1" : the most it can ever
+       flip is down to the "2" (C1.next-1 cards). Near the end of
+       the deck, a rolled 10 / 20 / 30 that no longer fits is
+       replaced by the biggest size that does — and the announce-
+       ment always shows the size really used, never the roll.
+       The game can only end on a normal single flip of the "1". */
+    var maxSkip=C1.next-1;
+    if(r<0.09&&maxSkip>=1){
       /* SKIP : announce BIG first, hold a beat, THEN rapid-fire flips */
-      var skipN=[10,20,30][Math.floor(Math.random()*3)];
+      var fits=[10,20,30].filter(function(v){return v<=maxSkip;});
+      var skipN=fits.length?fits[Math.floor(Math.random()*fits.length)]:maxSkip;
+      var capped=fits.length<3;
       var who=c1Name(C1.turn);
-      c1ShowFx("skip","スキップ"+skipN+"！","⚡ スキップ発生！",who+" のカードが <b>"+skipN+"枚</b> 一気にめくれる…！",null);
+      c1ShowFx("skip","スキップ"+skipN+"！","⚡ スキップ発生！",who+" のカードが <b>"+skipN+"枚</b> 一気にめくれる…！"+(capped?"<br>残りが少ないので「1」の手前まで！":""),null);
       c1Msg("⚡ スキップ"+skipN+"！ "+who+" のカードが一気にめくれる…！");
       try{if(navigator.vibrate)navigator.vibrate([60,40,60,40,60]);}catch(e){}
       var done=0;
       var step=function(){
         if(C1.state!=="play")return;
-        if(done>=skipN){c1NextTurn();return;}
+        if(done>=skipN||C1.next<=1){c1NextTurn();return;}
         done++;
         c1VisualFlip(true,function(f){
           if(C1.state!=="play")return;
-          if(f){c1Later(c1GameOver,650);return;}
+          /* f can never be true here : the chain stops at the "2" */
           if(C1.next===15||C1.next===10||C1.next===5)c1Bang("⚠ あと"+C1.next+"枚…！","");
-          if(done<skipN)c1Msg("⚡ スキップ"+skipN+"！ 一気にめくれている… 残り "+(skipN-done)+"枚");
+          if(done<skipN&&C1.next>1)c1Msg("⚡ スキップ"+skipN+"！ 一気にめくれている… 残り "+(skipN-done)+"枚");
           step();
         });
       };
@@ -21420,6 +21478,11 @@ function c1DoTurn(){
          announcement clears off the table so every single flip of the
          chain is visible on the card, one card turning at a time */
       c1Later(function(){c1HideFx();step();},1150);
+    }else if(r<0.09){
+      /* a skip was rolled but only the "1" is left : no skip can
+         fire — the turn simply passes, and whoever flips next
+         flips the "1" with a normal single flip */
+      c1Later(function(){c1NextTurn();},260);
     }else if(r<0.16){
       /* REVERSE : announce BIG with a spinning direction arrow */
       C1.dir*=-1;
@@ -21448,19 +21511,26 @@ function c1GameOver(){
   c1Render();
   var winners=[];
   for(var i=0;i<C1.count;i++)if(i!==C1.loser)winners.push(c1Name(i));
-  mgConfetti($("c1Confetti"),34,["#ffd23f","#ff5c9e","#59c2ff","#3ddc84"]);
   try{if(navigator.vibrate)navigator.vibrate([90,50,90,50,160]);}catch(e){}
   c1Msg("💥 "+c1Name(C1.loser)+" が「1」をめくってしまった…！");
+  /* BATSU-GAME presentation : the flipped "1" card stays face-up
+     on the table in full view — NO result overlay covers it.
+     Spotlight beams + glow play around the card, the huge
+     罰ゲーム！ headline bursts in at the top, and the result
+     with the buttons sits in a slim bar at the bottom */
   c1Later(function(){
-    c1Ov('<p class="rt-ov-tx">💥 「1」をめくったのは…</p>'
-      +'<p class="c1-lose">'+c1Name(C1.loser)+' の負け…！</p>'
-      +'<img class="kv-img" src="assets/mg_count101.webp" alt="101カウントダウン ― 赤い1のカード" style="object-position:50% 88%">'
-      +'<p class="c1-win">🏆 '+winners.join(" ・ ")+' の勝ち！</p>'
-      +'<button type="button" class="btn gold rt-start" id="c1AgainBtn">▶ もう一度</button>'
-      +'<button type="button" class="btn ghost" id="c1SetupBtn">人数を変える</button>');
-  },500);
+    var b=$("c1Batsu");if(!b)return;
+    var loser=$("c1BatsuLoser");
+    if(loser){loser.innerHTML='<span style="color:'+C1_COLS[C1.loser]+'">'+c1Name(C1.loser)+'</span> の負け…！<br>罰ゲームが待っている…！';}
+    var win=$("c1BatsuWin");if(win)win.textContent="🏆 "+winners.join(" ・ ")+" の勝ち！";
+    b.hidden=false;
+    var head=$("c1BatsuHead");
+    if(head){head.classList.remove("pop");void head.offsetWidth;head.classList.add("pop");}
+    var fl2=$("c1Flash");if(fl2)mgFlash(fl2,false);
+    try{if(navigator.vibrate)navigator.vibrate([70,40,140]);}catch(e){}
+  },450);
 }
-window.__c1Stop=function(){c1ClearTimers();c1HideFx();};
+window.__c1Stop=function(){c1ClearTimers();c1HideFx();c1HideBatsu();};
 window.__c1Reset=function(){
   c1ClearTimers();c1HideFx();
   C1.state="setup";C1.busy=false;C1.turn=0;C1.dir=1;C1.next=101;C1.loser=-1;
@@ -21494,6 +21564,8 @@ window.__c1TestFx=function(kind,n){
       if(el.id==="c1StartBtn"){c1OvHide();c1StartGame();return;}
       if(el.id==="c1AgainBtn"){c1OvHide();c1StartGame();return;}
       if(el.id==="c1SetupBtn"){c1OvHide();c1SetupOv();return;}
+      if(el.id==="c1AgainBtn2"){c1StartGame();return;}
+      if(el.id==="c1SetupBtn2"){c1SetupOv();return;}
       if(el.id==="c1TurnBar"){c1DoTurn();return;}
       el=el.parentNode;
     }
