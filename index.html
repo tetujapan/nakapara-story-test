@@ -4043,6 +4043,72 @@ img{-webkit-user-drag:none}
             <div id="ftBonusBox"></div>
           </div>
         </div>
+        <!-- tarot entry : sits next to the daily fortune, always available -->
+        <div class="tt-entry" id="ftTarotEntry">
+          <div class="tt-entry-fan" aria-hidden="true">
+            <img class="tt-fan l" src="assets/tarot_back.webp" alt="" width="62" height="90">
+            <img class="tt-fan c" src="assets/tarot_back.webp" alt="" width="62" height="90">
+            <img class="tt-fan r" src="assets/tarot_back.webp" alt="" width="62" height="90">
+          </div>
+          <div class="tt-entry-tx">
+            <div class="tt-entry-ttl">🃏 タロット占い</div>
+            <div class="tt-entry-sub">大アルカナ22枚 ・ 3枚引き<br>過去 ・ 現在 ・ 未来 を読む</div>
+          </div>
+          <button type="button" class="btn gold tt-entry-btn" id="ftTarotOpen">タロットを引く →</button>
+        </div>
+        <!-- tarot panel : 3-card spread (past / present / future) -->
+        <div id="ftTarot" hidden>
+          <div class="tt-head">
+            <div class="tt-title">🔮 タロット占い</div>
+            <div class="tt-steps" id="ttSteps"><span data-step="0" class="on">過去</span><i>›</i><span data-step="1">現在</span><i>›</i><span data-step="2">未来</span></div>
+          </div>
+          <div class="tt-deckzone">
+            <button type="button" class="tt-deck" id="ttDeck" aria-label="山札からカードを引く">
+              <span class="tt-deck-stack s2" aria-hidden="true"></span>
+              <span class="tt-deck-stack s1" aria-hidden="true"></span>
+              <img src="assets/tarot_back.webp" alt="タロットの山札（裏向き）" width="132" height="192">
+              <span class="tt-deck-lb" id="ttDeckLb">👆 タップで引く！</span>
+            </button>
+            <div class="tt-count" id="ttCount">あと <b>3</b> 枚</div>
+          </div>
+          <div class="tt-slots" id="ttSlots">
+            <div class="tt-slot" data-slot="0">
+              <div class="tt-pos">過去</div>
+              <div class="tt-flip"><div class="tt-flip-in">
+                <div class="tt-face tt-face-back"><img src="assets/tarot_back.webp" alt=""></div>
+                <div class="tt-face tt-face-front"><img class="tt-front-img" src="assets/tarot_back.webp" alt=""></div>
+              </div></div>
+              <div class="tt-slot-name">？？？</div>
+            </div>
+            <div class="tt-slot" data-slot="1">
+              <div class="tt-pos">現在</div>
+              <div class="tt-flip"><div class="tt-flip-in">
+                <div class="tt-face tt-face-back"><img src="assets/tarot_back.webp" alt=""></div>
+                <div class="tt-face tt-face-front"><img class="tt-front-img" src="assets/tarot_back.webp" alt=""></div>
+              </div></div>
+              <div class="tt-slot-name">？？？</div>
+            </div>
+            <div class="tt-slot" data-slot="2">
+              <div class="tt-pos">未来</div>
+              <div class="tt-flip"><div class="tt-flip-in">
+                <div class="tt-face tt-face-back"><img src="assets/tarot_back.webp" alt=""></div>
+                <div class="tt-face tt-face-front"><img class="tt-front-img" src="assets/tarot_back.webp" alt=""></div>
+              </div></div>
+              <div class="tt-slot-name">？？？</div>
+            </div>
+          </div>
+          <div id="ttResult" hidden>
+            <div class="tt-result-ttl">✨ 3枚の意味 ✨</div>
+            <div id="ttMeans"></div>
+            <div class="ft-para tt-para">
+              <img class="ft-para-img" src="assets/cut_paradise.webp" alt="案内役・中川パラダイス">
+              <div class="ft-bubble"><span class="ft-bubble-lb">案内役パラダイスの総合リーディング</span><p id="ttParaWord"></p></div>
+            </div>
+            <button type="button" class="btn gold ft-bigbtn" id="ttAgain">🔄 もう一度引く（何度でもOK）</button>
+            <button type="button" class="btn ghost tt-close-btn" id="ttClose">占いトップへ戻る</button>
+          </div>
+          <div class="pz-bang" id="ttBang" hidden></div>
+        </div>
         <div class="ft-links" id="ftLinks" hidden>
           <a class="btn gold ft-linkbtn" href="https://nakapara.com/uranai/" target="_blank" rel="noopener">🌐 もっと詳しく占う</a>
           <button type="button" class="btn ghost ft-linkbtn" id="ftEditBirth">🎂 生年月日を変更</button>
@@ -21889,6 +21955,230 @@ window.mgShow=function(which){
   var el=$("mgFortune"); if(el)el.style.display=(which==="fortune")?"":"none";
   if(which==="fortune"){ftFillBirthSelects();ftRender();}
 };
+})();
+</script>
+<style>
+/* ============================================================
+   v145 — PARADISE TAROT （タロット占い) : major arcana 22,
+   3-card spread (past / present / future) with upright /
+   reversed, drawn by tapping the face-down deck. Card faces
+   and the back are image assets (assets/tarot_XX.webp /
+   tarot_back.webp). Unlimited draws; the daily coin bonus
+   stays on the rokusei fortune only.
+   ============================================================ */
+.tt-entry{display:flex;align-items:center;gap:12px;margin-top:14px;border:2px solid rgba(255,217,122,.8);border-radius:16px;padding:12px;background:radial-gradient(circle at 18% 0%,rgba(150,90,255,.4),rgba(30,12,64,.85) 65%)}
+.tt-entry-fan{position:relative;width:86px;height:96px;flex:none}
+.tt-fan{position:absolute;bottom:0;left:12px;width:62px;height:90px;border-radius:7px;box-shadow:0 6px 14px rgba(0,0,0,.5)}
+.tt-fan.l{transform:rotate(-13deg) translateX(-13px)}
+.tt-fan.c{z-index:2}
+.tt-fan.r{transform:rotate(13deg) translateX(13px)}
+.tt-entry-tx{flex:1;min-width:0}
+.tt-entry-ttl{font-size:23px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(70,20,120,.8),0 0 14px rgba(190,140,255,.55);line-height:1.2}
+.tt-entry-sub{font-size:12px;font-weight:700;color:#e9dcff;line-height:1.55;margin-top:3px}
+.tt-entry-btn{flex:none;min-height:56px;font-size:15px;padding:10px 14px;border-radius:13px}
+#ftTarot{position:relative;margin-top:14px;border:2px solid rgba(255,217,122,.65);border-radius:16px;padding:14px 12px 16px;background:linear-gradient(180deg,#241058,#150830 75%);overflow:hidden}
+.tt-head{text-align:center}
+.tt-title{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(70,20,120,.8),0 0 16px rgba(190,140,255,.6)}
+.tt-steps{display:flex;align-items:center;justify-content:center;gap:7px;margin-top:8px}
+.tt-steps span{font-size:13px;font-weight:900;color:rgba(255,255,255,.45);border:1.5px solid rgba(255,217,122,.3);border-radius:999px;padding:4px 13px;transition:all .3s}
+.tt-steps span.on{color:#3a2400;background:linear-gradient(180deg,#ffe98a,#f5c542);border-color:#ffd23f;box-shadow:0 0 12px rgba(255,200,60,.55)}
+.tt-steps span.done{color:#ffe98a;border-color:rgba(255,217,122,.8)}
+.tt-steps i{font-style:normal;color:rgba(255,255,255,.4);font-weight:900}
+.tt-deckzone{text-align:center;margin-top:14px}
+.tt-deck{position:relative;display:inline-block;background:none;border:none;padding:0;min-height:0;cursor:pointer;transition:transform .15s}
+.tt-deck:active{transform:scale(.96)}
+.tt-deck img{position:relative;z-index:3;display:block;width:132px;height:192px;border-radius:10px;box-shadow:0 12px 24px rgba(0,0,0,.55)}
+.tt-deck-stack{position:absolute;inset:0;border-radius:10px;background-image:url("assets/tarot_back.webp");background-size:cover;box-shadow:0 8px 18px rgba(0,0,0,.45)}
+.tt-deck-stack.s1{transform:translate(6px,5px) rotate(2.5deg);z-index:2}
+.tt-deck-stack.s2{transform:translate(12px,10px) rotate(5deg);z-index:1}
+.tt-deck.drawing{animation:ttDeckShake .45s ease}
+@keyframes ttDeckShake{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-6px) rotate(-2deg)}55%{transform:translateX(6px) rotate(2deg)}80%{transform:translateX(-3px) rotate(-1deg)}}
+.tt-deck.done{opacity:.45;pointer-events:none;filter:grayscale(.4)}
+.tt-deck-lb{position:absolute;z-index:4;left:50%;bottom:12px;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(180deg,#ffe98a,#f5c542);color:#3a2400;font-size:14px;font-weight:900;border-radius:999px;padding:6px 14px;box-shadow:0 4px 10px rgba(0,0,0,.45);animation:ttLbPulse 1.5s ease-in-out infinite}
+@keyframes ttLbPulse{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.07)}}
+.tt-count{margin-top:10px;font-size:15px;font-weight:900;color:#e9dcff}
+.tt-count b{font-size:22px;color:#ffd23f;text-shadow:0 0 10px rgba(255,190,40,.7)}
+.tt-slots{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:16px}
+.tt-slot{text-align:center}
+.tt-pos{font-size:14px;font-weight:900;letter-spacing:.14em;color:#ffd9f2;margin-bottom:6px}
+.tt-flip{perspective:900px;aspect-ratio:440/640}
+.tt-flip-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .78s cubic-bezier(.25,.8,.3,1)}
+.tt-flip.flipped .tt-flip-in{transform:rotateY(180deg)}
+.tt-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:9px;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.5)}
+.tt-face img{width:100%;height:100%;display:block;object-fit:cover}
+.tt-face-front{transform:rotateY(180deg)}
+.tt-face-front img.rev{transform:rotate(180deg)}
+.tt-slot.empty .tt-flip-in{opacity:.4;filter:grayscale(.55)}
+.tt-slot-name{margin-top:7px;font-size:13px;font-weight:900;color:#fff;line-height:1.35;min-height:36px}
+.tt-slot-name .tt-orient{display:inline-block;font-size:10.5px;border-radius:999px;padding:2px 8px;margin-top:3px}
+.tt-orient.up{background:#ffd23f;color:#3a2400}
+.tt-orient.rev{background:#9b59d0;color:#fff}
+.tt-result-ttl{text-align:center;font-size:20px;font-weight:900;color:#ffe98a;text-shadow:0 2px 0 rgba(90,50,0,.6),0 0 14px rgba(255,190,40,.5);margin:18px 0 10px}
+.tt-mean{display:flex;gap:10px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,217,122,.35);border-radius:13px;padding:11px 12px;margin-bottom:9px;text-align:left}
+.tt-mean-pos{flex:none;font-size:12px;font-weight:900;letter-spacing:.1em;color:#3a2400;background:linear-gradient(180deg,#ffe98a,#f5c542);border-radius:9px;padding:5px 8px;height:fit-content}
+.tt-mean-main{flex:1;min-width:0}
+.tt-mean-name{font-size:21px;font-weight:900;color:#fff;line-height:1.25}
+.tt-mean-name .tt-orient{font-size:11px;vertical-align:3px;margin-left:5px;border-radius:999px;padding:2px 9px}
+.tt-mean-key{font-size:16px;font-weight:900;color:#ffd23f;margin-top:2px}
+.tt-mean-main p{margin:4px 0 0;font-size:13px;line-height:1.65;color:#e9dcff;font-weight:600}
+.tt-para{margin-top:12px}
+.tt-close-btn{width:100%;margin-top:9px;min-height:50px}
+@media (prefers-reduced-motion:reduce){
+  .tt-flip-in{transition:none}
+  .tt-deck.drawing,.tt-deck-lb{animation:none}
+}
+</style>
+<script>
+/* ============================================================
+   v145 — PARADISE TAROT module (see the style block above).
+   22 major arcana, 3-card spread past/present/future, each
+   card upright or reversed. Integrated Paradise reading is
+   woven from the three cards' keys + orientations as one
+   story, never three separate blurbs strung together.
+   ============================================================ */
+(function(){
+"use strict";
+var TT_POS=["過去","現在","未来"];
+var TT_CARDS=[
+ {jp:"愚者",en:"THE FOOL",num:"0",tone:1,upKey:"自由な一歩",upTxt:"純粋な好奇心が道を開くとき。計画よりもまず動くことで、見える景色が変わります。",revKey:"無計画な空回り",revTxt:"勢いだけでは足元がおぼつかないとき。小さな確認を一つ挟むだけで、失敗を避けられます。"},
+ {jp:"魔術師",en:"THE MAGICIAN",num:"I",tone:1,upKey:"始まりの力",upTxt:"手元の材料でもう始められる力があります。最初の一手を打つことが何より大事なとき。",revKey:"力の出し惜しみ",revTxt:"実力はあるのに迷いがブレーキになっています。本命を一つに絞ると動き出します。"},
+ {jp:"女教皇",en:"THE HIGH PRIESTESS",num:"II",tone:0,upKey:"静かな直感",upTxt:"答えは静けさの中にあります。情報を集め切る前に、直感の声にも耳を澄ましてみて。",revKey:"考えすぎの停滞",revTxt:"頭の中だけで回って答えが出ない状態。信頼できる人に一言相談すると霧が晴れます。"},
+ {jp:"女帝",en:"THE EMPRESS",num:"III",tone:1,upKey:"豊かさと実り",upTxt:"愛情と豊かさが実る時期。受け取ること、育てることが大きな実りにつながります。",revKey:"甘やかしすぎ",revTxt:"優しさが過保護や浪費に傾きがち。線引きを一つ決めると、豊かさが安定します。"},
+ {jp:"皇帝",en:"THE EMPEROR",num:"IV",tone:0,upKey:"安定とリーダーシップ",upTxt:"自分で決めて進める力が強いとき。責任を引き受ける姿勢が、周りの信頼を呼びます。",revKey:"頑固さの裏返し",revTxt:"やり方を譲れず孤立しがち。人の意見を一つ取り入れるだけで道が広がります。"},
+ {jp:"教皇",en:"THE HIEROPHANT",num:"V",tone:0,upKey:"教えと信頼",upTxt:"経験者の助言や伝統的なやり方に助けられる時期。人との約束を守ることが運を開きます。",revKey:"形式への疑問",revTxt:"ルールや常識に窮屈さを感じているサイン。自分の納得を優先して選び直して大丈夫。"},
+ {jp:"恋人たち",en:"THE LOVERS",num:"VI",tone:1,upKey:"心が選ぶもの",upTxt:"損得ではなく心が惹かれる選択が正解のとき。大切な人との絆も深まります。",revKey:"迷いと比較",revTxt:"選択肢を比べすぎて決めきれない状態。期限を決めて選ぶと前に進めます。"},
+ {jp:"戦車",en:"THE CHARIOT",num:"VII",tone:1,upKey:"突破する推進力",upTxt:"目標へまっすぐ進む勢いがあります。迷いを断ち切る行動そのものが勝ち筋です。",revKey:"暴走注意",revTxt:"スピードが上がりすぎて周りが見えていないかも。一度止まって確認すると確実に進めます。"},
+ {jp:"力",en:"STRENGTH",num:"VIII",tone:1,upKey:"優しい強さ",upTxt:"力ずくではなく、根気と優しさで物事を動かせる時期。焦らない強さが鍵になります。",revKey:"自信の揺らぎ",revTxt:"本当はできるのに自分を疑っている状態。小さな成功を積み直すと自信が戻ります。"},
+ {jp:"隠者",en:"THE HERMIT",num:"IX",tone:0,upKey:"内側の答え",upTxt:"一人の時間の中に答えが眠っています。急がず自分のペースで深く考える時期です。",revKey:"閉じこもりすぎ",revTxt:"殻に閉じこもって機会を逃しがち。小さな外出や一本の連絡から風を通してみて。"},
+ {jp:"運命の輪",en:"WHEEL OF FORTUNE",num:"X",tone:1,upKey:"追い風の転機",upTxt:"運の歯車が噛み合う転機のとき。やって来た波には素直に乗るのが吉です。",revKey:"タイミングのズレ",revTxt:"波がまだ来ていないだけの時期。焦って動くより、準備を整えて待つのが正解。"},
+ {jp:"正義",en:"JUSTICE",num:"XI",tone:0,upKey:"公平な判断",upTxt:"冷静で公平な判断ができる時期。約束や数字をきちんと扱うと信頼が増します。",revKey:"バランスの崩れ",revTxt:"どちらかに偏った判断になりがち。一度、相手側の事情も並べて考えてみて。"},
+ {jp:"吊るされた男",en:"THE HANGED MAN",num:"XII",tone:0,upKey:"待つことの意味",upTxt:"動けないのではなく、待つことに意味がある時期。視点を変えると発見があります。",revKey:"我慢の限界",revTxt:"耐えるだけの状況は終わりが近いサイン。手放す決断が次の扉を開きます。"},
+ {jp:"死神",en:"DEATH",num:"XIII",tone:0,upKey:"終わりと再生",upTxt:"一つの区切りがつき、新しい始まりの準備が整う時期。終わりは損失ではありません。",revKey:"未練と停滞",revTxt:"終わったことに気持ちが残っている状態。区切りを言葉にすると前に進めます。"},
+ {jp:"節制",en:"TEMPERANCE",num:"XIV",tone:1,upKey:"調和とバランス",upTxt:"焦らず混ぜ合わせ、ちょうど良い加減に整える力が冴える時期です。",revKey:"ペースの乱れ",revTxt:"やりすぎ・休みすぎのどちらかに偏りがち。生活のリズムを整え直すと回復します。"},
+ {jp:"悪魔",en:"THE DEVIL",num:"XV",tone:-1,upKey:"欲と執着",upTxt:"魅力的な誘惑や執着が強まる時期。ハマりすぎに気づけた人から自由になれます。",revKey:"断ち切る好機",revTxt:"悪い習慣や関係から抜け出すチャンス。今日の小さな決断が大きく効きます。"},
+ {jp:"塔",en:"THE TOWER",num:"XVI",tone:-1,upKey:"衝撃と解放",upTxt:"予期せぬ変化が古い形を壊す時期。壊れた後に、本当に必要なものだけが残ります。",revKey:"崩壊の回避",revTxt:"小さな綻びに今気づければ、大きな崩れは防げます。早めの点検が吉です。"},
+ {jp:"星",en:"THE STAR",num:"XVII",tone:1,upKey:"希望の光",upTxt:"願いに向かう希望が戻ってくる時期。理想を言葉にすると応援が集まります。",revKey:"自信の曇り",revTxt:"希望はあるのに自分だけ信じ切れていない状態。小さな達成を数えてみて。"},
+ {jp:"月",en:"THE MOON",num:"XVIII",tone:-1,upKey:"不安と想像力",upTxt:"先が見えず不安が膨らみやすい時期。事実と想像を分けて考えることが大事です。",revKey:"霧が晴れる",revTxt:"曖昧だったことが少しずつ明らかになる時期。思い込みがほどけていきます。"},
+ {jp:"太陽",en:"THE SUN",num:"XIX",tone:1,upKey:"喜びと成功",upTxt:"明るさと成功のカード。表に出ること、楽しむことが運をさらに呼び込みます。",revKey:"元気の空回り",revTxt:"明るく振る舞いすぎて疲れが溜まりがち。休む時間も予定に入れてあげて。"},
+ {jp:"審判",en:"JUDGEMENT",num:"XX",tone:1,upKey:"復活と再挑戦",upTxt:"過去の経験が報われる再挑戦の時期。声がかかったら迷わず応えてください。",revKey:"決断の先送り",revTxt:"答えはもう出ているのに先送りしている状態。締切を自分で決めると動けます。"},
+ {jp:"世界",en:"THE WORLD",num:"XXI",tone:1,upKey:"完成と達成",upTxt:"一つのサイクルが完成する最高のカード。達成を受け取り、次の舞台へ進めます。",revKey:"あと一歩の未完成",revTxt:"ゴールは近いのに最後の詰めが残っている状態。仕上げに集中すれば完成します。"}
+];
+function ttPad2(n){return (n<10?"0":"")+n;}
+var TT={deck:[],drawn:[],busy:false};
+function ttShuffle(){
+  var a=[]; for(var i=0;i<22;i++)a.push(i);
+  for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}
+  return a;
+}
+function ttSteps(){
+  var spans=document.querySelectorAll("#ttSteps span");
+  for(var i=0;i<spans.length;i++){
+    spans[i].className=(i<TT.drawn.length)?"done":(i===TT.drawn.length?"on":"");
+  }
+  var c=$("ttCount");
+  if(c)c.innerHTML=(TT.drawn.length>=3)?"3枚そろった！":"あと <b>"+(3-TT.drawn.length)+"</b> 枚";
+  var lb=$("ttDeckLb");
+  if(lb)lb.textContent=(TT.drawn.length>=3)?"結果発表！":"👆 タップで引く！";
+  var dk=$("ttDeck");
+  if(dk)dk.classList.toggle("done",TT.drawn.length>=3);
+}
+function ttReset(){
+  TT.deck=ttShuffle(); TT.drawn=[]; TT.busy=false;
+  var slots=document.querySelectorAll("#ttSlots .tt-slot");
+  for(var i=0;i<slots.length;i++){
+    slots[i].classList.add("empty");
+    var flip=slots[i].querySelector(".tt-flip");
+    if(flip)flip.classList.remove("flipped");
+    var img=slots[i].querySelector(".tt-front-img");
+    if(img){img.classList.remove("rev");img.src="assets/tarot_back.webp";img.alt="";}
+    var nm=slots[i].querySelector(".tt-slot-name");
+    if(nm)nm.textContent="？？？";
+  }
+  var res=$("ttResult"); if(res)res.hidden=true;
+  ttSteps();
+}
+function ttBang(txt){
+  var el=$("ttBang"); if(!el)return;
+  el.textContent=txt; el.className="pz-bang fever"; el.hidden=false;
+  void el.offsetWidth; el.classList.add("show");
+  clearTimeout(el._t); el._t=setTimeout(function(){el.hidden=true;},1300);
+}
+function ttIntegrated(d){
+  function nm(x){return "「"+x.card.jp+"」（"+(x.rev?"逆位置":"正位置")+"）";}
+  function key(x){return x.rev?x.card.revKey:x.card.upKey;}
+  var revN=0,score=0,i;
+  for(i=0;i<3;i++){if(d[i].rev)revN++;score+=d[i].rev?(d[i].card.tone===0?0:-d[i].card.tone):d[i].card.tone;}
+  var txt="アンタの3枚、一つの物語になっとるで。始まりは過去の"+nm(d[0])+" ― "+key(d[0])+"が、今のアンタの土台になっとる。その流れを受けて現在は"+nm(d[1])+"、まさに"+key(d[1])+"の真っ最中や。ここをどう過ごすかが、そのまま未来の"+nm(d[2])+" ― "+key(d[2])+"へつながっていくんやで。";
+  if(revN>0)txt+=" 逆位置が出とるのは「裏側に課題あり」の合図やけどな、課題が見えるってことは、直せるってことや。隠れとる分だけ伸びしろがあるんやで。";
+  if(d[2].rev&&d[2].card.tone<0)txt+=" 未来のカードは逆位置で救いの方を向いとる。悪い流れは断ち切れる側やから、安心して備えなはれ。";
+  else if(score>=2)txt+=" 流れは全体に追い風や！ 今の自分を信じて一歩踏み出しなはれ。ワイが太鼓判押したる！";
+  else if(score<=-1)txt+=" 正直、楽な流れやない。せやけど過去と今のカードがちゃんと支えになっとる。焦らず一つずつ片付けたら、必ず光は見えてくるで。";
+  else txt+=" 未来はアンタの動き次第で変わるカードや。今日の小さな一手が、そのまま未来の形になるで。笑顔でいこな！";
+  return txt;
+}
+function ttShowResult(){
+  var means=$("ttMeans"); if(!means)return;
+  means.innerHTML=TT.drawn.map(function(x,i){
+    var c=x.card;
+    return '<div class="tt-mean"><div class="tt-mean-pos">'+TT_POS[i]+'</div><div class="tt-mean-main">'
+      +'<div class="tt-mean-name">'+c.num+' '+c.jp+'<span class="tt-orient '+(x.rev?"rev":"up")+'">'+(x.rev?"逆位置":"正位置")+'</span></div>'
+      +'<div class="tt-mean-key">'+(x.rev?c.revKey:c.upKey)+'</div>'
+      +'<p>'+(x.rev?c.revTxt:c.upTxt)+'</p></div></div>';
+  }).join("");
+  $("ttParaWord").textContent=ttIntegrated(TT.drawn);
+  var res=$("ttResult"); res.hidden=false;
+  ttBang("✨ 結果発表！","fever");
+  var stage=$("ftStage");
+  if(stage&&window.mgConfetti){
+    var host=stage.querySelector(".mg-confetti");
+    if(host)mgConfetti(host,52,["#ffd23f","#b49aff","#ff9ec4","#ffffff"]);
+  }
+  try{res.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}
+  window.__ttDrawn=TT.drawn.map(function(x){return {jp:x.card.jp,num:x.card.num,rev:x.rev,pos:TT_POS[TT.drawn.indexOf(x)]};});
+}
+function ttDraw(){
+  if(TT.busy||TT.drawn.length>=3)return;
+  TT.busy=true;
+  var dk=$("ttDeck");
+  if(dk){dk.classList.remove("drawing");void dk.offsetWidth;dk.classList.add("drawing");}
+  var idx=TT.drawn.length;
+  var cardIdx=TT.deck[idx];
+  var card=TT_CARDS[cardIdx];
+  var rev=Math.random()<0.5;
+  setTimeout(function(){
+    var slot=document.querySelector('#ttSlots .tt-slot[data-slot="'+idx+'"]');
+    if(slot){
+      var img=slot.querySelector(".tt-front-img");
+      img.src="assets/tarot_"+ttPad2(cardIdx)+".webp";
+      img.alt=card.jp+"のカード";
+      img.classList.toggle("rev",rev);
+      slot.classList.remove("empty");
+      var flip=slot.querySelector(".tt-flip");
+      void flip.offsetWidth;
+      flip.classList.add("flipped");
+      setTimeout(function(){
+        var nm=slot.querySelector(".tt-slot-name");
+        if(nm)nm.innerHTML=card.num+" "+card.jp+'<br><span class="tt-orient '+(rev?"rev":"up")+'">'+(rev?"逆位置":"正位置")+'</span>';
+      },420);
+    }
+    TT.drawn.push({card:card,rev:rev,idx:cardIdx});
+    ttSteps();
+    setTimeout(function(){
+      TT.busy=false;
+      if(TT.drawn.length>=3)ttShowResult();
+    },820);
+  },260);
+}
+window.__on("ttDeck",ttDraw);
+window.__on("ttAgain",function(){ttReset();var p=$("ftTarot");if(p)try{p.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}});
+window.__on("ttClose",function(){var p=$("ftTarot");if(p)p.hidden=true;var e=$("ftTarotEntry");if(e)try{e.scrollIntoView({behavior:"smooth",block:"center"});}catch(e2){}});
+window.__on("ftTarotOpen",function(){
+  var p=$("ftTarot"); if(!p)return;
+  p.hidden=false; ttReset();
+  try{p.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}
+});
+window.__ttReset=ttReset; window.__ttDraw=ttDraw; window.__ttCards=TT_CARDS; window.__ttState=TT;
+ttReset();
 })();
 </script>
 </body>
