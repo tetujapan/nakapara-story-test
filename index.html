@@ -3190,6 +3190,14 @@ img{-webkit-user-drag:none}
         <h3>🔢 101カウントダウン</h3>
         <p>101から順番にめくれ ― 最後の「1」をめくったら負け！</p></span>
       </button>
+      <button type="button" class="mg-entry" id="mgToFortune">
+        <img loading="lazy" decoding="async" class="mg-bg" src="assets/mg_uranai.webp" alt="パラダイス占い ― 金に輝く水晶玉とタロットカード、星々" style="object-position:50% 42%">
+        <span class="mg-shade"></span>
+        <span class="mg-badge">🎁 1日1回 ・ 最大+300パラコイン</span>
+        <span class="mg-tx">
+        <h3>🔮 パラダイス占い</h3>
+        <p>六星占術で今日の運勢 ― 運がいい日ほどボーナス増量！</p></span>
+      </button>
     </section>
   </div>
   <!-- battle -->
@@ -3987,6 +3995,61 @@ img{-webkit-user-drag:none}
         <div class="sk-overlay" id="c1Overlay" hidden>
           <div class="rt-ov-in" id="c1OvIn"></div>
         </div>
+      </div>
+    </section>
+  </div>
+  <!-- fortune : rokusei daily fortune + once-a-day coin bonus -->
+  <div id="mgFortune" style="display:none">
+    <section style="margin-top:8px">
+      <button type="button" class="mg-back" id="ftBack">‹ ゲーセン一覧へ</button>
+      <div class="sec-head"><h2>🔮 パラダイス占い</h2><p>六星占術 ・ 1日1回ボーナス</p></div>
+      <div class="ft-stage" id="ftStage">
+        <img loading="lazy" decoding="async" class="ft-kv" src="assets/mg_uranai.webp" alt="パラダイス占い ― 金に輝く水晶玉とタロットカード、星々" style="object-position:50% 42%">
+        <!-- birth input -->
+        <div id="ftBirthBox" hidden>
+          <div class="ft-birth-ttl">🎂 あなたの生年月日は？</div>
+          <div class="ft-birth-row">
+            <label class="ft-sel"><select id="ftYear" aria-label="生まれた年"></select><span>年</span></label>
+            <label class="ft-sel"><select id="ftMonth" aria-label="生まれた月"></select><span>月</span></label>
+            <label class="ft-sel"><select id="ftDay" aria-label="生まれた日"></select><span>日</span></label>
+          </div>
+          <button type="button" class="btn gold ft-bigbtn" id="ftBirthGo">🔮 星人を調べる！</button>
+        </div>
+        <!-- star person + today's fortune -->
+        <div id="ftMain" hidden>
+          <div class="ft-starcard">
+            <div class="ft-star-lb">⭐ あなたの星人 ⭐</div>
+            <div class="ft-star-name" id="ftStarName">―</div>
+            <div class="ft-star-sub" id="ftStarSub"></div>
+            <div class="ft-cycle" id="ftCycle"></div>
+          </div>
+          <button type="button" class="btn gold ft-bigbtn" id="ftViewBtn">🔮 今日の運勢を見る！</button>
+          <div id="ftResult" hidden>
+            <div class="ft-overall">
+              <div class="ft-overall-lb">今日の総合運</div>
+              <div class="ft-stars" id="ftStars"></div>
+              <div class="ft-rank" id="ftRank"></div>
+            </div>
+            <div class="ft-cats" id="ftCats"></div>
+            <div class="ft-lucky">
+              <div class="ft-lucky-cell"><span class="ft-lucky-lb">ラッキーカラー</span><b class="ft-lucky-val"><i class="ft-chip" id="ftLuckyChip"></i><span id="ftLuckyColor"></span></b></div>
+              <div class="ft-lucky-cell"><span class="ft-lucky-lb">ラッキーアイテム</span><b class="ft-lucky-val" id="ftLuckyItem"></b></div>
+              <div class="ft-lucky-cell"><span class="ft-lucky-lb">ラッキーナンバー</span><b class="ft-lucky-val ft-lucky-num" id="ftLuckyNum"></b></div>
+            </div>
+            <div class="ft-para">
+              <img class="ft-para-img" src="assets/cut_paradise.webp" alt="案内役・中川パラダイス">
+              <div class="ft-bubble"><span class="ft-bubble-lb">案内役パラダイスからの一言</span><p id="ftParaWord"></p></div>
+            </div>
+            <div id="ftBonusBox"></div>
+          </div>
+        </div>
+        <div class="ft-links" id="ftLinks" hidden>
+          <a class="btn gold ft-linkbtn" href="https://nakapara.com/uranai/" target="_blank" rel="noopener">🌐 もっと詳しく占う</a>
+          <button type="button" class="btn ghost ft-linkbtn" id="ftEditBirth">🎂 生年月日を変更</button>
+        </div>
+        <div class="pz-bang" id="ftBang" hidden></div>
+        <div class="mg-confetti" id="ftConfetti"></div>
+        <div class="mg-flash" id="ftFlash"></div>
       </div>
     </section>
   </div>
@@ -20157,7 +20220,7 @@ HS.init();
 
 /* ---------- save / load ---------- */
 var SAVE_KEY="paranovel_save_v1";
-var SAVE_FIELDS=["coin","coinPaid","pt","rankPt","playerName","owned","lv","dupStock","deck","endings","extraDone","extra2Done","scene","extraScene","flags","selected","started","bonusClaimed","missionsClaimed","shopOwned","readScenes","log","skipMode","pulls","cardViews","wallpapers","shots","clues","clueTried","mapDone","mapVisited","obWins","obLosses","obStreak","obDraws","form","formCard","oshi","purchases","hs"];
+var SAVE_FIELDS=["coin","coinPaid","pt","rankPt","playerName","owned","lv","dupStock","deck","endings","extraDone","extra2Done","scene","extraScene","flags","selected","started","bonusClaimed","missionsClaimed","shopOwned","readScenes","log","skipMode","pulls","cardViews","wallpapers","shots","clues","clueTried","mapDone","mapVisited","obWins","obLosses","obStreak","obDraws","form","formCard","oshi","purchases","hs","fortuneBirth","fortuneClaimDay"];
 var SAVE_VN=null, RESUME_PENDING=false;
 function saveGame(){
   try{
@@ -21584,6 +21647,247 @@ var _c1StopAll=window.mgStopAll;
 window.mgStopAll=function(){
   _c1StopAll();
   if(window.__c1Stop){window.__c1Stop();if(window.__c1Reset)window.__c1Reset();}
+};
+})();
+</script>
+<style>
+/* ============================================================
+   v144 — PARADISE URANAI （パラダイス占い) : in-app 六星占術
+   linked with https://nakapara.com/uranai/ — same calendar-year
+   formula as the live site (星数 = 日柱番号, verified against the
+   site's worked examples: 1973-05-11 -> 星数44 -> 木星人（−）).
+   Today's fortune is deterministic per (birthdate, date). The
+   daily bonus follows the app's daily pattern: a flag kept in S
+   and persisted via SAVE_FIELDS — here keyed by the calendar
+   date so it re-opens the next day, exactly like the login
+   bonus is once-a-day. Better fortune = bigger bonus (50-300).
+   ============================================================ */
+#mgFortune .mg-back{min-height:24px;padding:2px 2px}
+.ft-stage{position:relative;border:2px solid rgba(255,217,122,.55);border-radius:18px;padding:12px;background:linear-gradient(180deg,#2a1660,#180a38 70%);overflow:hidden}
+.ft-kv{display:block;width:100%;border-radius:12px;margin-bottom:12px}
+.ft-birth-ttl{font-size:19px;font-weight:900;text-align:center;color:#ffe98a;margin:4px 0 12px;text-shadow:0 2px 0 rgba(90,50,0,.55)}
+.ft-birth-row{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+.ft-sel{display:flex;align-items:center;gap:5px;font-weight:900;color:#ffe98a;font-size:15px}
+.ft-sel select{appearance:none;-webkit-appearance:none;background:linear-gradient(180deg,#4b2d8f,#2a1660);color:#fff;border:2px solid rgba(255,217,122,.75);border-radius:10px;padding:10px 26px 10px 12px;font-size:17px;font-weight:900;min-height:48px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23ffd23f'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center}
+.ft-bigbtn{width:100%;min-height:60px;font-size:18px;border-radius:14px}
+.ft-starcard{position:relative;text-align:center;border:2px solid rgba(255,217,122,.8);border-radius:16px;padding:16px 10px 14px;margin-bottom:12px;background:radial-gradient(circle at 50% 0%,rgba(255,210,63,.28),rgba(43,18,92,.65) 62%)}
+.ft-star-lb{font-size:13px;font-weight:900;letter-spacing:.14em;color:#ffd9f2}
+.ft-star-name{font-size:44px;line-height:1.15;font-weight:900;background:linear-gradient(180deg,#fff6c9 5%,#ffd23f 45%,#ff9d2e 80%,#c47b12);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(90,50,0,.6)) drop-shadow(0 0 16px rgba(255,190,40,.45));margin:2px 0}
+.ft-star-sub{font-size:13.5px;font-weight:700;color:#e9dcff}
+.ft-cycle{display:block;margin:10px auto 0;max-width:340px;padding:7px 14px;border-radius:12px;background:rgba(255,217,122,.16);border:1.5px solid rgba(255,217,122,.65);color:#ffe98a;font-weight:900;font-size:13.5px;line-height:1.5}
+.ft-overall{text-align:center;margin:16px 0 6px}
+.ft-overall-lb{font-size:13px;font-weight:900;letter-spacing:.16em;color:#ffd9f2}
+.ft-stars{font-size:42px;line-height:1.1;letter-spacing:4px}
+.ft-stars .on{color:#ffd23f;text-shadow:0 0 14px rgba(255,190,40,.85),0 3px 0 rgba(120,70,0,.7);display:inline-block;animation:ftStarPop .5s cubic-bezier(.2,1.8,.4,1) both}
+.ft-stars .off{color:rgba(255,255,255,.22)}
+.ft-rank{font-size:26px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(90,20,120,.8),0 0 18px rgba(255,120,220,.55);margin-top:2px}
+@keyframes ftStarPop{0%{transform:scale(.2) rotate(-30deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
+.ft-cats{margin:12px 0 4px;display:grid;gap:8px}
+.ft-cat{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,217,122,.3);border-radius:12px;padding:8px 12px}
+.ft-cat-lb{font-size:15px;font-weight:900;color:#fff;min-width:64px}
+.ft-cat-stars{font-size:19px;letter-spacing:2px;color:#ffd23f;text-shadow:0 0 8px rgba(255,190,40,.6);white-space:nowrap}
+.ft-cat-stars .off{color:rgba(255,255,255,.2);text-shadow:none}
+.ft-cat-bar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.ft-cat-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#ff9d2e,#ffd23f,#fff3b0);transition:width .8s cubic-bezier(.2,.9,.3,1)}
+.ft-lucky{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:12px 0}
+.ft-lucky-cell{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,217,122,.3);border-radius:12px;padding:9px 6px;text-align:center}
+.ft-lucky-lb{display:block;font-size:11px;font-weight:900;letter-spacing:.08em;color:#ffd9f2;margin-bottom:4px}
+.ft-lucky-val{font-size:15px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;gap:5px;min-height:24px}
+.ft-lucky-num{font-size:24px;color:#ffd23f;text-shadow:0 0 10px rgba(255,190,40,.6)}
+.ft-chip{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.75);display:inline-block;flex:none}
+.ft-para{display:flex;gap:10px;align-items:flex-end;margin:14px 0 6px}
+.ft-para-img{width:92px;flex:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
+.ft-bubble{flex:1;background:#fff8e6;color:#3a2400;border-radius:14px;border:2px solid #ffd23f;padding:10px 12px;position:relative}
+.ft-bubble::before{content:"";position:absolute;left:-10px;bottom:16px;border:6px solid transparent;border-right-color:#ffd23f;border-left:0}
+.ft-bubble-lb{font-size:11px;font-weight:900;letter-spacing:.08em;color:#b3541e}
+.ft-bubble p{margin:2px 0 0;font-size:14.5px;font-weight:700;line-height:1.55}
+.ft-bonus{margin-top:12px}
+.ft-bonus-btn{width:100%;min-height:64px;font-size:18px;border-radius:14px;animation:ftBonusPulse 1.6s ease-in-out infinite}
+@keyframes ftBonusPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.ft-bonus-done{text-align:center;font-weight:900;font-size:16px;color:#ffe98a;border:2px dashed rgba(255,217,122,.7);border-radius:14px;padding:15px 8px;background:rgba(255,217,122,.1)}
+.ft-links{display:flex;gap:8px;margin-top:12px}
+.ft-linkbtn{flex:1;text-decoration:none;text-align:center}
+@media (prefers-reduced-motion:reduce){
+  .ft-stars .on,.ft-bonus-btn{animation:none}
+}
+</style>
+<script>
+/* ============================================================
+   v144 — PARADISE URANAI module (see the style block above).
+   Rokusei formula (calendar-year method, same as the live
+   uranai site): 星数 = the birth date's day-pillar number in
+   the 60-cycle, counted from 2000-01-01 = 戊午 (55). Bands of
+   10 give the star person; the birth year's zodiac gives
+   (+)/(−). Verified: 1973-05-11 -> 44 -> 木星人（−）.
+   ============================================================ */
+(function(){
+"use strict";
+if(S.fortuneBirth===undefined)S.fortuneBirth="";
+if(S.fortuneClaimDay===undefined)S.fortuneClaimDay="";
+var FT_STARS=[[10,"土星人"],[20,"金星人"],[30,"火星人"],[40,"天王星人"],[50,"木星人"],[60,"水星人"]];
+var FT_ZODIAC=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var FT_PLUS={0:1,2:1,4:1,6:1,8:1,10:1};
+var FT_REIGO={"土星人+":"戌","土星人-":"亥","金星人+":"申","金星人-":"酉","火星人+":"午","火星人-":"未","天王星人+":"辰","天王星人-":"巳","木星人+":"寅","木星人-":"卯","水星人+":"子","水星人-":"丑"};
+var FT_CYCLE=["種子","緑生","立花","健弱","達成","乱気","再会","財成","安定","陰影","停止","減退"];
+var FT_ANCHOR={"土星人":{"+":"再会","-":"乱気"},"金星人":{"+":"安定","-":"財成"},"火星人":{"+":"停止","-":"陰影"},"天王星人":{"+":"種子","-":"減退"},"木星人":{"+":"立花","-":"緑生"},"水星人":{"+":"達成","-":"健弱"}};
+var FT_CYCLE_TXT={"種子":"まきどき ― 新しいことを始める種まきの年","緑生":"すくすく育つ年 ― コツコツ伸ばすのが吉","立花":"花ひらく年 ― 自分をアピールして勝負！","健弱":"小殺界 ― 無理せず体と心をいたわる年","達成":"実りの年 ― 積み上げてきたことが形になる","乱気":"中殺界 ― 変化の波が大きい年。焦りは禁物","再会":"懐かしい縁が戻る年 ― 人との再会が鍵","財成":"お金が実る年 ― 財布のひもは計画的に","安定":"土台が固まる年 ― 守りを固めて次に備える","陰影":"大殺界 ― 影の年。大きな決断は慎重に","停止":"大殺界 ― 立ち止まって充電する年","減退":"大殺界 ― 欲張らず、身の回りを整える年"};
+var FT_BONUS={1:50,2:100,3:150,4:200,5:300};
+var FT_RANK={1:"凶",2:"小吉",3:"中吉",4:"吉",5:"大吉"};
+var FT_COLORS=[["赤","#e63b3b"],["ピンク","#ff7eb6"],["オレンジ","#ff9d2e"],["金","#ffd23f"],["黄緑","#a8e063"],["緑","#2ecc71"],["水色","#4fc3f7"],["青","#3b6fe6"],["紫","#9b59d0"],["白","#f5f5f5"],["黒","#3a3a44"],["茶","#a9743f"]];
+var FT_ITEMS=["腕時計","ハンカチ","新しい靴","お気に入りのマグカップ","ハンドクリーム","エコバッグ","ボールペン","ミントタブレット","ヘアゴム","スマホケース","キーケース","サングラス","マフラー","イヤホン","観葉植物","チョコレート"];
+var FT_WORDS={
+ 5:["今日はアンタの日や！ 星が全部味方しとる。思い切って動いたら、ええことしか起きへんで！","大吉やで！ こんな日は滅多にない。宝くじでも買うて、笑って過ごしなはれ！","星回り最高潮！ 今日のアンタはキラッキラや。誰かに優しくしたら倍になって返ってくるで！","文句なしの大当たりの日！ やりたかったこと、今日ぜんぶ前へ進めなはれ！"],
+ 4:["ええ流れ来とるで！ あと一歩の勇気で大吉に届く日や。笑顔を忘れずにな！","今日はツイてる方や！ 小さなラッキーがちょこちょこ起きるはず、見逃すなよ〜。","運気は上向き！ 気になってたアレ、今日手をつけたらスルスル進むで！","ええ日やで。周りの人を笑かしたら、アンタの運ももっと上がる好循環の日や！"],
+ 3:["まあまあの日やけど、油断したらアカンで。コツコツやる人が最後に笑う日や！","普通の日こそ本物や。焦らず丁寧にいったら、夕方にはええ知らせが来るかもな！","今日は守り勝ちの日。新しいことより、今あるものを大事にしなはれ。","中吉や！ 劇的やないけど、確実に前進できる日。歩みを止めるなよ〜。"],
+ 2:["今日はちょいと雲行き怪しいで…。無理せんと、温かいもんでも飲んで温まりなはれ。","小吉や。派手な勝負は避けて、足元固める日や。明日への仕込みやと思えばええ日やで。","星が寝てる日もあるわな。今日は早めに休んで、運を溜める日にしなはれ。","慎重にいく日や。でもな、ピンチの顔して近づいてくるチャンスもあるから目ぇ凝らしてな。"],
+ 1:["今日は…まあ、そういう日もある！ 凶は「今日は休め」って星からの手紙やで。","無理したらアカン日や。でもな、大事なのは今日一日だけちゃう。明日からまた巻き返すで！","星回りは正直しんどい。せやけど、アンタの笑顔は星より強い。今日は笑ってやり過ごしなはれ！","今日は充電の日。美味しいもん食べて早よ寝る！ それが一番の開運行動やで。"]};
+function ftPad(n){return (n<10?"0":"")+n;}
+function ftTodayKey(){var d=new Date();return d.getFullYear()+"-"+ftPad(d.getMonth()+1)+"-"+ftPad(d.getDate());}
+function ftCalc(birth){
+  var p=birth.split("-"),y=+p[0],m=+p[1],d=+p[2];
+  var diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/86400000);
+  var num=((54+diff)%60+60)%60+1;
+  var star="水星人";
+  for(var i=0;i<FT_STARS.length;i++){if(num<=FT_STARS[i][0]){star=FT_STARS[i][1];break;}}
+  var zi=(y-4)%12; if(zi<0)zi+=12;
+  var zod=FT_ZODIAC[zi], plus=!!FT_PLUS[zi];
+  var reigo=FT_REIGO[star+(plus?"+":"-")]===zod;
+  var nowY=new Date().getFullYear();
+  var aIdx=FT_CYCLE.indexOf(FT_ANCHOR[star][plus?"+":"-"]);
+  var cyc=FT_CYCLE[(((aIdx+(nowY-2026))%12)+12)%12];
+  return {num:num,star:star,zod:zod,plus:plus,reigo:reigo,cycle:cyc,year:nowY};
+}
+function ftHash(str){var h=2166136261;for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function ftRng(seed){var a=seed;return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function ftToday(birth){
+  var key=ftTodayKey();
+  var rnd=ftRng(ftHash(birth+"|"+key));
+  var roll=rnd(), overall=roll<0.12?1:roll<0.34?2:roll<0.64?3:roll<0.87?4:5;
+  function cat(){var v=overall+Math.round((rnd()*2-1)*1.2);return Math.max(1,Math.min(5,v));}
+  var col=FT_COLORS[Math.floor(rnd()*FT_COLORS.length)];
+  return {key:key,overall:overall,
+    cats:[["💰 金運",cat()],["💗 恋愛運",cat()],["💼 仕事運",cat()],["🍀 健康運",cat()]],
+    color:col[0],colorHex:col[1],
+    item:FT_ITEMS[Math.floor(rnd()*FT_ITEMS.length)],
+    luckyNum:1+Math.floor(rnd()*99),
+    word:FT_WORDS[overall][Math.floor(rnd()*FT_WORDS[overall].length)]};
+}
+function ftStarsHTML(n,big){
+  var s="";
+  for(var i=1;i<=5;i++)s+='<span class="'+(i<=n?"on":"off")+'"'+(big&&i<=n?' style="animation-delay:'+(i*0.13)+'s"':"")+'>★</span>';
+  return s;
+}
+var FT={shown:false,today:null};
+function ftRender(){
+  var has=!!S.fortuneBirth;
+  $("ftBirthBox").hidden=has;
+  $("ftMain").hidden=!has;
+  $("ftLinks").hidden=!has;
+  FT.shown=false; FT.today=null;
+  var res=$("ftResult"); if(res)res.hidden=true;
+  var vb=$("ftViewBtn"); if(vb)vb.style.display="";
+  if(!has)return;
+  var c=ftCalc(S.fortuneBirth);
+  $("ftStarName").textContent=c.star+"（"+(c.plus?"+":"−")+"）"+(c.reigo?" ・ 霊合星人":"");
+  var p=S.fortuneBirth.split("-");
+  $("ftStarSub").textContent=(+p[0])+"年"+(+p[1])+"月"+(+p[2])+"日生まれ ・ 星数"+c.num+" ・ "+c.zod+"年";
+  $("ftCycle").textContent="🌙 "+c.year+"年の運気は「"+c.cycle+"」 ― "+FT_CYCLE_TXT[c.cycle];
+  window.__ftCalc=c;
+}
+function ftBang(txt,cls){
+  var el=$("ftBang"); if(!el)return;
+  el.textContent=txt;
+  el.className="pz-bang"+(cls?" "+cls:"");
+  el.hidden=false;
+  void el.offsetWidth;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t=setTimeout(function(){el.hidden=true;},1400);
+}
+function ftBonusRender(){
+  var box=$("ftBonusBox"); if(!box||!FT.today)return;
+  var amt=FT_BONUS[FT.today.overall];
+  if(S.fortuneClaimDay===FT.today.key){
+    box.innerHTML='<div class="ft-bonus"><div class="ft-bonus-done">✅ 本日のボーナス受け取り済み<br>また明日、占いに来てね！</div></div>';
+  }else{
+    box.innerHTML='<div class="ft-bonus"><button type="button" class="btn gold ft-bonus-btn" id="ftClaimBtn">🎁 運勢ボーナスを受け取る ・ +'+amt+'パラコイン</button></div>';
+    $("ftClaimBtn").addEventListener("click",ftClaim);
+  }
+}
+function ftClaim(){
+  if(!FT.today)return;
+  if(S.fortuneClaimDay===FT.today.key){toast("今日のボーナスは受取済みです");return;}
+  var amt=FT_BONUS[FT.today.overall];
+  S.fortuneClaimDay=FT.today.key;
+  S.coin+=amt;
+  ftBonusRender();
+  ftBang("+"+amt+"パラコイン！","fever");
+  if(window.mgConfetti)mgConfetti($("ftConfetti"),54,["#ffd23f","#ff9ec4","#7ce7ff","#ffffff"]);
+  toast("🔮 占いボーナス +"+amt+"パラコイン");
+  renderAll();
+}
+function ftView(){
+  if(!S.fortuneBirth)return;
+  FT.today=ftToday(S.fortuneBirth);
+  var t=FT.today;
+  $("ftStars").innerHTML=ftStarsHTML(t.overall,true);
+  $("ftRank").textContent="【 "+FT_RANK[t.overall]+" 】";
+  $("ftCats").innerHTML=t.cats.map(function(c){
+    return '<div class="ft-cat"><span class="ft-cat-lb">'+c[0]+'</span><span class="ft-cat-stars">'+ftStarsHTML(c[1],false)+'</span><span class="ft-cat-bar"><i style="width:'+(c[1]*20)+'%"></i></span></div>';
+  }).join("");
+  $("ftLuckyColor").textContent=t.color;
+  $("ftLuckyChip").style.background=t.colorHex;
+  $("ftLuckyItem").textContent=t.item;
+  $("ftLuckyNum").textContent=t.luckyNum;
+  $("ftParaWord").textContent=t.word;
+  var cyc=ftCalc(S.fortuneBirth);
+  var res=$("ftResult"); res.hidden=false;
+  FT.shown=true;
+  $("ftViewBtn").style.display="none";
+  var fl=$("ftFlash"); if(fl&&window.mgFlash)mgFlash(fl,false);
+  if(t.overall>=4){
+    ftBang(t.overall===5?"🔮 大吉！":"🎉 吉！",t.overall===5?"fever":"");
+    if(window.mgConfetti)mgConfetti($("ftConfetti"),t.overall===5?70:44,["#ffd23f","#ff9ec4","#7ce7ff","#b49aff","#ffffff"]);
+  }
+  ftBonusRender();
+  try{res.scrollIntoView({behavior:"smooth",block:"nearest"});}catch(e){}
+  window.__ftToday=t; window.__ftCycleTxt=FT_CYCLE_TXT[cyc.cycle];
+}
+function ftFillBirthSelects(){
+  var ys=$("ftYear"),ms=$("ftMonth"),ds=$("ftDay");
+  if(!ys||ys.options.length)return;
+  var nowY=new Date().getFullYear(),h="";
+  for(var y=nowY;y>=1930;y--)h+='<option value="'+y+'">'+y+'</option>';
+  ys.innerHTML=h; ys.value="1990";
+  h=""; for(var m=1;m<=12;m++)h+='<option value="'+m+'">'+m+'</option>';
+  ms.innerHTML=h;
+  h=""; for(var d=1;d<=31;d++)h+='<option value="'+d+'">'+d+'</option>';
+  ds.innerHTML=h;
+  if(S.fortuneBirth){var p=S.fortuneBirth.split("-");ys.value=p[0];ms.value=""+(+p[1]);ds.value=""+(+p[2]);}
+}
+function ftSaveBirth(){
+  var y=+$("ftYear").value,m=+$("ftMonth").value,d=+$("ftDay").value;
+  var dim=new Date(y,m,0).getDate();
+  if(d>dim)d=dim;
+  S.fortuneBirth=y+"-"+ftPad(m)+"-"+ftPad(d);
+  saveGame();
+  ftRender();
+  var fl=$("ftFlash"); if(fl&&window.mgFlash)mgFlash(fl,false);
+  var c=ftCalc(S.fortuneBirth);
+  ftBang("⭐ "+c.star+"（"+(c.plus?"+":"−")+"）","fever");
+  toast("あなたの星人は "+c.star+"（"+(c.plus?"+":"−")+"） です！");
+}
+window.__on("ftBirthGo",ftSaveBirth);
+window.__on("ftViewBtn",ftView);
+window.__on("ftEditBirth",function(){ftFillBirthSelects();$("ftBirthBox").hidden=false;$("ftMain").hidden=true;$("ftLinks").hidden=true;});
+window.__on("ftBack",function(){mgShow("hub");});
+window.__on("mgToFortune",function(){mgShow("fortune");});
+window.__ftRender=ftRender; window.__ftCalcOf=ftCalc; window.__ftTodayOf=ftToday;
+var _ftShow=window.mgShow;
+window.mgShow=function(which){
+  _ftShow(which);
+  var el=$("mgFortune"); if(el)el.style.display=(which==="fortune")?"":"none";
+  if(which==="fortune"){ftFillBirthSelects();ftRender();}
 };
 })();
 </script>
