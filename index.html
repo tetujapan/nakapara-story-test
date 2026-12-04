@@ -784,14 +784,16 @@ body{background:#070313}
 .stage-char .charart.stagecut{border-radius:0;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
 /* ---------- top bar ---------- */
 .topbar{background:rgba(19,8,38,.92);box-shadow:0 1px 0 rgba(217,169,79,.65),0 12px 26px rgba(0,0,0,.4)}
-.logo{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.6);font-size:15px;white-space:nowrap;flex:none}
+.logo{color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.6);font-size:14px;white-space:nowrap;flex:none}
 .logo b{color:#ff6aa9}
-.logo small{color:#9d8ac4;font-size:7.5px;letter-spacing:.02em;white-space:nowrap}
-.topbar-in{gap:5px;padding-left:10px;padding-right:10px}
-.stats{gap:4px;flex:none}
-.app-icon{width:38px;height:38px;border-radius:10px;flex:none;object-fit:cover;box-shadow:0 0 0 1px rgba(217,169,79,.65),0 4px 10px rgba(0,0,0,.45)}
-.stat{background:linear-gradient(180deg,#2e1a56,#1c0f36);border:1px solid rgba(217,169,79,.55);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 7px rgba(0,0,0,.4);padding:4px 5px;font-size:10px}
-.stat span{color:#ffd97a;font-size:11.5px}
+.logo small{color:#9d8ac4;font-size:6.5px;letter-spacing:0;white-space:nowrap}
+.topbar-in{gap:3px;padding-left:6px;padding-right:6px}
+.stats{gap:3px;flex:0 1 auto;min-width:0}
+.app-icon{width:32px;height:32px;border-radius:9px;flex:none;object-fit:cover;box-shadow:0 0 0 1px rgba(217,169,79,.65),0 4px 10px rgba(0,0,0,.45)}
+.stat{background:linear-gradient(180deg,#2e1a56,#1c0f36);border:1px solid rgba(217,169,79,.55);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 3px 7px rgba(0,0,0,.4);padding:3px 4px;font-size:9.5px;flex:none}
+.stat span{color:#ffd97a;font-size:10.5px}
+.stat.name{flex:0 1 auto;min-width:0;max-width:63px;display:flex;align-items:center;gap:2px;padding-left:5px;padding-right:5px}
+.stat.name span{color:#fff;font-size:10px;display:inline-block;max-width:38px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 /* ---------- section heads / progress ---------- */
 .sec-head:before{background:linear-gradient(180deg,#ffe9a8,#d9a94f 55%,#8a5f00);box-shadow:0 2px 8px rgba(217,169,79,.5)}
 .progress-line{background:#0d0618;border-color:#3a2566;box-shadow:inset 0 2px 4px rgba(0,0,0,.7)}
@@ -2085,6 +2087,24 @@ body.vn-playing.map-phase #storyRoot{display:block!important;flex:1;min-height:0
 @media (prefers-reduced-motion: reduce){.mappin.cur .pin-face{animation:none}}
 /* ---------- clues ---------- */
 .mappin .pin-q{position:absolute;top:-3px;right:-3px;z-index:4;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6bf,#ffd23f 60%,#d99a06);color:#6b4700;font-size:12px;font-weight:900;display:grid;place-items:center;border:1.5px solid #fff7dd;box-shadow:0 0 10px rgba(255,210,63,.9),0 2px 5px rgba(0,0,0,.45);animation:curPulse 1.3s ease-in-out infinite}
+/* ---------- map phase guidance : sticky goal bar + how-to box ---------- */
+.mapgoal{position:sticky;top:0;z-index:8;display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0 -14px;padding:10px 15px;background:linear-gradient(180deg,#ffe98a,#f5c542);color:#50350a;box-shadow:0 8px 18px rgba(0,0,0,.45);border-bottom:2px solid #fff3cf}
+.mapgoal .mg-cur{font-size:13px;font-weight:900;white-space:nowrap}
+.mapgoal .mg-arw{font-size:13px;font-weight:900;color:#8a6410}
+.mapgoal .mg-dst{font-size:14.5px;font-weight:900;white-space:nowrap}
+.maphowto{margin:12px 0 2px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 14px 11px;box-shadow:var(--shadow)}
+.maphowto .mh-row{display:flex;gap:10px;align-items:flex-start;margin-bottom:9px}
+.maphowto .mh-row span{font-size:13.5px;line-height:1.7;color:var(--ink)}
+.maphowto .mh-ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:900;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.3);line-height:1;margin-top:1px}
+.maphowto .mh-ic.star{background:linear-gradient(180deg,#ffe98a,#d99a06);color:#50350a;font-size:16px}
+.maphowto .mh-ic.num{background:linear-gradient(180deg,#ff7ab3,#c2185b)}
+.maphowto .mh-ic.q{background:radial-gradient(circle at 35% 30%,#fff6bf,#ffd23f 60%,#d99a06);color:#6b4700}
+.maphowto .mh-clue{margin:2px 0 0;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.mapdest.big{margin:12px 0 2px;min-height:82px;padding:15px}
+.mapdest.big .md-num{width:54px;height:54px;font-size:28px}
+.mapdest.big .md-tx b{font-size:19px}
+.mapdest.big .md-tx>span{font-size:13.5px}
+.mapdest.big .md-go{font-size:15px}
 .clue-pop{text-align:center;padding:8px 2px 2px;position:relative}
 .clue-orb{width:88px;height:88px;margin:2px auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff8d6,#ffd23f 52%,#c9971c);border:3px solid #fff3b0;box-shadow:0 0 34px rgba(255,210,63,.85),0 10px 22px rgba(0,0,0,.4),inset 0 -8px 14px rgba(140,90,0,.45);animation:clueZoom .65s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes clueZoom{0%{transform:scale(.3) rotate(-14deg);opacity:0}60%{transform:scale(1.14) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
@@ -2861,6 +2881,7 @@ img{-webkit-user-drag:none}
   <img class="app-icon" src="assets/app-icon.webp" alt="PARA NOVEL アイコン" width="38" height="38">
   <div class="logo">PARA <b>NOVEL</b><small>MULTI-ENDING STORY GAME ・ 試作版</small></div>
   <div class="stats">
+    <div class="stat name" id="stName" title="プレイヤー名">👤<span id="stNameTx">―</span></div>
     <div class="stat">🪙 <span id="stCoin">0</span></div>
     <div class="stat">🎟️ <span id="stPt">0</span>pt</div>
     <div class="stat">🏁 <span id="stEnd">0/6</span></div>
@@ -4223,6 +4244,8 @@ img{-webkit-user-drag:none}
          purely as the text store, and tapping the row opens the
          dedicated #v-legal reading view with the full text. -->
     <div class="dmenu" id="dMenu">
+      <div class="dmenu-group">プロフィール</div>
+      <button type="button" class="dmenu-row" id="dmNameRow"><span class="dm-ic">👤</span><span class="dm-tx"><b>プレイヤー名</b><small id="dmNameNow">現在の名前を確認中…</small></span><span class="dm-badge">変更可</span><span class="dm-ch">›</span></button>
       <div class="dmenu-group">デイリー</div>
       <button type="button" class="dmenu-row" data-dmenu="dmBonus"><span class="dm-ic">🎁</span><span class="dm-tx"><b>ログインボーナス</b><small>開いた日のごほうび ・ +100パラコイン</small></span><span class="dm-badge">毎日</span><span class="dm-ch">›</span></button>
       <div class="dmenu-panel" id="dmBonus" hidden>
@@ -4583,6 +4606,7 @@ function toast(msg){var t=$("toast");t.textContent=msg;t.className="toast show";
 function ownedCount(){return Object.keys(S.owned).length;}
 function readCount(){return Object.keys(S.readScenes).length;}
 function renderStats(){
+  var sn=$("stNameTx"); if(sn)sn.textContent=S.playerName||"―";
   $("stCoin").textContent=S.coin; $("stPt").textContent=S.pt;
   $("stEnd").textContent=Object.keys(S.endings).length+"/6";
   var dc=$("deckCount"); if(dc)dc.textContent=ownedCount()+" / "+TOTAL;
@@ -6253,7 +6277,7 @@ function obRankingRows(){
     return rl;
   }
   var list=obRivals().map(function(r){return {name:r.name,pts:r.pts,me:false};});
-  list.push({name:"あなた",pts:S.rankPt,me:true});
+  list.push({name:S.playerName||"あなた",pts:S.rankPt,me:true});
   list.sort(function(a,b){return b.pts-a.pts;});
   for(var i=0;i<list.length;i++)list[i].rank=i+1;
   return list;
@@ -7511,7 +7535,7 @@ function renderMapPhase(ph){
   var target=S.scene;
   var curL=LOCS[ph.cur];
   var numOf={}; ph.detours.forEach(function(id,i){numOf[id]=i+1;});
-  var pins="", list="";
+  var pins="", list="", goalBtn="";
   /* --- markers on the map: numbers / symbols only, never text --- */
   Object.keys(LOCS).forEach(function(id){
     var L=LOCS[id];
@@ -7538,7 +7562,7 @@ function renderMapPhase(ph){
   /* --- destination list: every name / person / hint, fully readable --- */
   list+='<div class="mapdest currow"><span class="md-num">'+FACE_SVG+'</span><span class="md-tx"><b>'+curL.name+'<span class="md-tag gold">現在地</span></b><span>'+curL.who+' ― ここから出発します</span></span></div>';
   var studioQ=(ph.key==="p3"&&!S.clues.notebook&&!S.clueTried["p3:studio"]);
-  list+='<button type="button" class="mapdest main" data-mapgo="main"><span class="md-num">★</span><span class="md-tx"><b>'+LOCS.studio.name+'<span class="md-tag gold">目的地</span></b><span>'+LOCS.studio.who+' ― ここへ進むと物語が進みます</span>'+(studioQ?'<span class="md-hint">？ 何かありそう ― 手がかりの気配</span>':"")+'</span><span class="md-go">進む ›</span></button>';
+  goalBtn='<button type="button" class="mapdest main big" data-mapgo="main"><span class="md-num">★</span><span class="md-tx"><b>'+LOCS.studio.name+'<span class="md-tag gold">目的地</span></b><span>'+LOCS.studio.who+' ― ここへ進むと物語が進みます</span>'+(studioQ?'<span class="md-hint">？ 何かありそう ― 手がかりの気配</span>':"")+'</span><span class="md-go">進む ›</span></button>';
   ph.detours.forEach(function(id){
     var L=LOCS[id];
     var lock=locLocked(ph,id), visited=!!S.mapVisited[ph.key+":"+id];
@@ -7551,11 +7575,17 @@ function renderMapPhase(ph){
       list+='<button type="button" class="mapdest" data-mapgo="'+id+'"><span class="md-num">'+numOf[id]+'</span><span class="md-tx"><b>'+L.name+'</b><span>'+L.who+'</span>'+(hasQ?'<span class="md-hint">？ 何かありそう ― 手がかりの気配</span>':"")+'</span><span class="md-go">移動 ›</span></button>';
     }
   });
-  root.innerHTML='<div class="maphead"><b>'+ph.title+'</b><p>'+ph.intro+'<br>地図の番号は、下の「行き先」リストの番号と同じ場所です。行きたい場所をリストからタップしてください（地図のピンをタップしても移動できます）。寄り道は任意です。「？」の気配がある場所では、手がかりが見つかるかもしれません（空振りもあります）。<br>🔍 手がかり：'+clueCount()+'件</p></div>'
-    +'<div class="maphere">📍 現在地：'+curL.name+'<small>（'+curL.who+'）</small></div>'
-    +'<div class="mapwrap"><img class="mapimg" src="assets/story_map.webp" alt="夜の繁華街マップ">'+pins+'</div>'
+  root.innerHTML='<div class="mapgoal"><span class="mg-cur">📍 現在地：'+curL.name+'</span><span class="mg-arw">➡</span><span class="mg-dst">★ 目的地：撮影会スタジオ</span></div>'
+    +'<div class="maphead"><b>'+ph.title+'</b><p>'+ph.intro+'</p></div>'
+    +'<div class="maphowto">'
+    +'<div class="mh-row"><i class="mh-ic star">★</i><span><b>目的地は「撮影会スタジオ」</b> ― すぐ下の金のボタンを押すと物語が進みます（地図の ★ ピンを押してもOK）</span></div>'
+    +'<div class="mh-row"><i class="mh-ic num">1</i><span><b>数字の場所は寄り道スポット</b>（行かなくてもOK）― 地図の番号と、下のリストの番号は同じ場所です。タップで移動できます</span></div>'
+    +'<div class="mh-row"><i class="mh-ic q">?</i><span><b>「？」の気配がある場所</b>では、手がかりが見つかるかもしれません（空振りもあります）</span></div>'
+    +'<p class="mh-clue">🔍 集めた手がかり：'+clueCount()+'件</p></div>'
+    + goalBtn
     +'<p class="maplegend"><span><i class="lg lg-cur">人</i>現在地</span><span><i class="lg lg-main">★</i>目的地</span><span><i class="lg lg-num">1</i>寄り道できる場所</span><span><i class="lg lg-q">?</i>手がかりの気配</span></p>'
-    +'<h3 class="maplist-h">行き先を選ぶ</h3><div class="maplist">'+list+'</div>'
+    +'<div class="mapwrap"><img class="mapimg" src="assets/story_map.webp" alt="夜の繁華街マップ">'+pins+'</div>'
+    +'<h3 class="maplist-h">寄り道スポット（任意）</h3><div class="maplist">'+list+'</div>'
     +'<p class="note" style="margin-top:11px;text-align:center">行き先によって、会える人と起きることが変わります。行かなかった場所の出来事は、後で「その頃…」と知らされます。</p>';
   root.querySelectorAll("[data-mapgo]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -22856,6 +22886,69 @@ if(fxChoices){
 }
 window.__fxShichuOf=shichu; window.__fxKimonOf=kimon; window.__fxSkScoreOf=skScore; window.__fxTsuhenOf=tsuhen; window.__fxSkFlat=SK_FLAT;
 
+})();
+</script>
+<script>/* ===== v148 : player-name registration (mandatory once) + MENU rename =====
+   First run — and any existing save that never registered a name —
+   gets a registration modal that cannot be dismissed until a name
+   is entered. The name lives in S.playerName (already the display
+   name for rankings, online battles and HS leaderboards); the
+   "nameSet" flag is what marks it as user-registered rather than
+   the auto-generated placeholder. Existing progress / cards /
+   coins are untouched: loadGame already restored them before this
+   block runs, and the flag is merged back into the same save. */
+(function(){
+  try{
+    if(typeof SAVE_FIELDS!=="undefined"&&SAVE_FIELDS.indexOf("nameSet")<0)SAVE_FIELDS.push("nameSet");
+    var raw=localStorage.getItem("paranovel_save_v1");
+    if(raw){var d=JSON.parse(raw); if(d&&d.S&&d.S.nameSet)S.nameSet=1;}
+  }catch(e){}
+  function isAutoName(n){return /^プレイヤー\d{4}$/.test(String(n||""));}
+  function updMenuName(){
+    var el=document.getElementById("dmNameNow");
+    if(el)el.textContent="現在の名前：「"+(S.playerName||"未登録")+"」 ― ランキング・オンライン対戦の表示名";
+    var hd=document.getElementById("stNameTx");
+    if(hd)hd.textContent=S.playerName||"―";
+  }
+  function openNameModal(mandatory){
+    var sheet=$("modalSheet"); if(!sheet)return;
+    window.__pnGate=!!mandatory;
+    var cur=isAutoName(S.playerName)?"":(S.playerName||"");
+    sheet.innerHTML='<div style="text-align:center;padding:6px 2px 2px">'
+      +'<span style="font-size:10.5px;font-weight:900;letter-spacing:.3em;color:var(--gold)">PLAYER NAME</span>'
+      +'<h3 style="font-size:19px;margin:5px 0 6px">'+(mandatory?"プレイヤー名を登録してください":"プレイヤー名の変更")+'</h3>'
+      +'<p class="note" style="margin:0">ランキングとオンライン対戦で表示される、あなたの名前です（14文字まで）。</p>'
+      +(mandatory?'<p class="note" style="margin:4px 0 0">名前を登録すると、ゲームをはじめられます。</p>':"")
+      +'</div>'
+      +'<input class="ob-nameinput" id="pnNameInput" type="text" maxlength="14" value="'+obEsc(cur)+'" placeholder="名前を入力してください" autocomplete="off">'
+      +'<div class="btnrow"><button type="button" class="btn gold" id="pnNameSave" style="flex:1">'+(mandatory?"この名前ではじめる":"この名前に変更する")+'</button>'
+      +(mandatory?"":'<button type="button" class="btn ghost" id="pnNameCancel" style="flex:1">やめる</button>')+'</div>';
+    $("cardModal").className="modal on";
+    window.__on("pnNameSave",function(){
+      var v=obCleanName(($("pnNameInput")||{}).value||"");
+      if(!v){toast("名前を入力してください");var i=$("pnNameInput"); if(i)i.focus(); return;}
+      S.playerName=v; S.nameSet=1;
+      window.__pnGate=false;
+      closeModal();
+      try{saveGame();}catch(e){}
+      try{if(typeof OnlineAPI!=="undefined"&&OnlineAPI)OnlineAPI.syncProfile(true);}catch(e){}
+      updMenuName();
+      toast("プレイヤー名を「"+v+"」に"+(mandatory?"登録":"変更")+"しました");
+    });
+    if(!mandatory)window.__on("pnNameCancel",function(){closeModal();});
+    var inp=$("pnNameInput"); if(inp)inp.focus();
+  }
+  /* while the registration gate is up, no dismissal path works:
+     the backdrop click and every other closeModal() call no-op */
+  if(typeof window.closeModal==="function"){
+    var _pnClose=window.closeModal;
+    window.closeModal=function(){ if(window.__pnGate)return; return _pnClose.apply(this,arguments); };
+  }
+  var row=$("dmNameRow");
+  if(row)row.addEventListener("click",function(){openNameModal(false);});
+  window.__pnOpenName=openNameModal;
+  updMenuName();
+  if(!S.nameSet)setTimeout(function(){ if(!S.nameSet)openNameModal(true); },500);
 })();
 </script>
 </body>
