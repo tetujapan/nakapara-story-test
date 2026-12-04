@@ -2019,32 +2019,72 @@ body.gfs .rt-stage.playing .vpad{display:flex}
 .bt-remain i.off{background:#3d2a38;box-shadow:none}
 .bt-remain .vs-lbl{font-size:10px;font-weight:900;color:#c9b6ea;align-self:center;margin:0 3px}
 .bt-fanvote{margin-top:9px;text-align:center;font-size:12px;font-weight:900;color:#ffb3d1;min-height:18px;text-shadow:0 1px 6px rgba(0,0,0,.5)}
-/* ---------- story map movement ---------- */
-.maphead{background:linear-gradient(120deg,#241243,#3a1160);border:1px solid rgba(255,217,122,.5);border-radius:14px 14px 0 0;padding:11px 13px;color:#fff}
-.maphead b{font-size:14.5px}
-.maphead p{margin:3px 0 0;font-size:11.5px;line-height:1.65;color:#e9defc}
-.mapwrap{position:relative;border:1px solid rgba(255,217,122,.5);border-top:none;border-radius:0 0 14px 14px;overflow:hidden;box-shadow:0 16px 32px rgba(0,0,0,.5);background:#0d1030}
+/* ---------- story map movement (v147: numbered pins + destination list) ----------
+   Readability rework: the map itself carries ONLY numbered markers
+   (no text labels on the artwork, so nothing can overlap or clip at
+   the edges). Every place name, person and hint lives in the large
+   tappable list under the map, where text wraps freely. The page is
+   allowed to scroll; the map is full-bleed and tall. */
+.maphead{background:linear-gradient(120deg,#241243,#3a1160);border:1px solid rgba(255,217,122,.5);border-left:none;border-right:none;border-radius:0;margin:0 -14px;padding:14px 15px 13px;color:#fff}
+.maphead b{font-size:17px;line-height:1.5}
+.maphead p{margin:5px 0 0;font-size:13px;line-height:1.85;color:#e9defc}
+.maphere{display:flex;align-items:center;gap:9px;background:linear-gradient(180deg,#ffe98a,#f5c542);color:#50350a;font-size:14px;font-weight:900;line-height:1.5;margin:0 -14px;padding:9px 15px}
+.maphere small{font-size:11.5px;font-weight:700;color:#6b4d12}
+.mapwrap{position:relative;margin:0 -14px;border-top:1px solid rgba(255,217,122,.5);border-bottom:1px solid rgba(255,217,122,.5);overflow:hidden;box-shadow:0 16px 32px rgba(0,0,0,.5);background:#0d1030}
 .mapwrap img.mapimg{width:100%;display:block}
-.mappin{position:absolute;transform:translate(-50%,-94%);background:none;border:none;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:0;z-index:2}
-.mappin .pin-dot{width:19px;height:19px;border-radius:50% 50% 50% 4px;transform:rotate(-45deg);background:linear-gradient(135deg,#ff7ab3,#c2185b);border:2px solid #fff;box-shadow:0 4px 10px rgba(0,0,0,.55);flex:none;margin:0 auto}
-.mappin .pin-label{font-size:10px;font-weight:900;color:#fff;background:rgba(10,3,22,.82);border:1px solid rgba(255,217,122,.65);border-radius:99px;padding:2.5px 8px;white-space:nowrap;box-shadow:0 3px 8px rgba(0,0,0,.5)}
-.mappin .pin-who{font-size:8.5px;font-weight:700;color:#e9defc;background:rgba(10,3,22,.66);border-radius:99px;padding:1.5px 7px;white-space:nowrap}
-.mappin.main .pin-dot{width:24px;height:24px;background:linear-gradient(135deg,#ffe98a,#d99a06);border-color:#fff7dd;box-shadow:0 0 16px rgba(255,210,63,.9),0 4px 10px rgba(0,0,0,.55)}
-.mappin.main .pin-label{background:linear-gradient(180deg,#ffe98a,#d99a06);color:#50350a;border-color:#fff7dd}
-.mappin.cur{z-index:3}
-.mappin.cur .pin-face{width:34px;height:34px;border-radius:50%;background:linear-gradient(180deg,#ffe98a,#d99a06);border:2.5px solid #fff;display:grid;place-items:center;box-shadow:0 0 0 5px rgba(255,210,63,.35),0 0 18px rgba(255,210,63,.85),0 5px 12px rgba(0,0,0,.55);animation:curPulse 1.5s ease-in-out infinite;margin:0 auto}
+.mappin{position:absolute;transform:translate(-50%,-50%);background:none;border:none;padding:0;width:56px;height:56px;min-height:56px;display:grid;place-items:center;z-index:2}
+.mappin .pin-num{width:37px;height:37px;border-radius:50%;background:linear-gradient(180deg,#ff7ab3,#c2185b);border:2.5px solid #fff;color:#fff;font-size:17px;font-weight:900;display:grid;place-items:center;box-shadow:0 0 0 3px rgba(10,3,22,.38),0 5px 12px rgba(0,0,0,.6);line-height:1;pointer-events:none}
+.mappin.main{z-index:3}
+.mappin.main .pin-num{width:46px;height:46px;background:linear-gradient(180deg,#ffe98a,#d99a06);color:#50350a;font-size:23px;border-color:#fff7dd;box-shadow:0 0 0 3px rgba(10,3,22,.38),0 0 20px rgba(255,210,63,.95),0 5px 12px rgba(0,0,0,.55)}
+.mappin.cur{z-index:3;pointer-events:none}
+.mappin.cur .pin-face{width:43px;height:43px;border-radius:50%;background:linear-gradient(180deg,#ffe98a,#d99a06);border:2.5px solid #fff;display:grid;place-items:center;box-shadow:0 0 0 5px rgba(255,210,63,.35),0 0 18px rgba(255,210,63,.85),0 5px 12px rgba(0,0,0,.55);animation:curPulse 1.5s ease-in-out infinite;margin:0 auto}
 @keyframes curPulse{0%,100%{box-shadow:0 0 0 3px rgba(255,210,63,.45),0 0 12px rgba(255,210,63,.7),0 5px 12px rgba(0,0,0,.55)}50%{box-shadow:0 0 0 8px rgba(255,210,63,.18),0 0 22px rgba(255,210,63,1),0 5px 12px rgba(0,0,0,.55)}}
-.mappin.cur .pin-label{background:#ffd23f;color:#50350a;border-color:#fff7dd}
-.mappin.lock{opacity:.55}
-.mappin.lock .pin-dot{background:linear-gradient(135deg,#8d84a8,#4c445f)}
-.mappin.done .pin-dot{background:linear-gradient(135deg,#39d97e,#1f9d8a)}
-.mappin.done .pin-label{border-color:rgba(57,217,126,.7)}
-.mappin:active .pin-label{filter:brightness(1.25)}
+.mappin.lock{opacity:.6}
+.mappin.lock .pin-num{background:linear-gradient(180deg,#8d84a8,#4c445f)}
+.mappin.done .pin-num{background:linear-gradient(180deg,#39d97e,#1f9d8a)}
+.mappin:active .pin-num{filter:brightness(1.3)}
+.maplegend{display:flex;flex-wrap:wrap;gap:7px 16px;margin:11px 2px 0;font-size:12.5px;font-weight:700;color:var(--ink2);line-height:1.6}
+.maplegend span{display:inline-flex;align-items:center;gap:6px}
+.maplegend .lg{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.maplegend .lg-num{background:linear-gradient(180deg,#ff7ab3,#c2185b)}
+.maplegend .lg-main{background:linear-gradient(180deg,#ffe98a,#d99a06);color:#50350a}
+.maplegend .lg-cur{background:linear-gradient(180deg,#ffe98a,#d99a06);color:#50350a;font-size:10px}
+.maplegend .lg-q{background:radial-gradient(circle at 35% 30%,#fff6bf,#ffd23f 60%,#d99a06);color:#6b4700}
+.maplist-h{font-size:16px;margin:16px 0 9px}
+.maplist{display:grid;gap:10px}
+.mapdest{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:13px 14px;min-height:68px;color:var(--ink);box-shadow:var(--shadow)}
+.mapdest .md-num{flex:none;width:46px;height:46px;border-radius:50%;background:linear-gradient(180deg,#ff7ab3,#c2185b);border:2.5px solid #fff;color:#fff;font-size:19px;font-weight:900;display:grid;place-items:center;box-shadow:0 4px 10px rgba(0,0,0,.3);line-height:1}
+.mapdest .md-tx{flex:1;min-width:0}
+.mapdest .md-tx b{display:block;font-size:16.5px;line-height:1.5}
+.mapdest .md-tx>span{display:block;font-size:13px;color:var(--ink2);line-height:1.65;margin-top:2px}
+.mapdest .md-go{flex:none;font-size:13px;font-weight:900;color:var(--pink);white-space:nowrap}
+.mapdest:active{transform:scale(.99)}
+.md-tag{display:inline-block;vertical-align:2px;font-size:10.5px;font-weight:900;border-radius:99px;padding:2.5px 9px;margin-left:6px;background:var(--chip);border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.md-tag.gold{background:linear-gradient(180deg,#ffe98a,#f5c542);color:#50350a;border-color:#b8860b}
+.md-hint{display:inline-block;font-size:11px;font-weight:900;border-radius:99px;padding:3px 10px;margin-top:6px;background:linear-gradient(180deg,#ffe98a,#ffd23f);color:#6b4700;border:1px solid #b8860b;box-shadow:0 2px 6px rgba(217,154,6,.35)}
+.mapdest .md-tx>span.md-hint{display:inline-block;color:#6b4700}
+.mapdest.main{border-color:#d99a06;background:linear-gradient(180deg,#6b5510,#453207);box-shadow:0 10px 22px rgba(201,151,28,.28)}
+.mapdest.main .md-num{background:linear-gradient(180deg,#ffe98a,#d99a06);color:#50350a;font-size:24px}
+.mapdest.main .md-tx b{color:#fff3cf}
+.mapdest.main .md-tx>span{color:#e8d9ae}
+.mapdest.main .md-tx>span.md-hint{color:#6b4700}
+.mapdest.main .md-go{color:#ffd23f}
+.mapdest.currow{border-style:dashed;background:var(--chip);box-shadow:none}
+.mapdest.currow .md-num{background:linear-gradient(180deg,#ffe98a,#d99a06)}
+.mapdest.lock,.mapdest.done{opacity:.72}
+.mapdest.lock .md-num{background:linear-gradient(180deg,#8d84a8,#4c445f)}
+.mapdest.done .md-num{background:linear-gradient(180deg,#39d97e,#1f9d8a)}
+.mapdest:disabled{cursor:default}
+/* map phase escapes the fixed VN frame: while the map is open,
+   #storyRoot becomes a normal block that scrolls internally, so the
+   tall map + list are never squashed into the 100dvh stage frame
+   (that squash was what crushed the pins and labels together). */
+body.vn-playing.map-phase #storyRoot{display:block!important;flex:1;min-height:0;height:auto;overflow-y:auto;overflow-x:hidden;padding-bottom:16px;-webkit-overflow-scrolling:touch}
 .mapnote{background:linear-gradient(180deg,#2b1535,#1d0f2e);border:1px solid rgba(255,179,209,.5);border-radius:12px;padding:10px 13px;margin-bottom:10px;color:#f3d9ec;font-size:12.5px;line-height:1.8;box-shadow:0 8px 18px rgba(0,0,0,.35)}
 .mapnote b{color:#ffb3d1;font-size:11px;letter-spacing:.08em}
 @media (prefers-reduced-motion: reduce){.mappin.cur .pin-face{animation:none}}
 /* ---------- clues ---------- */
-.mappin .pin-q{position:absolute;top:-7px;right:2px;z-index:4;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6bf,#ffd23f 60%,#d99a06);color:#6b4700;font-size:12px;font-weight:900;display:grid;place-items:center;border:1.5px solid #fff7dd;box-shadow:0 0 10px rgba(255,210,63,.9),0 2px 5px rgba(0,0,0,.45);animation:curPulse 1.3s ease-in-out infinite}
+.mappin .pin-q{position:absolute;top:-3px;right:-3px;z-index:4;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff6bf,#ffd23f 60%,#d99a06);color:#6b4700;font-size:12px;font-weight:900;display:grid;place-items:center;border:1.5px solid #fff7dd;box-shadow:0 0 10px rgba(255,210,63,.9),0 2px 5px rgba(0,0,0,.45);animation:curPulse 1.3s ease-in-out infinite}
 .clue-pop{text-align:center;padding:8px 2px 2px;position:relative}
 .clue-orb{width:88px;height:88px;margin:2px auto 10px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 28%,#fff8d6,#ffd23f 52%,#c9971c);border:3px solid #fff3b0;box-shadow:0 0 34px rgba(255,210,63,.85),0 10px 22px rgba(0,0,0,.4),inset 0 -8px 14px rgba(140,90,0,.45);animation:clueZoom .65s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes clueZoom{0%{transform:scale(.3) rotate(-14deg);opacity:0}60%{transform:scale(1.14) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
@@ -7467,33 +7507,56 @@ function rollClue(ph,id){
 var FACE_SVG='<svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4.2" fill="#5c1036"/><path d="M3.5 21c.8-4.2 4.2-6.6 8.5-6.6s7.7 2.4 8.5 6.6z" fill="#5c1036"/></svg>';
 function renderMapPhase(ph){
   var root=$("storyRoot"); if(!root)return;
+  document.body.classList.add("vn-playing","map-phase");
   var target=S.scene;
-  var pins="";
+  var curL=LOCS[ph.cur];
+  var numOf={}; ph.detours.forEach(function(id,i){numOf[id]=i+1;});
+  var pins="", list="";
+  /* --- markers on the map: numbers / symbols only, never text --- */
   Object.keys(LOCS).forEach(function(id){
     var L=LOCS[id];
     if(id===ph.cur){
-      pins+='<span class="mappin cur" style="left:'+L.x+'%;top:'+L.y+'%"><span class="pin-face">'+FACE_SVG+'</span><span class="pin-label">現在地 ・ '+L.name+'</span></span>';
+      pins+='<span class="mappin cur" style="left:'+L.x+'%;top:'+L.y+'%"><span class="pin-face">'+FACE_SVG+'</span></span>';
       return;
     }
     if(id==="studio"){
       var sq=(ph.key==="p3"&&!S.clues.notebook&&!S.clueTried["p3:studio"])?'<span class="pin-q">?</span>':"";
-      pins+='<button type="button" class="mappin main" data-mapgo="main" style="left:'+L.x+'%;top:'+L.y+'%">'+sq+'<span class="pin-dot"></span><span class="pin-label">目的地 ・ '+L.name+'</span><span class="pin-who">'+L.who+'</span></button>';
+      pins+='<button type="button" class="mappin main" data-mapgo="main" aria-label="目的地・撮影会スタジオへ進む" style="left:'+L.x+'%;top:'+L.y+'%">'+sq+'<span class="pin-num">★</span></button>';
       return;
     }
     if(ph.detours.indexOf(id)<0)return;
     var lock=locLocked(ph,id), visited=!!S.mapVisited[ph.key+":"+id];
     if(lock){
-      pins+='<button type="button" class="mappin lock" disabled style="left:'+L.x+'%;top:'+L.y+'%"><span class="pin-dot"></span><span class="pin-label">🔒 '+L.name+'</span><span class="pin-who">'+lock+'</span></button>';
+      pins+='<span class="mappin lock" style="left:'+L.x+'%;top:'+L.y+'%"><span class="pin-num">'+numOf[id]+'</span></span>';
     }else if(visited){
-      pins+='<button type="button" class="mappin done" disabled style="left:'+L.x+'%;top:'+L.y+'%"><span class="pin-dot"></span><span class="pin-label">✓ '+L.name+'</span><span class="pin-who">訪問済み</span></button>';
+      pins+='<span class="mappin done" style="left:'+L.x+'%;top:'+L.y+'%"><span class="pin-num">'+numOf[id]+'</span></span>';
     }else{
       var q=clueFor(ph,id)?'<span class="pin-q">?</span>':"";
-      pins+='<button type="button" class="mappin" data-mapgo="'+id+'" style="left:'+L.x+'%;top:'+L.y+'%">'+q+'<span class="pin-dot"></span><span class="pin-label">'+L.name+'</span><span class="pin-who">'+L.who+(q?" ・ 何かありそう":"")+'</span></button>';
+      pins+='<button type="button" class="mappin" data-mapgo="'+id+'" aria-label="'+L.name+'へ移動" style="left:'+L.x+'%;top:'+L.y+'%">'+q+'<span class="pin-num">'+numOf[id]+'</span></button>';
     }
   });
-  root.innerHTML='<div class="maphead"><b>'+ph.title+'</b><p>'+ph.intro+'<br>ピンをタップで移動。寄り道は任意で、目的地（金ピン）へ進むと物語が進みます。「？」の気配がある場所では、手がかりが見つかるかもしれません（空振りもあります）。<br>🔍 手がかり：'+clueCount()+'件</p></div>'
+  /* --- destination list: every name / person / hint, fully readable --- */
+  list+='<div class="mapdest currow"><span class="md-num">'+FACE_SVG+'</span><span class="md-tx"><b>'+curL.name+'<span class="md-tag gold">現在地</span></b><span>'+curL.who+' ― ここから出発します</span></span></div>';
+  var studioQ=(ph.key==="p3"&&!S.clues.notebook&&!S.clueTried["p3:studio"]);
+  list+='<button type="button" class="mapdest main" data-mapgo="main"><span class="md-num">★</span><span class="md-tx"><b>'+LOCS.studio.name+'<span class="md-tag gold">目的地</span></b><span>'+LOCS.studio.who+' ― ここへ進むと物語が進みます</span>'+(studioQ?'<span class="md-hint">？ 何かありそう ― 手がかりの気配</span>':"")+'</span><span class="md-go">進む ›</span></button>';
+  ph.detours.forEach(function(id){
+    var L=LOCS[id];
+    var lock=locLocked(ph,id), visited=!!S.mapVisited[ph.key+":"+id];
+    if(lock){
+      list+='<button type="button" class="mapdest lock" disabled><span class="md-num">'+numOf[id]+'</span><span class="md-tx"><b>🔒 '+L.name+'</b><span>'+lock+'</span></span></button>';
+    }else if(visited){
+      list+='<button type="button" class="mapdest done" disabled><span class="md-num">'+numOf[id]+'</span><span class="md-tx"><b>✓ '+L.name+'</b><span>訪問済み</span></span></button>';
+    }else{
+      var hasQ=!!clueFor(ph,id);
+      list+='<button type="button" class="mapdest" data-mapgo="'+id+'"><span class="md-num">'+numOf[id]+'</span><span class="md-tx"><b>'+L.name+'</b><span>'+L.who+'</span>'+(hasQ?'<span class="md-hint">？ 何かありそう ― 手がかりの気配</span>':"")+'</span><span class="md-go">移動 ›</span></button>';
+    }
+  });
+  root.innerHTML='<div class="maphead"><b>'+ph.title+'</b><p>'+ph.intro+'<br>地図の番号は、下の「行き先」リストの番号と同じ場所です。行きたい場所をリストからタップしてください（地図のピンをタップしても移動できます）。寄り道は任意です。「？」の気配がある場所では、手がかりが見つかるかもしれません（空振りもあります）。<br>🔍 手がかり：'+clueCount()+'件</p></div>'
+    +'<div class="maphere">📍 現在地：'+curL.name+'<small>（'+curL.who+'）</small></div>'
     +'<div class="mapwrap"><img class="mapimg" src="assets/story_map.webp" alt="夜の繁華街マップ">'+pins+'</div>'
-    +'<p class="note" style="margin-top:9px;text-align:center">行き先によって、会える人と起きることが変わります。行かなかった場所の出来事は、後で「その頃…」と知らされます。</p>';
+    +'<p class="maplegend"><span><i class="lg lg-cur">人</i>現在地</span><span><i class="lg lg-main">★</i>目的地</span><span><i class="lg lg-num">1</i>寄り道できる場所</span><span><i class="lg lg-q">?</i>手がかりの気配</span></p>'
+    +'<h3 class="maplist-h">行き先を選ぶ</h3><div class="maplist">'+list+'</div>'
+    +'<p class="note" style="margin-top:11px;text-align:center">行き先によって、会える人と起きることが変わります。行かなかった場所の出来事は、後で「その頃…」と知らされます。</p>';
   root.querySelectorAll("[data-mapgo]").forEach(function(b){
     b.addEventListener("click",function(){
       var go=this.getAttribute("data-mapgo");
@@ -7504,6 +7567,7 @@ function renderMapPhase(ph){
   window.scrollTo(0,0);
 }
 function renderDetour(ph,id){
+  document.body.classList.remove("map-phase");
   var L=LOCS[id], root=$("storyRoot"); if(!root||!L)return;
   S.mapVisited[ph.key+":"+id]=1;
   root.innerHTML='<div class="stage"><div class="stage-bg">'+bgSVG()
@@ -7528,6 +7592,7 @@ function advanceFromMap(ph,target){
   doAdvanceMap(ph,target);
 }
 function renderStudioEarly(ph,target){
+  document.body.classList.remove("map-phase");
   var root=$("storyRoot"); if(!root)return;
   var found=Math.random()<0.7;
   var lines=["撮影会スタジオ。誰もいない会場に、少し早く着いた。","白い背景紙、ストロボ、折りたたみの受付机。静まり返っている。"];
@@ -7567,6 +7632,7 @@ function doAdvanceMap(ph,target){
   window.renderScene=function(){
     var ph=(typeof FULL!=="undefined"&&S.scene)?mapPhaseFor(S.scene):null;
     if(ph&&!S.mapDone[ph.key]){renderMapPhase(ph);return;}
+    document.body.classList.remove("map-phase");
     _rs();
     if(S.pendingMapNote){
       var nt=S.pendingMapNote; S.pendingMapNote=null;
@@ -7580,7 +7646,7 @@ function doAdvanceMap(ph,target){
     injectClueChoices();
   };
   var _ss=window.startStory;
-  window.startStory=function(){S.mapDone={};S.mapVisited={};S.pendingMapNote=null;S.clues={};S.clueTried={};renderClueList(); if(_ss)_ss();};
+  window.startStory=function(){document.body.classList.remove("map-phase");S.mapDone={};S.mapVisited={};S.pendingMapNote=null;S.clues={};S.clueTried={};renderClueList(); if(_ss)_ss();};
 })();
 /* ---------- clue-gated extra choices in reasoning scenes ---------- */
 var CLUE_SCENES={
