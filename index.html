@@ -3196,7 +3196,7 @@ img{-webkit-user-drag:none}
         <span class="mg-badge">🎁 1日1回 ・ 最大+300パラコイン</span>
         <span class="mg-tx">
         <h3>🔮 パラダイス占い</h3>
-        <p>六星占術で今日の運勢 ― 運がいい日ほどボーナス増量！</p></span>
+        <p>六星・四柱・奇門・タロット・性格診断 ― 運がいい日ほどボーナス増量！</p></span>
       </button>
     </section>
   </div>
@@ -4002,7 +4002,7 @@ img{-webkit-user-drag:none}
   <div id="mgFortune" style="display:none">
     <section style="margin-top:8px">
       <button type="button" class="mg-back" id="ftBack">‹ ゲーセン一覧へ</button>
-      <div class="sec-head"><h2>🔮 パラダイス占い</h2><p>六星占術 ・ 1日1回ボーナス</p></div>
+      <div class="sec-head"><h2>🔮 パラダイス占い</h2><p>六星占術・四柱推命・奇門遁甲・タロット・性格診断 ・ 1日1回ボーナス</p></div>
       <div class="ft-stage" id="ftStage">
         <img loading="lazy" decoding="async" class="ft-kv" src="assets/mg_uranai.webp" alt="パラダイス占い ― 金に輝く水晶玉とタロットカード、星々" style="object-position:50% 42%">
         <!-- birth input -->
@@ -4013,6 +4013,10 @@ img{-webkit-user-drag:none}
             <label class="ft-sel"><select id="ftMonth" aria-label="生まれた月"></select><span>月</span></label>
             <label class="ft-sel"><select id="ftDay" aria-label="生まれた日"></select><span>日</span></label>
           </div>
+          <div class="ft-birth-row" style="margin-top:-4px">
+            <label class="ft-sel"><select id="ftHour" aria-label="生まれた時間"></select><span>生まれた時間</span></label>
+          </div>
+          <div class="ft-hour-note">※ 生まれた時間が分からない時は「不明」のままでOKです（四柱推命は時柱なしで出します）</div>
           <button type="button" class="btn gold ft-bigbtn" id="ftBirthGo">🔮 星人を調べる！</button>
         </div>
         <!-- star person + today's fortune -->
@@ -4108,6 +4112,54 @@ img{-webkit-user-drag:none}
             <button type="button" class="btn ghost tt-close-btn" id="ttClose">占いトップへ戻る</button>
           </div>
           <div class="pz-bang" id="ttBang" hidden></div>
+        </div>
+        <!-- v146 : 4 more fortune menus (shichu / kimon / seikaku / sogo) -->
+        <div class="fx-menu" id="ftMenu4">
+          <button type="button" class="fx-menu-btn" id="fxOpenShichu"><span class="fx-menu-ic">🏯</span><span class="fx-menu-tx"><b>四柱推命</b><small>命式で読む、生まれ持った本質</small></span><span class="fx-menu-ch">›</span></button>
+          <button type="button" class="fx-menu-btn" id="fxOpenKimon"><span class="fx-menu-ic">🧭</span><span class="fx-menu-tx"><b>奇門遁甲</b><small>今日の盤 ― 吉方位とラッキーな時間帯</small></span><span class="fx-menu-ch">›</span></button>
+          <button type="button" class="fx-menu-btn" id="fxOpenSeikaku"><span class="fx-menu-ic">🦖</span><span class="fx-menu-tx"><b>グラコ式32タイプ性格診断</b><small>50の質問で分かる、恐竜キャラの自分</small></span><span class="fx-menu-ch">›</span></button>
+          <button type="button" class="fx-menu-btn gold" id="fxOpenSogo"><span class="fx-menu-ic">✨</span><span class="fx-menu-tx"><b>総合鑑定</b><small>全部の占いを統合した、一つの読み</small></span><span class="fx-menu-ch">›</span></button>
+        </div>
+        <!-- shichu panel -->
+        <div id="fxShichu" class="fx-panel" hidden>
+          <div class="fx-head"><div class="fx-title">🏯 四柱推命</div><div class="fx-sub">四柱推命が見るのは「生まれ持った本質・気質の核」― 一生の土台です</div></div>
+          <div id="fxShichuBody"></div>
+          <button type="button" class="btn ghost tt-close-btn" id="fxCloseShichu">占いトップへ戻る</button>
+        </div>
+        <!-- kimon panel -->
+        <div id="fxKimon" class="fx-panel" hidden>
+          <div class="fx-head"><div class="fx-title">🧭 奇門遁甲</div><div class="fx-sub">奇門遁甲が見るのは「今の動き方」― 今日の行動・タイミング・方角です</div></div>
+          <div id="fxKimonBody"></div>
+          <button type="button" class="btn gold ft-bigbtn" id="fxKimonNow">🔄 今の時刻で盤を作り直す</button>
+          <button type="button" class="btn ghost tt-close-btn" id="fxCloseKimon">占いトップへ戻る</button>
+        </div>
+        <!-- seikaku panel -->
+        <div id="fxSeikaku" class="fx-panel" hidden>
+          <div class="fx-head"><div class="fx-title">🦖 グラコ式32タイプ性格診断</div><div class="fx-sub">性格診断が見るのは「日常の行動パターン」― 普段の自分の出方です</div></div>
+          <div id="fxSkIntro">
+            <p class="fx-note">50の質問に5段階で答えると、5つの軸のバランスから「形容詞＋恐竜」のキャラクターで結果が出ます。所要時間は5〜7分。良い・悪いのタイプはありません。</p>
+            <button type="button" class="btn gold ft-bigbtn" id="fxSkStart">🦖 診断をはじめる（50問）</button>
+          </div>
+          <div id="fxSkQuiz" hidden>
+            <div class="fx-prog"><span id="fxSkProgTx">Q 1 / 50</span><span class="fx-prog-bar"><i id="fxSkProgBar" style="width:2%"></i></span></div>
+            <div class="fx-q" id="fxSkQ"></div>
+            <div class="fx-choices" id="fxSkChoices">
+              <button type="button" class="fx-choice" data-v="2">とても当てはまる</button>
+              <button type="button" class="fx-choice" data-v="1">やや当てはまる</button>
+              <button type="button" class="fx-choice" data-v="0">どちらとも言えない</button>
+              <button type="button" class="fx-choice" data-v="-1">あまり当てはまらない</button>
+              <button type="button" class="fx-choice" data-v="-2">まったく当てはまらない</button>
+            </div>
+            <button type="button" class="btn ghost tt-close-btn" id="fxSkBack">← 一つ前の質問に戻る</button>
+          </div>
+          <div id="fxSkResult" hidden></div>
+          <button type="button" class="btn ghost tt-close-btn" id="fxCloseSeikaku">占いトップへ戻る</button>
+        </div>
+        <!-- sogo panel -->
+        <div id="fxSogo" class="fx-panel" hidden>
+          <div class="fx-head"><div class="fx-title">✨ 総合鑑定</div><div class="fx-sub">四柱＝本質 ／ 六星＝運気の流れ ／ 性格診断＝日常のパターン ／ 奇門＝今日の動き方 ― 層の違いとして統合した一つの読みです</div></div>
+          <div id="fxSogoBody"></div>
+          <button type="button" class="btn ghost tt-close-btn" id="fxCloseSogo">占いトップへ戻る</button>
         </div>
         <div class="ft-links" id="ftLinks" hidden>
           <a class="btn gold ft-linkbtn" href="https://nakapara.com/uranai/" target="_blank" rel="noopener">🌐 もっと詳しく占う</a>
@@ -20286,7 +20338,7 @@ HS.init();
 
 /* ---------- save / load ---------- */
 var SAVE_KEY="paranovel_save_v1";
-var SAVE_FIELDS=["coin","coinPaid","pt","rankPt","playerName","owned","lv","dupStock","deck","endings","extraDone","extra2Done","scene","extraScene","flags","selected","started","bonusClaimed","missionsClaimed","shopOwned","readScenes","log","skipMode","pulls","cardViews","wallpapers","shots","clues","clueTried","mapDone","mapVisited","obWins","obLosses","obStreak","obDraws","form","formCard","oshi","purchases","hs","fortuneBirth","fortuneClaimDay"];
+var SAVE_FIELDS=["coin","coinPaid","pt","rankPt","playerName","owned","lv","dupStock","deck","endings","extraDone","extra2Done","scene","extraScene","flags","selected","started","bonusClaimed","missionsClaimed","shopOwned","readScenes","log","skipMode","pulls","cardViews","wallpapers","shots","clues","clueTried","mapDone","mapVisited","obWins","obLosses","obStreak","obDraws","form","formCard","oshi","purchases","hs","fortuneBirth","fortuneClaimDay","fortuneHour","seikakuResult"];
 var SAVE_VN=null, RESUME_PENDING=false;
 function saveGame(){
   try{
@@ -21921,6 +21973,8 @@ function ftView(){
 }
 function ftFillBirthSelects(){
   var ys=$("ftYear"),ms=$("ftMonth"),ds=$("ftDay");
+  var hs=$("ftHour");
+  if(hs){if(!hs.options.length){var hh='<option value="">不明</option>';for(var H=0;H<24;H++)hh+='<option value="'+H+'">'+H+'時台</option>';hs.innerHTML=hh;}hs.value=(S.fortuneHour===undefined?"":S.fortuneHour);}
   if(!ys||ys.options.length)return;
   var nowY=new Date().getFullYear(),h="";
   for(var y=nowY;y>=1930;y--)h+='<option value="'+y+'">'+y+'</option>';
@@ -21936,6 +21990,7 @@ function ftSaveBirth(){
   var dim=new Date(y,m,0).getDate();
   if(d>dim)d=dim;
   S.fortuneBirth=y+"-"+ftPad(m)+"-"+ftPad(d);
+  var hs2=$("ftHour"); if(hs2)S.fortuneHour=hs2.value;
   saveGame();
   ftRender();
   var fl=$("ftFlash"); if(fl&&window.mgFlash)mgFlash(fl,false);
@@ -22179,6 +22234,562 @@ window.__on("ftTarotOpen",function(){
 });
 window.__ttReset=ttReset; window.__ttDraw=ttDraw; window.__ttCards=TT_CARDS; window.__ttState=TT;
 ttReset();
+})();
+</script>
+<style>
+/* ============================================================
+   v146 — PARADISE URANAI expansion: 四柱推命 (shichu) / 奇門遁甲
+   (kimon, chai-bu) / グラコ式32タイプ性格診断 (seikaku, 50問) /
+   総合鑑定 (sogo, layered integration). Formulas follow
+   ~/workspace/uranai-research/計算式仕様.md + 性格診断仕様.md and
+   were verified in node against every worked example in those
+   specs (shichu 1973-05-11 辰時 = 癸丑・丁巳・丁未・甲辰, kimon
+   classical examples 1 & 2). Daily bonus stays on rokusei only.
+   ============================================================ */
+.ft-hour-note{font-size:11.5px;font-weight:700;color:#cdbcf5;text-align:center;margin:-6px 0 12px;line-height:1.5}
+.fx-menu{display:grid;gap:9px;margin-top:14px}
+.fx-menu-btn{display:flex;align-items:center;gap:11px;width:100%;text-align:left;border:2px solid rgba(255,217,122,.55);border-radius:15px;padding:12px 13px;background:linear-gradient(180deg,rgba(90,50,180,.35),rgba(30,12,64,.8));color:#fff;cursor:pointer;min-height:64px}
+.fx-menu-btn.gold{border-color:#ffd23f;background:radial-gradient(circle at 15% 0%,rgba(255,210,63,.35),rgba(43,18,92,.8) 70%)}
+.fx-menu-ic{font-size:27px;flex:none}
+.fx-menu-tx{flex:1;min-width:0}
+.fx-menu-tx b{display:block;font-size:17.5px;font-weight:900;line-height:1.25}
+.fx-menu-tx small{display:block;font-size:11.5px;font-weight:700;color:#d9ccff;margin-top:2px;line-height:1.45}
+.fx-menu-ch{font-size:24px;font-weight:900;color:#ffd23f;flex:none}
+.fx-panel{position:relative;margin-top:14px;border:2px solid rgba(255,217,122,.65);border-radius:16px;padding:14px 12px 16px;background:linear-gradient(180deg,#241058,#150830 78%);overflow:hidden}
+.fx-head{text-align:center;margin-bottom:12px}
+.fx-title{font-size:24px;font-weight:900;color:#fff;text-shadow:0 2px 0 rgba(70,20,120,.8),0 0 16px rgba(190,140,255,.55);line-height:1.3}
+.fx-sub{font-size:12px;font-weight:700;color:#d9ccff;line-height:1.6;margin-top:5px}
+.fx-note{font-size:13px;font-weight:600;color:#e9dcff;line-height:1.7;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,217,122,.3);border-radius:12px;padding:11px 12px}
+.fx-sec{font-size:16px;font-weight:900;color:#ffe98a;margin:15px 0 8px;text-shadow:0 1px 0 rgba(90,50,0,.5)}
+.fx-p{font-size:14px;font-weight:600;color:#efe8ff;line-height:1.75;margin:0 0 8px}
+.fx-pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.fx-pillar{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,217,122,.4);border-radius:12px;padding:9px 4px 10px;text-align:center}
+.fx-pillar.day{border-color:#ffd23f;background:rgba(255,210,63,.13)}
+.fx-pillar-lb{font-size:11px;font-weight:900;letter-spacing:.12em;color:#ffd9f2}
+.fx-pillar-kj{font-size:27px;font-weight:900;color:#fff;line-height:1.3;margin:3px 0}
+.fx-pillar-row{font-size:11px;font-weight:700;color:#d9ccff;line-height:1.55}
+.fx-pillar-row b{color:#ffe98a;font-size:12px}
+.fx-chips{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.fx-chip{display:inline-block;font-size:12.5px;font-weight:900;color:#ffe98a;background:rgba(255,217,122,.14);border:1.5px solid rgba(255,217,122,.55);border-radius:999px;padding:5px 12px;line-height:1.4}
+.fx-elbar{display:flex;align-items:center;gap:9px;margin:5px 0}
+.fx-elbar-lb{font-size:13.5px;font-weight:900;color:#fff;min-width:26px}
+.fx-elbar-track{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.fx-elbar-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7ce7ff,#ffd23f)}
+.fx-elbar-n{font-size:13px;font-weight:900;color:#ffe98a;min-width:18px;text-align:right}
+.fx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0}
+.fx-cell{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,217,122,.35);border-radius:12px;padding:8px 5px 9px;text-align:center;min-height:92px}
+.fx-cell.hot{border-color:#ffd23f;background:rgba(255,210,63,.14);box-shadow:0 0 12px rgba(255,190,40,.25)}
+.fx-cell-dir{font-size:11px;font-weight:900;letter-spacing:.1em;color:#ffd9f2}
+.fx-cell-star{font-size:17px;font-weight:900;color:#fff;line-height:1.35}
+.fx-cell-door{font-size:15px;font-weight:900;color:#ffe98a;line-height:1.35}
+.fx-cell-door.bad{color:#c9b8ff}
+.fx-cell-kan{font-size:11.5px;font-weight:700;color:#d9ccff}
+.fx-cell-tag{display:inline-block;font-size:10px;font-weight:900;border-radius:999px;padding:1px 7px;margin-top:3px;background:#ffd23f;color:#3a2400}
+.fx-read{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,217,122,.3);border-radius:12px;padding:11px 12px;margin-bottom:9px}
+.fx-read b{color:#ffe98a}
+.fx-read p{margin:3px 0 0;font-size:13.5px;font-weight:600;color:#efe8ff;line-height:1.7}
+.fx-prog{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:900;color:#ffe98a;margin-bottom:12px}
+.fx-prog-bar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.fx-prog-bar i{display:block;height:100%;background:linear-gradient(90deg,#ff9d2e,#ffd23f);transition:width .3s}
+.fx-q{font-size:18px;font-weight:900;color:#fff;line-height:1.6;min-height:86px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,217,122,.35);border-radius:13px;padding:14px 13px}
+.fx-choices{display:grid;gap:8px;margin-top:12px}
+.fx-choice{width:100%;min-height:52px;font-size:15.5px;font-weight:900;color:#fff;background:linear-gradient(180deg,#4b2d8f,#2a1660);border:2px solid rgba(255,217,122,.6);border-radius:12px;cursor:pointer}
+.fx-choice:active{background:linear-gradient(180deg,#ffe98a,#f5c542);color:#3a2400}
+.fx-type-name{font-size:31px;font-weight:900;text-align:center;line-height:1.35;background:linear-gradient(180deg,#fff6c9 5%,#ffd23f 45%,#ff9d2e 85%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(90,50,0,.55));margin:6px 0 2px}
+.fx-type-fam{text-align:center;font-size:13px;font-weight:900;color:#ffd9f2;letter-spacing:.1em}
+.fx-axis{display:flex;align-items:center;gap:8px;margin:6px 0}
+.fx-axis-lb{font-size:11.5px;font-weight:900;color:#d9ccff;min-width:86px;line-height:1.35}
+.fx-axis-track{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.13);overflow:hidden}
+.fx-axis-track i{display:block;height:100%;background:linear-gradient(90deg,#b49aff,#ffd23f)}
+.fx-axis-val{font-size:12.5px;font-weight:900;color:#fff;min-width:104px;text-align:right;line-height:1.35}
+.fx-tight{display:inline-block;font-size:10px;font-weight:900;background:#9b59d0;color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:1px}
+.fx-regbtn{width:100%;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.fx-prog-bar i{transition:none}}
+</style>
+
+<script>
+/* v146 module: shichu / kimon / seikaku / sogo */
+(function(){
+"use strict";
+"use strict";
+/* Core fortune calcs shared by the test and (copied into) index.html v146 */
+var STEMS=["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"];
+var BRANCHES=["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
+var STEM_EL=[0,0,1,1,2,2,3,3,4,4];
+var TERMS=[["小寒",1,5],["大寒",1,20],["立春",2,4],["雨水",2,19],["啓蟄",3,6],["春分",3,21],["清明",4,5],["穀雨",4,20],["立夏",5,6],["小満",5,21],["芒種",6,6],["夏至",6,21],["小暑",7,7],["大暑",7,23],["立秋",8,8],["処暑",8,23],["白露",9,8],["秋分",9,23],["寒露",10,8],["霜降",10,23],["立冬",11,7],["小雪",11,22],["大雪",12,7],["冬至",12,22]];
+function termAt(y,m,d){
+  var best=null,bd=-1e15,t=new Date(y,m-1,d).getTime();
+  for(var yy=y-1;yy<=y;yy++)for(var i=0;i<TERMS.length;i++){
+    var tt=new Date(yy,TERMS[i][1]-1,TERMS[i][2]).getTime();
+    if(tt<=t&&tt>bd){bd=tt;best=TERMS[i][0];}
+  }
+  return best;
+}
+function dayNum(y,m,d){
+  var diff=Math.round((Date.UTC(y,m-1,d)-Date.UTC(2000,0,1))/86400000);
+  return ((54+diff)%60+60)%60+1;
+}
+function pil(num){return {num:num,stem:(num-1)%10,branch:(num-1)%12};}
+function pilName(p){return STEMS[p.stem]+BRANCHES[p.branch];}
+function numFromSB(stem,branch){
+  for(var n=1;n<=60;n++){if((n-1)%10===stem&&(n-1)%12===branch)return n;}
+  return 0;
+}
+var SETSU=[["立春",2],["啓蟄",3],["清明",4],["立夏",5],["芒種",6],["小暑",7],["立秋",8],["白露",9],["寒露",10],["立冬",11],["大雪",0],["小寒",1]];
+var SETSU_DATE={};
+TERMS.forEach(function(t){SETSU_DATE[t[0]]=[t[1],t[2]];});
+function monthBranchAt(y,m,d){
+  var best=null,bd=-1e15,t=new Date(y,m-1,d).getTime();
+  for(var yy=y-1;yy<=y;yy++)for(var i=0;i<SETSU.length;i++){
+    var sd=SETSU_DATE[SETSU[i][0]];
+    var tt=new Date(yy,sd[0]-1,sd[1]).getTime();
+    if(tt<=t&&tt>bd){bd=tt;best=SETSU[i][1];}
+  }
+  return best;
+}
+function shichu(y,m,d,hour){ /* hour: null = unknown */
+  var yy=y;
+  var risshun=new Date(y,1,4).getTime();
+  if(new Date(y,m-1,d).getTime()<risshun)yy=y-1;
+  var yNum=((yy-1984)%60+60)%60+1;
+  var yearP=pil(yNum);
+  var mb=monthBranchAt(y,m,d);
+  var mStemStart=[2,4,6,8,0][yearP.stem%5];
+  var mStem=(mStemStart+(mb-2+12)%12)%10;
+  var monthP={stem:mStem,branch:mb,num:numFromSB(mStem,mb)};
+  var dN=dayNum(y,m,d);
+  var dayP=pil(dN);
+  var hourP=null;
+  if(hour!==null&&hour!==undefined&&hour!==""){
+    var hb=Math.floor(((hour+1)%24)/2);
+    var hStemStart=[0,2,4,6,8][dayP.stem%5];
+    var hStem=(hStemStart+hb)%10;
+    hourP={stem:hStem,branch:hb,num:numFromSB(hStem,hb)};
+  }
+  return {year:yearP,month:monthP,day:dayP,hour:hourP};
+}
+function tsuhen(dayStem,t){
+  var de=STEM_EL[dayStem],te=STEM_EL[t],same=(dayStem%2)===(t%2);
+  var rel=(te-de+5)%5;
+  var tbl=[["比肩","劫財"],["食神","傷官"],["偏財","正財"],["偏官","正官"],["偏印","印綬"]];
+  return tbl[rel][same?0:1];
+}
+var ZOKAN=[9,5,0,1,4,2,3,5,6,7,4,8];
+var CH_START=[[11,1],[6,0],[2,1],[9,0],[2,1],[9,0],[5,1],[0,0],[8,1],[3,0]];
+var STAGES=["長生","沐浴","冠帯","建禄","帝旺","衰","病","死","墓","絶","胎","養"];
+function juniun(dayStem,branch){
+  var s=CH_START[dayStem][0],f=CH_START[dayStem][1];
+  var idx=f?(branch-s+12)%12:(s-branch+12)%12;
+  return STAGES[idx];
+}
+var KUUBOU=[[10,11],[8,9],[6,7],[4,5],[2,3],[0,1]];
+function kuubou(dayN){
+  var j=Math.floor((dayN-1)/10);
+  return KUUBOU[j].map(function(b){return BRANCHES[b];});
+}
+/* ---------- Kimon (chai-bu) ---------- */
+var JOKU={"冬至":[1,7,4],"小寒":[2,8,5],"大寒":[3,9,6],"立春":[8,5,2],"雨水":[9,6,3],"啓蟄":[1,7,4],"春分":[3,9,6],"清明":[4,1,7],"穀雨":[5,2,8],"立夏":[4,1,7],"小満":[5,2,8],"芒種":[6,3,9],"夏至":[9,3,6],"小暑":[8,2,5],"大暑":[7,1,4],"立秋":[2,5,8],"処暑":[1,4,7],"白露":[9,3,6],"秋分":[7,1,4],"寒露":[6,9,3],"霜降":[5,8,2],"立冬":[6,9,3],"小雪":[5,8,2],"大雪":[4,7,1]};
+var YANG_TERMS={"冬至":1,"小寒":1,"大寒":1,"立春":1,"雨水":1,"啓蟄":1,"春分":1,"清明":1,"穀雨":1,"立夏":1,"小満":1,"芒種":1};
+var HONI_STAR={1:"天蓬",2:"天芮",3:"天沖",4:"天輔",5:"天禽",6:"天心",7:"天柱",8:"天任",9:"天英"};
+var HONI_DOOR={1:"休門",2:"死門",3:"傷門",4:"杜門",6:"開門",7:"驚門",8:"生門",9:"景門"};
+var RING=[1,2,3,4,6,7,8,9];
+function kimon(y,m,d,hour){
+  var term=termAt(y,m,d);
+  var yang=!!YANG_TERMS[term];
+  var dN=dayNum(y,m,d), dayP=pil(dN);
+  /* fu-tou: most recent Ko/Ki day */
+  var back=dayP.stem%5;
+  var fd=new Date(y,m-1,d-back);
+  var fN=dayNum(fd.getFullYear(),fd.getMonth()+1,fd.getDate());
+  var fB=(fN-1)%12;
+  var gen=([0,3,6,9].indexOf(fB)>=0)?0:([2,5,8,11].indexOf(fB)>=0?1:2);
+  var kyoku=JOKU[term][gen];
+  /* hour pillar */
+  var hb=Math.floor(((hour+1)%24)/2);
+  var hStem=([0,2,4,6,8][dayP.stem%5]+hb)%10;
+  var hNum=numFromSB(hStem,hb);
+  /* jiban */
+  var seq=[4,5,6,7,8,9,3,2,1];
+  var jiban={},stemPal={};
+  for(var i=0;i<9;i++){
+    var pal=yang?((kyoku-1+i)%9)+1:((kyoku-1-i)%9+9)%9+1;
+    jiban[pal]=seq[i]; stemPal[seq[i]]=pal;
+  }
+  var junIdx=Math.floor((hNum-1)/10);
+  var junGi=[4,5,6,7,8,9][junIdx];
+  var O=stemPal[junGi], T=stemPal[hStem];
+  /* stars */
+  var starMap={}; for(var p=1;p<=9;p++)starMap[p]=HONI_STAR[p];
+  var chifuStar=HONI_STAR[O];
+  if(O!==5&&T!==5){
+    var off=RING.indexOf(T)-RING.indexOf(O);
+    var nm2={};
+    for(var ri=0;ri<8;ri++){
+      var from=RING[ri], to=RING[(ri+off+8)%8];
+      nm2[to]=HONI_STAR[from];
+    }
+    for(var k in nm2)starMap[k]=nm2[k];
+    starMap[5]="天禽";
+  }else if(O===5&&T!==5){
+    starMap[T]="天禽"; starMap[5]=HONI_STAR[T];
+  }else if(T===5&&O!==5){
+    starMap[5]=HONI_STAR[O]; starMap[O]="天禽";
+  }
+  /* doors */
+  var door=(O===5)?(yang?"死門":"生門"):HONI_DOOR[O];
+  var doorHome=0; for(var dp in HONI_DOOR)if(HONI_DOOR[dp]===door)doorHome=+dp;
+  var steps=(hNum-1)%10;
+  var tgt=yang?O+steps:O-steps;
+  var chishiPal=((tgt-1)%9+9)%9+1;
+  var doff=chishiPal-doorHome;
+  var doorMap={};
+  for(var hp in HONI_DOOR){
+    var np=((+hp-1+doff)%9+9)%9+1;
+    doorMap[np]=HONI_DOOR[hp];
+  }
+  return {term:term,yang:yang,gen:gen,kyoku:kyoku,dayP:dayP,hourP:{stem:hStem,branch:hb,num:hNum},
+    jiban:jiban,stemPal:stemPal,junGi:junGi,O:O,T:T,
+    chifu:{star:chifuStar,palace:T},starMap:starMap,
+    chishi:{door:door,palace:chishiPal},doorMap:doorMap};
+}
+
+
+
+/* ---------- v146 UI : panels ---------- */
+if(S.fortuneHour===undefined)S.fortuneHour="";
+if(S.seikakuResult===undefined)S.seikakuResult="";
+var FX_PANELS=["fxShichu","fxKimon","fxSeikaku","fxSogo"];
+function fxShowPanel(id){
+  for(var i=0;i<FX_PANELS.length;i++){var el=$(FX_PANELS[i]);if(el)el.hidden=(FX_PANELS[i]!==id);}
+  if(id){var t=$(id);if(t)try{t.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}}
+}
+function fxNeedBirth(bodyId,btnId){
+  $(bodyId).innerHTML='<div class="fx-note">まず生年月日を登録してね。生まれた時間も分かれば入れておくと、時柱まで出ます（不明でもOK）。</div>'
+    +'<button type="button" class="btn gold fx-regbtn" id="'+btnId+'">🎂 生年月日を登録する</button>';
+  window.__on(btnId,function(){$("ftBirthBox").hidden=false;$("ftMain").hidden=true;$("ftLinks").hidden=true;fxShowPanel(null);try{$("ftBirthBox").scrollIntoView({behavior:"smooth",block:"center"});}catch(e){}});
+}
+function fxBirthParts(){
+  if(!S.fortuneBirth)return null;
+  var p=S.fortuneBirth.split("-");
+  var h=(S.fortuneHour===""||S.fortuneHour===undefined)?null:+S.fortuneHour;
+  return {y:+p[0],m:+p[1],d:+p[2],hour:h};
+}
+/* ---------- shichu ---------- */
+var EL_NAMES=["木","火","土","金","水"];
+var NICHI_TXT=[
+ "大樹のように上へ伸びる力。曲がったことが苦手で、自分の信じた道をまっすぐ進む芯の強さがあります。",
+ "草花のようなしなやかさ。人に合わせて形を変えられる柔軟さと、細やかな気配りが持ち味です。",
+ "太陽のような明るさと熱。場を照らし、人を引っ張るエネルギーが本質にあります。",
+ "灯火のような人。外は穏やかでも内側には消えない情熱と、人の心の機微を読む繊細さがあります。",
+ "山のような安定感。どっしり構えて動じない頼もしさと、守るべきものを守り抜く強さがあります。",
+ "大地のような包容力。コツコツ育てる堅実さと、人を受け入れる懐の深さが持ち味です。",
+ "刀のような決断力。決めたら迷わず切り込む行動力が本質にあります。",
+ "宝石のような感性。美しさへのこだわりと、磨かれるほど光る繊細な強さがあります。",
+ "大海のような自由さ。流れに乗る行動力と、大きなスケールで物事を見る度量があります。",
+ "雨露のような静かな知性。よく観察し、考えてから動く慎重さと、深い洞察力が持ち味です。"];
+var NICHI_KW=[["主導的"],["繊細","柔軟"],["情熱的","主導的"],["繊細","情熱的"],["堅実","大胆"],["慎重","堅実"],["行動力","大胆"],["繊細","冷静"],["行動力","冒険的"],["慎重","繊細"]];
+var TSU_GROUP=[
+ {name:"自立",members:["比肩","劫財"],kw:"主導的",txt:"命式では「自立」の星（比肩・劫財）が強めです。自分の足で立つ力と、人に流されない芯が土台にあります。"},
+ {name:"表現",members:["食神","傷官"],kw:"情熱的",txt:"命式では「表現」の星（食神・傷官）が強めです。好きなこと・得意なことを生み出す力が土台にあります。"},
+ {name:"財",members:["偏財","正財"],kw:"堅実",txt:"命式では「財」の星（偏財・正財）が強めです。現実を回す力と、段取りの確かさが土台にあります。"},
+ {name:"責任",members:["偏官","正官"],kw:"慎重",txt:"命式では「責任」の星（偏官・正官）が強めです。任されたことをきちんと果たす信頼感が土台にあります。"},
+ {name:"知性",members:["偏印","印綬"],kw:"冷静",txt:"命式では「知性」の星（偏印・印綬）が強めです。学び、考えることが力になる土台があります。"}];
+function fxTsuGroupOf(sh){
+  var cnt=[0,0,0,0,0];
+  var stems=[sh.year.stem,sh.month.stem],brs=[sh.year.branch,sh.month.branch,sh.day.branch];
+  if(sh.hour){stems.push(sh.hour.stem);brs.push(sh.hour.branch);}
+  var i,g,t;
+  for(i=0;i<stems.length;i++){t=tsuhen(sh.day.stem,stems[i]);for(g=0;g<5;g++)if(TSU_GROUP[g].members.indexOf(t)>=0)cnt[g]++;}
+  for(i=0;i<brs.length;i++){t=tsuhen(sh.day.stem,ZOKAN[brs[i]]);for(g=0;g<5;g++)if(TSU_GROUP[g].members.indexOf(t)>=0)cnt[g]++;}
+  var best=0;for(g=1;g<5;g++)if(cnt[g]>cnt[best])best=g;
+  return TSU_GROUP[best];
+}
+function fxRenderShichu(){
+  if(!S.fortuneBirth){fxNeedBirth("fxShichuBody","fxShichuReg");return;}
+  var b=fxBirthParts();
+  var sh=shichu(b.y,b.m,b.d,b.hour);
+  var ds=sh.day.stem;
+  function cell(lb,p,isDay){
+    if(!p)return '<div class="fx-pillar"><div class="fx-pillar-lb">'+lb+'</div><div class="fx-pillar-kj">―</div><div class="fx-pillar-row">時刻不明のため<br>時柱なし（三柱表示）</div></div>';
+    var ts=isDay?"日干（＝自分自身）":tsuhen(ds,p.stem);
+    var zo=ZOKAN[p.branch];
+    return '<div class="fx-pillar'+(isDay?" day":"")+'"><div class="fx-pillar-lb">'+lb+'</div>'
+      +'<div class="fx-pillar-kj">'+STEMS[p.stem]+BRANCHES[p.branch]+'</div>'
+      +'<div class="fx-pillar-row">通変星 <b>'+ts+'</b><br>蔵干 '+STEMS[zo]+'（'+tsuhen(ds,zo)+'）<br>十二運 <b>'+juniun(ds,p.branch)+'</b></div></div>';
+  }
+  var elc=[0,0,0,0,0];
+  var all=[sh.year,sh.month,sh.day]; if(sh.hour)all.push(sh.hour);
+  for(var i=0;i<all.length;i++){elc[STEM_EL[all[i].stem]]++;elc[STEM_EL[ZOKAN[all[i].branch]]]++;}
+  var maxEl=1; for(i=0;i<5;i++)if(elc[i]>maxEl)maxEl=elc[i];
+  var bars="";
+  for(i=0;i<5;i++)bars+='<div class="fx-elbar"><span class="fx-elbar-lb">'+EL_NAMES[i]+'</span><span class="fx-elbar-track"><i style="width:'+Math.round(elc[i]/maxEl*100)+'%"></i></span><span class="fx-elbar-n">'+elc[i]+'</span></div>';
+  var kb=kuubou(sh.day.num);
+  $("fxShichuBody").innerHTML=
+    '<div class="fx-chips"><span class="fx-chip">'+b.y+'年'+b.m+'月'+b.d+'日生まれ'+(b.hour===null?"（時刻不明）":" "+b.hour+"時台")+'</span><span class="fx-chip">日干：'+STEMS[ds]+'（'+EL_NAMES[STEM_EL[ds]]+'・'+(ds%2===0?"陽":"陰")+'）</span><span class="fx-chip">空亡：'+kb.join("・")+'</span></div>'
+    +'<div class="fx-pillars">'+cell("年柱",sh.year,false)+cell("月柱",sh.month,false)+cell("日柱",sh.day,true)+cell("時柱",sh.hour,false)+'</div>'
+    +'<div class="fx-sec">🌱 あなたの核（日干：'+STEMS[ds]+'）</div><p class="fx-p">'+NICHI_TXT[ds]+'</p>'
+    +'<p class="fx-p">'+fxTsuGroupOf(sh).txt+'</p>'
+    +'<div class="fx-sec">⚖️ 五行のバランス</div>'+bars
+    +'<p class="fx-p" style="margin-top:8px">空亡は <b style="color:#ffe98a">'+kb.join("と")+'</b>。その方角・干支にあたる事柄は空回りしやすいと読む、命式の「抜け」の部分です。</p>'
+    +'<p class="fx-note">※ 節入りは標準日による近似のため、節入りの前後数日に生まれた方は月柱・年柱が前後する場合があります。蔵干は本気のみで判定し、日の切り替えは0時としています。'+(b.hour===null?"生まれた時間が不明のため、時柱を除いた三柱で表示しています。":"")+'</p>';
+}
+/* ---------- kimon ---------- */
+var DIR={1:"北",2:"南西",3:"東",4:"南東",5:"中央",6:"北西",7:"西",8:"北東",9:"南"};
+var GEN_NAME=["上元","中元","下元"];
+var DOOR_TXT={"開門":"新しい始まり・仕事・表に出る行動に吉の門。","休門":"休息と人との和合に吉の門。大事な話し合いや、体を休めることに向きます。","生門":"お金と実りの門。商談・買い物・収入の種まきに吉です。","景門":"表現と評判の門。発信・PR・見せる仕事に追い風です。","杜門":"守りと専門の門。集中作業や内を固めることに向きます。","傷門":"競争と勝負の門。勝負事には強いけれど、ケガと口論には注意。","驚門":"驚きと口舌の門。言葉の行き違いに注意し、慎重な発言が吉。","死門":"静止と整理の門。新しいことは控えめに、片付けと区切りに向く時です。"};
+var KICHI_DOOR={"開門":1,"休門":1,"生門":1};
+var SLOT_LABEL=["23〜1時（子）","1〜3時（丑）","3〜5時（寅）","5〜7時（卯）","7〜9時（辰）","9〜11時（巳）","11〜13時（午）","13〜15時（未）","15〜17時（申）","17〜19時（酉）","19〜21時（戌）","21〜23時（亥）"];
+var SLOT_HOUR=[0,2,4,6,8,10,12,14,16,18,20,22];
+function fxPad2(n){return (n<10?"0":"")+n;}
+function fxRenderKimon(){
+  var now=new Date();
+  var y=now.getFullYear(),m=now.getMonth()+1,d=now.getDate(),h=now.getHours();
+  var k=kimon(y,m,d,h);
+  var order=[4,9,2,3,5,7,8,1,6];
+  var cells="";
+  for(var i=0;i<9;i++){
+    var p=order[i],door=k.doorMap[p];
+    var hot=(p===k.chifu.palace)||(door&&KICHI_DOOR[door]);
+    cells+='<div class="fx-cell'+(hot?" hot":"")+'"><div class="fx-cell-dir">'+DIR[p]+'（'+p+'宮）</div>'
+      +'<div class="fx-cell-star">'+k.starMap[p]+'</div>'
+      +'<div class="fx-cell-door'+(door&&!KICHI_DOOR[door]?" bad":"")+'">'+(door||"―")+'</div>'
+      +'<div class="fx-cell-kan">地盤：'+STEMS[k.jiban[p]]+'</div>'
+      +(p===k.chifu.palace?'<span class="fx-cell-tag">値符</span>':"")
+      +(p===k.chishi.palace?'<span class="fx-cell-tag">値使</span>':"")
+      +'</div>';
+  }
+  var kichi=[];
+  for(var dp in k.doorMap)if(KICHI_DOOR[k.doorMap[dp]])kichi.push(k.doorMap[dp]+"＝"+DIR[dp]);
+  var lucky=[];
+  for(var s2=0;s2<12;s2++){
+    var kk=kimon(y,m,d,SLOT_HOUR[s2]);
+    if(KICHI_DOOR[kk.chishi.door])lucky.push(SLOT_LABEL[s2]);
+  }
+  $("fxKimonBody").innerHTML=
+    '<div class="fx-chips"><span class="fx-chip">'+y+'年'+m+'月'+d+'日 '+fxPad2(h)+'時台</span><span class="fx-chip">'+(k.yang?"陽遁":"陰遁")+k.kyoku+'局（拆補法）</span><span class="fx-chip">節気：'+k.term+'・'+GEN_NAME[k.gen]+'</span><span class="fx-chip">日柱 '+STEMS[k.dayP.stem]+BRANCHES[k.dayP.branch]+'／時柱 '+STEMS[k.hourP.stem]+BRANCHES[k.hourP.branch]+'</span></div>'
+    +'<div class="fx-grid">'+cells+'</div>'
+    +'<div class="fx-read"><b>⭐ 値符「'+k.chifu.star+'」は '+DIR[k.chifu.palace]+' の方角</b><p>天の追い風が向いている方角です。今日の大事な用事は、この方角を意識すると流れに乗りやすくなります。</p></div>'
+    +'<div class="fx-read"><b>🚪 値使「'+k.chishi.door+'」は '+DIR[k.chishi.palace]+' の方角</b><p>'+DOOR_TXT[k.chishi.door]+'「今どう動くか」の鍵になる門です。</p></div>'
+    +'<div class="fx-read"><b>🍀 三吉門（開門・休門・生門）の方角</b><p>'+kichi.join(" ／ ")+'。動く・会う・始める用事はこの方角が吉です。</p></div>'
+    +'<div class="fx-read"><b>⏰ 今日のラッキーな時間帯</b><p>'+(lucky.length?("値使が吉門になる時間帯は "+lucky.join("、")+"。大事な一手はこの時間に合わせるのがおすすめです。"):"今日は値使が吉門になる時間帯がありません。値符の方角を意識して、静かに力を溜める日です。")+'</p></div>'
+    +'<p class="fx-note">※ 奇門遁甲は拆補法で排盤しています（八神は表示していません）。節気は標準日による近似です。盤は時刻で変わるため、開いた時点の日時で作っています。</p>';
+  window.__fxKimonNow=k;
+}
+/* ---------- seikaku (32 types, 50 questions) ---------- */
+var SK_AXES=[
+ {name:"エネルギーの向き",A:"そと向き",B:"うち向き"},
+ {name:"情報の取り方",A:"ひらめき型",B:"じっさい型"},
+ {name:"決め方",A:"ろんり型",B:"こころ型"},
+ {name:"進め方",A:"きっちり型",B:"なりゆき型"},
+ {name:"推し進める力",A:"ねつ型",B:"しずけさ型"}];
+var SK_QS=[
+ [["初対面の人が多い集まりでも、自分から話しかけにいける。",0],["週末に予定がぎっしり入っていると、楽しみより先に疲れを感じる。",1],["考えがまとまるのは、人と話しているときより一人でいるときだ。",1],["大人数で盛り上がる場にいると、元気が出てくる。",0],["大勢の場に長くいると、一人になりたい気持ちが強くなる。",1],["知らない人とも、まず話してみようと思うほうだ。",0],["休みの日は、誘われなければ家でゆっくり過ごしたい。",1],["電話より、文字でやりとりするほうが気楽だ。",1],["自分の考えは、話しながらまとまっていくタイプだ。",0],["グループで行動するほうが、一人よりやる気が出る。",0]],
+ [["説明を聞くとき、細かい手順より「結局どういう仕組みか」が先に気になる。",0],["旅行の計画は、実在する店や時刻を押さえてから安心する。",1],["「たぶんこうなる」という勘が当たることがよくある。",0],["新しいアイデアを考えるのは、実績のあるやり方を磨くよりワクワクする。",0],["話を聞くとき、具体例がないとイメージが湧きにくい。",1],["将来の可能性の話になると、つい熱が入る。",0],["数字やデータで確認できない話は、あまり信用しない。",1],["細部より全体の流れをつかむほうが得意だ。",0],["説明書は、最初から順番に読むほうだ。",1],["比喩やたとえ話より、事実そのままで言ってほしい。",1]],
+ [["意見が対立したら、まず「どちらが筋が通っているか」で考える。",0],["正しいと分かっていても、誰かが傷つく言い方は避けたい。",1],["決断のあとで「あの人の気持ちを置いてきた」と気になることがある。",1],["感情より、事実と根拠で判断したい。",0],["困っている人を見ると、正論より先に力になりたいと思う。",1],["公平であることは、優しくあることより大事だと思う。",0],["チームの和が乱れるくらいなら、自分の意見を引っ込めることがある。",1],["批判は、感情を抜きにして内容だけ受け取れる。",0],["決めるときは、損得と効率を先に計算する。",0],["理屈では割り切れなくても、気持ちが納得する方を選ぶ。",1]],
+ [["やることリストを作って、消し込んでいくのが好きだ。",0],["締め切り直前の集中力に、正直かなり頼っている。",1],["予定が当日に変わると、楽しみより先にイライラが来る。",0],["旅行は、行く場所と時間をあらかじめ決めておきたい。",0],["計画を立てるより、まず始めてから考えるほうが多い。",1],["部屋やデスクは、整頓されていると落ち着く。",0],["締め切りは、ギリギリまで延ばせるなら延ばしたい。",1],["決断は、情報を集め切ってからより、早めに決めて直すほうが合っている。",1],["約束の時間には、余裕を持って着くようにする。",0],["その日の気分で予定を変えることに、あまり抵抗がない。",1]],
+ [["やると決めたら、多少の反対があっても勢いで押し切るほうだ。",0],["大きな勝負より、コツコツ続けて確実に積むほうが性に合っている。",1],["本番で緊張しても、周りには平気な顔を見せられる。",0],["目標は、大きく掲げるほど燃える。",0],["勝ち負けより、長く続けられるペースのほうが大事だ。",1],["感情が動くと、すぐ行動に移したくなる。",0],["熱くなりすぎたと感じたら、一度冷静になるまで待つ。",1],["短期決戦より、持久戦のほうが得意だ。",1],["悔しさは、その場でぶつけるより、後で結果で見返したい。",1],["周りが止めても、自分の情熱が冷めない限り突き進む。",0]]];
+var SK_FLAT=[];
+for(var qi=0;qi<10;qi++)for(var qa=0;qa<5;qa++)SK_FLAT.push({axis:qa,t:SK_QS[qa][qi][0],r:SK_QS[qa][qi][1],half:qi>=5?1:0});
+var SK_FAM=["戦略の家系","表現の家系","堅守の家系","群れの家系"];
+var SK_FAM_CORE=[
+ "先を読み、知恵で道を切り開く家系。可能性と論理の両方で物事を組み立てる傾向があります。",
+ "感性と表現で場を動かす家系。ひらめきと人の気持ちの両方を大切にする傾向があります。",
+ "確かめた事実と守りの構えで物事を進める家系。具体と論理で、着実に守り抜く傾向があります。",
+ "群れの中で支え合う家系。確かな事実と人の気持ちを両方大事にする傾向があります。"];
+var SK_TYPES=[
+ [["豪快なティラノサウルス","最上位の捕食者。前面に出て場を支配する戦略家です。"],["冷静なアロサウルス","大型の肉食恐竜。計画的に狙いを定める持続型の狩人です。"],["疾風のヴェロキラプトル","名前は「素早い略奪者」。小型で俊敏、瞬間の判断で動きます。"],["俊敏なデイノニクス","鎌状の爪を持つ俊敏な狩人。速いけれど無駄に騒ぎません。"],["孤高のトロオドン","体の割に大きな脳を持ち「賢い恐竜」とされる種。内に秘めた自信があります。"],["緻密なコンプソグナトゥス","最小級の恐竜。小さい体で正確に生き抜く観察者です。"],["閃きのミクロラプトル","四つの翼で滑空した小型種。人と違う角度から物を見ます。"],["謎めいたオヴィラプトル","「卵泥棒」の汚名は後に誤解と判明した種。誤解されやすい思索家です。"]],
+ [["華やかなパラサウロロフス","長いトサカで鳴き声を響かせ、群れと交信したと考えられています。表現で場を動かします。"],["穏やかなコリトサウルス","兜のようなトサカを持つ群れの草食恐竜。華やかだけど落ち着いたまとめ役です。"],["陽気なランベオサウルス","手斧形のトサカが目印。群れのムードメーカーです。"],["面倒見のいいマイアサウラ","巣と子育ての化石が見つかった「良い母トカゲ」。世話型の代表です。"],["不思議なテリジノサウルス","巨大な爪という唯一無二の個性。内に強いこだわりを持ちます。"],["素朴なプロトケラトプス","小型の角竜。目立たないけれど芯のある素朴さです。"],["夢見がちなプシッタコサウルス","オウムのような嘴の小型種。感性の赴くままに動きます。"],["静かなバガケラトプス","小型の角竜。静かな環境で感性を育てるタイプです。"]],
+ [["頑固なアンキロサウルス","全身の骨板の鎧と尾の棍棒。正面から来られても動じません。"],["堅実なエウオプロケファルス","肩のトゲと尾の棍棒を持つ鎧竜。守りを固めて着実に進みます。"],["猪突猛進なカルノタウルス","牛のような角を持つ肉食恐竜。決めたら一直線です。"],["器用なバリオニクス","親指の大きな爪で魚を獲ったと考えられています。道具と工夫の実務家です。"],["一本気なパキケファロサウルス","厚い頭骨が特徴。信念を曲げない一本気さがあります。"],["神経質なトリケラトプス","三本角とフリルで身を守る草食恐竜。警戒心が強く、変化によく気がつく細やかさを持ちます。"],["素早いディロフォサウルス","二つのトサカを持つ初期の肉食恐竜。用心しながらも動きは速いです。"],["マイペースなケラトサウルス","鼻の角が目印の肉食恐竜。自分のリズムを崩しません。"]],
+ [["頼れるイグアノドン","親指のスパイクを持つ大型草食恐竜。群れの中心で頼られます。"],["親しみやすいエドモントサウルス","大きな群れで暮らしたカモノハシ竜。誰とでもやっていけます。"],["人懐っこいガリミムス","ダチョウ型の俊足。群れで軽快に動き回る社交家です。"],["おっとりしたカマラサウルス","頑丈な体の竜脚類。どっしり構えた安心感があります。"],["おおらかなブラキオサウルス","高い位置の葉を食べる巨体。懐の深さで人を包みます。"],["のんびりしたディプロドクス","長い首と尾の巨人。穏やかな草食恐竜です。"],["素直なアパトサウルス","大型の竜脚類。裏表のない素直さが持ち味です。"],["控えめなプラテオサウルス","初期の大型草食恐竜。二足でも四足でも歩けた適応力。目立たずとも続けます。"]]];
+var SK_BLK=[
+ [{s:"人と場の中でエネルギーが湧く",w:"一人の時間が少なすぎると疲れが溜まりやすい",rl:"初対面でも物おじせず、場を温める態度が伝わりやすい"},{s:"一人の時間で深く考え、集中力を発揮する",w:"考えがまとまるまで表に出にくいことがある",rl:"少人数でじっくり話す関係を大事にする"}],
+ [{s:"全体像と可能性を先に読む",w:"細部の詰めが後回しになりやすい",wk:"全体像を描く企画や、新しい仕組みを考える環境で力が出やすい傾向があります"},{s:"事実と具体を押さえる確かさがある",w:"前例のない話には慎重になりやすい",wk:"手順と実績がはっきりした仕事で確実に力を出す傾向があります"}],
+ [{s:"筋道と一貫性で判断できる",w:"正しさが先に立ち、相手の気持ちへの配慮が遅れることがある",rl:"率直で一貫した態度が信頼されやすい"},{s:"人の気持ちと場の和を大事にできる",w:"情に流されて決断が遅れることがある",rl:"相手の気持ちを先に受け止める優しさが伝わりやすい"}],
+ [{s:"計画を立てて締め切る力がある",w:"計画が崩れると立て直しに時間がかかりやすい",wk:"締め切りと役割が明確な仕事で力が出やすい傾向があります"},{s:"状況に合わせて柔軟に動ける",w:"締め切り直前に追い込まれやすい",wk:"変化の多い現場や、その場の判断が要る仕事で力が出やすい傾向があります"}],
+ [{s:"勢いと情熱で物事を押し進める",w:"熱が入りすぎると周りが見えにくくなることがある",wk:"短期決戦や勝負どころで力を発揮しやすい傾向があります"},{s:"落ち着きと持続で確実に積み上げる",w:"慎重さが先に立ち、最初の一歩が遅れることがある",wk:"コツコツ続ける持久戦で力を発揮しやすい傾向があります"}]];
+function skScore(answers){
+  var sums=[0,0,0,0,0],half=[0,0,0,0,0];
+  for(var i=0;i<SK_FLAT.length;i++){
+    var q=SK_FLAT[i],v=answers[i]||0;
+    if(q.r)v=-v;
+    sums[q.axis]+=v;
+    if(q.half)half[q.axis]+=v;
+  }
+  var pct=[],poles=[],tight=[];
+  for(var a=0;a<5;a++){
+    var pc=Math.round((sums[a]+20)/40*100);
+    pct.push(pc);
+    var tg=(pc>=45&&pc<=55);
+    tight.push(tg);
+    if(tg){
+      /* tight band: pole decided by the stress-scene (2nd half) sum;
+         a complete tie falls back to pole B (spec 3.3) */
+      poles.push(half[a]>0?0:1);
+    }else{
+      poles.push(pc>50?0:1);
+    }
+  }
+  var fam=poles[1]*2+poles[2];
+  var within=poles[0]*4+poles[3]*2+poles[4];
+  return {pct:pct,poles:poles,tight:tight,fam:fam,within:within,type:SK_TYPES[fam][within][0],memo:SK_TYPES[fam][within][1]};
+}
+var SK={ans:[],idx:0};
+function skShowQuiz(){
+  $("fxSkIntro").hidden=true;$("fxSkResult").hidden=true;$("fxSkQuiz").hidden=false;
+  var q=SK_FLAT[SK.idx];
+  $("fxSkQ").textContent=q.t;
+  $("fxSkProgTx").textContent="Q "+(SK.idx+1)+" / 50";
+  $("fxSkProgBar").style.width=Math.round((SK.idx+1)/50*100)+"%";
+  $("fxSkBack").style.visibility=SK.idx===0?"hidden":"visible";
+}
+function skFinish(){
+  var r=skScore(SK.ans);
+  S.seikakuResult=JSON.stringify(r);
+  saveGame();
+  $("fxSkQuiz").hidden=true;
+  skRenderResult(r);
+  window.__fxSkResult=r;
+}
+function skRenderResult(r){
+  var box=$("fxSkResult");
+  var bars="";
+  for(var a=0;a<5;a++){
+    var dom=r.poles[a]===0?SK_AXES[a].A:SK_AXES[a].B;
+    var dv=r.poles[a]===0?r.pct[a]:100-r.pct[a];
+    bars+='<div class="fx-axis"><span class="fx-axis-lb">'+SK_AXES[a].name+'</span><span class="fx-axis-track"><i style="width:'+r.pct[a]+'%"></i></span><span class="fx-axis-val">'+dom+' '+dv+'％'+(r.tight[a]?'<span class="fx-tight">拮抗</span>':"")+'</span></div>';
+  }
+  function blk(ax){return SK_BLK[ax][r.poles[ax]];}
+  var strengths=[0,1,2,3,4].map(function(a){return blk(a).s;}).join("、")+"ところが強みです。";
+  var weaks=[0,1,2,3,4].map(function(a){return blk(a).w;}).join("、")+"面が出やすくなります。";
+  box.innerHTML=
+    '<div class="fx-type-fam">✨ あなたのタイプ ✨</div>'
+    +'<div class="fx-type-name">'+r.type+'</div>'
+    +'<div class="fx-type-fam">'+SK_FAM[r.fam]+'</div>'
+    +'<p class="fx-p" style="margin-top:10px">'+SK_FAM_CORE[r.fam]+'</p>'
+    +'<div class="fx-sec">📊 5つの軸のバランス</div>'+bars
+    +'<p class="fx-p" style="font-size:12px">バーの％は「そと向き・ひらめき型・ろんり型・きっちり型・ねつ型」寄りの度合いです。45〜55％の軸は「拮抗」＝場面で切り替わる面として表示しています。</p>'
+    +'<div class="fx-sec">💪 強み</div><p class="fx-p">'+strengths+'</p>'
+    +'<div class="fx-sec">🌧 疲れた時に出やすい面</div><p class="fx-p">'+weaks+'これは欠点ではなく、頑張りすぎた時のサインとして読んでください。</p>'
+    +'<div class="fx-sec">💼 力が出やすい環境</div><p class="fx-p">'+blk(1).wk+' '+blk(3).wk+' '+blk(4).wk+'</p>'
+    +'<div class="fx-sec">💗 対人スタイル</div><p class="fx-p">'+blk(0).rl+'傾向があり、'+blk(2).rl+'タイプです。</p>'
+    +'<div class="fx-sec">🦖 だからこの恐竜</div><p class="fx-p">'+r.memo+'</p>'
+    +'<button type="button" class="btn gold ft-bigbtn" id="fxSkToSogo">✨ この結果で総合鑑定を見る</button>'
+    +'<button type="button" class="btn ghost tt-close-btn" id="fxSkRedo">🔄 もう一度診断する</button>'
+    +'<p class="fx-note" style="margin-top:10px">この診断は、ユングの類型論をもとにした性格傾向の考え方と、現代の性格心理学（ビッグファイブ）の知見を参考に、グラコが独自に設計したエンターテインメント診断です（第5軸「推し進める力」はグラコ式の独自軸です）。医学的・心理学的な診断ではありません。結果は「今の自分の答え方」の傾向としてお楽しみください。</p>';
+  box.hidden=false;
+  window.__on("fxSkRedo",function(){SK.ans=[];SK.idx=0;skShowQuiz();});
+  window.__on("fxSkToSogo",function(){fxShowPanel("fxSogo");fxRenderSogo();});
+}
+/* ---------- sogo (integrated reading) ---------- */
+var CYC_SG={
+ "種子":{kw:["冒険的"],txt:"新しい種まきの時期。始めることに追い風がある流れです。"},
+ "緑生":{kw:["堅実"],txt:"すくすく育つ時期。コツコツ伸ばす動きが実を結ぶ流れです。"},
+ "立花":{kw:["情熱的","主導的"],txt:"花ひらく時期。自分を表に出す動きが巡ってくる流れです。"},
+ "健弱":{kw:["慎重"],txt:"小殺界の時期。無理をせず、体と心をいたわることが先の流れです。"},
+ "達成":{kw:["行動力"],txt:"実りの時期。積み上げてきたことが形になり、踏み込みが効く流れです。"},
+ "乱気":{kw:["柔軟"],txt:"変化の波が大きい時期。柔軟に受け止めることが鍵の流れです。"},
+ "再会":{kw:["協調"],txt:"懐かしい縁が戻る時期。人との再会から物事が動く流れです。"},
+ "財成":{kw:["堅実"],txt:"お金が実る時期。堅実な回し方が実りにつながる流れです。"},
+ "安定":{kw:["堅実","慎重"],txt:"土台が固まる時期。守りを固める動きが次の実りを作る流れです。"},
+ "陰影":{kw:["慎重"],txt:"大殺界の時期。大きな決断は慎重に、影の中で力を溜める流れです。"},
+ "停止":{kw:["慎重"],txt:"大殺界の時期。立ち止まって充電することが、次への準備になる流れです。"},
+ "減退":{kw:["慎重"],txt:"大殺界の時期。欲張らず身の回りを整えることが吉の流れです。"}};
+var POLE_KW=[["主導的","大胆"],["慎重","繊細"]];
+var POLE_KW_BY=[
+ [["主導的","大胆"],["慎重","繊細"]],
+ [["冒険的"],["堅実"]],
+ [["冷静"],["情熱的","協調"]],
+ [["計画的","慎重"],["柔軟","行動力"]],
+ [["情熱的","行動力"],["冷静","慎重"]]];
+var SG_PAIRS=[
+ {a:"慎重",b:"行動力",txt:"根っこは慎重で、石橋を叩いてから渡るタイプです。ただ『いける』と判断した後の動きは別物で、一気に踏み込む行動力があります。慎重さはブレーキではなく、踏み込む前の照準合わせになっています。"},
+ {a:"慎重",b:"大胆",txt:"普段は慎重に様子を見ますが、大事な場面では思い切った大胆さを見せます。慎重に溜めた分だけ、勝負どころの一手が大きくなります。"},
+ {a:"冷静",b:"情熱的",txt:"内側は冷静に損得と流れを読んでいます。その上で、火がつく対象には情熱を全開にできます。熱さは感情の暴走ではなく、冷静な計算の上に乗った推進力として出ます。"},
+ {a:"繊細",b:"大胆",txt:"人前では大胆に振る舞い、場を引っ張る顔を見せます。だが本質は人の反応や空気の変化に敏感な繊細さを持ちます。大胆さは繊細さを隠す鎧でもあり、気を張り続けた後ほど一人の時間での回復が必要です。"},
+ {a:"堅実",b:"冒険的",txt:"土台は堅実で、足元を固めるのが得意です。ただ、流れが来た時には冒険的な一手も打てます。堅実さがあるからこそ、冒険が無謀にならずに済んでいます。"},
+ {a:"協調",b:"主導的",txt:"人の和を大事にする協調性が土台にあります。ただ、場が止まった時には自分が主導して動かす顔も持ちます。和を壊さずに引っ張れるのが強みです。"},
+ {a:"計画的",b:"柔軟",txt:"計画を立てて進めるのが基本形です。ただ状況が変われば、計画にしがみつかず柔軟に組み替えられます。計画性と柔軟さの両方があるから、崩れに強いタイプです。"}];
+function fxRenderSogo(){
+  var body=$("fxSogoBody");
+  if(!S.fortuneBirth){fxNeedBirth("fxSogoBody","fxSogoReg");return;}
+  if(!S.seikakuResult){
+    body.innerHTML='<div class="fx-note">総合鑑定は、四柱推命・六星占術・奇門遁甲・性格診断が全部そろった時に出ます。あと性格診断だけです。</div>'
+      +'<button type="button" class="btn gold fx-regbtn" id="fxSogoGoSk">🦖 32タイプ性格診断を受ける</button>';
+    window.__on("fxSogoGoSk",function(){fxShowPanel("fxSeikaku");});
+    return;
+  }
+  var b=fxBirthParts();
+  var sh=shichu(b.y,b.m,b.d,b.hour);
+  var ds=sh.day.stem;
+  var rok=window.__ftCalcOf(S.fortuneBirth);
+  var sk=JSON.parse(S.seikakuResult);
+  var now=new Date();
+  var k=kimon(now.getFullYear(),now.getMonth()+1,now.getDate(),now.getHours());
+  var tg=fxTsuGroupOf(sh);
+  /* layer keywords */
+  var honKw=NICHI_KW[ds].concat([tg.kw]);
+  var nicKw=[];
+  for(var a=0;a<5;a++){var kk=POLE_KW_BY[a][sk.poles[a]];for(var j=0;j<kk.length;j++)nicKw.push(kk[j]);}
+  var cyc=CYC_SG[rok.cycle]||{kw:[],txt:""};
+  var nagKw=cyc.kw;
+  function has(kw){return honKw.indexOf(kw)>=0||nicKw.indexOf(kw)>=0||nagKw.indexOf(kw)>=0;}
+  var hits=[];
+  for(var pi=0;pi<SG_PAIRS.length&&hits.length<2;pi++){
+    if(has(SG_PAIRS[pi].a)&&has(SG_PAIRS[pi].b))hits.push(SG_PAIRS[pi]);
+  }
+  var integ="";
+  if(hits.length){
+    integ=hits.map(function(h){return h.txt;}).join(" ");
+    integ="一見すると正反対の顔が同居していますが、これは矛盾ではありません。層が違うだけです。 "+integ;
+  }else{
+    integ="本質・日常の顔・今の流れが、同じ方向を向いているタイプです。四柱の核「"+honKw[0]+"」が、日常でも今の時期でも素直に表に出ています。ぶれが少ない分、一度決めた方向には強い持続力が出ます。";
+  }
+  var lucky=[];
+  for(var s2=0;s2<12;s2++){var kk2=kimon(now.getFullYear(),now.getMonth()+1,now.getDate(),SLOT_HOUR[s2]);if(KICHI_DOOR[kk2.chishi.door])lucky.push(SLOT_LABEL[s2]);}
+  var para="アンタの核は「"+honKw[0]+"」や。四柱（本質）・六星（今の流れ）・性格診断（日常の顔）を全部重ねて読んだら、ちゃんと一人の人間として筋が通っとる。"
+    +"今は「"+rok.cycle+"」の流れの中やから、"+(nagKw.indexOf("慎重")>=0?"焦って動くより、準備と充電を先に置くのが勝ちパターン":"流れに乗って一歩踏み出すのが勝ちパターン")
+    +"。今日は奇門で値使「"+k.chishi.door+"」が開く"+DIR[k.chishi.palace]+"の方角と、"+(lucky.length?lucky[0]:"値符の"+DIR[k.chifu.palace]+"の方角")+"を味方につけて動いてみなはれ。アンタの本質は、それでこそ一番ええ形で出るで！";
+  body.innerHTML=
+    '<div class="fx-chips"><span class="fx-chip">六星：'+rok.star+'（'+(rok.plus?"+":"−")+'）</span><span class="fx-chip">四柱 日干：'+STEMS[ds]+'</span><span class="fx-chip">診断：'+sk.type+'</span></div>'
+    +'<div class="fx-sec">🌱 あなたの核 ― 四柱推命（本質）</div><p class="fx-p">'+NICHI_TXT[ds]+tg.txt+'</p>'
+    +'<div class="fx-sec">🦖 日常の顔 ― 性格診断（日常のパターン）</div><p class="fx-p">診断では「'+sk.type+'」（'+SK_FAM[sk.fam]+'）。'+SK_FAM_CORE[sk.fam]+'これは本質そのものではなく、普段の生活で表に出やすい「顔」として読みます。</p>'
+    +'<div class="fx-sec">🌙 今の流れ ― 六星占術（運気）</div><p class="fx-p">'+rok.year+'年は「'+rok.cycle+'」の周期。'+cyc.txt+'これは一生の性格ではなく、今の時期の出方です。</p>'
+    +'<div class="fx-sec">✨ 統合リーディング</div><p class="fx-p">'+integ+'</p>'
+    +'<div class="fx-sec">🧭 今日の動き方 ― 奇門遁甲（タイミング）</div>'
+    +'<div class="fx-read"><b>値符「'+k.chifu.star+'」は'+DIR[k.chifu.palace]+'／値使「'+k.chishi.door+'」は'+DIR[k.chishi.palace]+'</b><p>'+DOOR_TXT[k.chishi.door]+(lucky.length?(" 今日のラッキーな時間帯は "+lucky.join("、")+" です。"):"")+'奇門は性格ではなく「今どう動くか」の層なので、上の性格の読みとぶつかることはありません。慎重な人なら「慎重に準備した上で、このタイミングで動く」と読むのが正解です。</p></div>'
+    +'<div class="ft-para"><img class="ft-para-img" src="assets/cut_paradise.webp" alt="案内役・中川パラダイス"><div class="ft-bubble"><span class="ft-bubble-lb">案内役パラダイスの総合鑑定</span><p>'+para+'</p></div></div>';
+  window.__fxSogo={hits:hits.map(function(h){return h.a+"x"+h.b;}),type:sk.type,cycle:rok.cycle};
+}
+/* ---------- wiring ---------- */
+window.__on("fxOpenShichu",function(){fxShowPanel("fxShichu");fxRenderShichu();});
+window.__on("fxOpenKimon",function(){fxShowPanel("fxKimon");fxRenderKimon();});
+window.__on("fxOpenSeikaku",function(){
+  fxShowPanel("fxSeikaku");
+  if(S.seikakuResult){try{skRenderResult(JSON.parse(S.seikakuResult));$("fxSkIntro").hidden=true;$("fxSkQuiz").hidden=true;}catch(e){}}
+  else{$("fxSkIntro").hidden=false;$("fxSkQuiz").hidden=true;$("fxSkResult").hidden=true;}
+});
+window.__on("fxOpenSogo",function(){fxShowPanel("fxSogo");fxRenderSogo();});
+window.__on("fxCloseShichu",function(){fxShowPanel(null);});
+window.__on("fxCloseKimon",function(){fxShowPanel(null);});
+window.__on("fxCloseSeikaku",function(){fxShowPanel(null);});
+window.__on("fxCloseSogo",function(){fxShowPanel(null);});
+window.__on("fxKimonNow",function(){fxRenderKimon();toast("🧭 今の時刻で盤を作り直しました");});
+window.__on("fxSkStart",function(){SK.ans=[];SK.idx=0;skShowQuiz();});
+window.__on("fxSkBack",function(){if(SK.idx>0){SK.idx--;SK.ans.length=SK.idx;skShowQuiz();}});
+var fxChoices=$("fxSkChoices");
+if(fxChoices){
+  var cbtns=fxChoices.querySelectorAll(".fx-choice");
+  for(var ci=0;ci<cbtns.length;ci++){
+    cbtns[ci].addEventListener("click",function(){
+      var v=+this.getAttribute("data-v");
+      SK.ans[SK.idx]=v;
+      SK.idx++;
+      if(SK.idx>=50)skFinish();else skShowQuiz();
+    });
+  }
+}
+window.__fxShichuOf=shichu; window.__fxKimonOf=kimon; window.__fxSkScoreOf=skScore; window.__fxTsuhenOf=tsuhen; window.__fxSkFlat=SK_FLAT;
+
 })();
 </script>
 </body>
