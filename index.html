@@ -4177,15 +4177,11 @@ img{-webkit-user-drag:none}
             <button type="button" class="btn ghost tt-close-btn" id="ttClose">占いトップへ戻る</button>
           </div>
           <div class="pz-bang" id="ttBang" hidden></div>
-          <div class="tt-zoom" id="ttZoom" hidden role="dialog" aria-label="タロットカード拡大表示">
-            <div class="tt-zoom-bg" data-ttzoom-close></div>
-            <figure class="tt-zoom-card">
-              <div class="tt-zoom-pos" id="ttZoomPos"></div>
-              <img id="ttZoomImg" src="assets/tarot_back.webp" alt="">
-              <figcaption class="tt-zoom-cap"><span id="ttZoomName"></span><span class="tt-orient up" id="ttZoomOrient">正位置</span></figcaption>
-              <button type="button" class="btn gold tt-zoom-btn" data-ttzoom-close>閉じる</button>
-            </figure>
-          </div>
+          <!-- #ttZoom lives at body level (next to #cardModal, below) :
+               as a position:fixed overlay it must NOT sit inside the
+               scrolling #v-game view / .ft-stage, or it renders at the
+               top of that subtree and the player has to scroll up to
+               see the enlarged card. -->
         </div>
         <!-- v146 : 4 more fortune menus (shichu / kimon / seikaku / sogo) -->
         <div class="fx-menu" id="ftMenu4">
@@ -4449,6 +4445,18 @@ img{-webkit-user-drag:none}
 <div class="modal" id="cardModal"><div class="modal-sheet" id="modalSheet"></div></div>
 <div class="modal home-act" id="homeActModal"><div class="modal-sheet" id="homeActSheet"></div></div>
 <div class="modal home-act" id="homeCostModal"><div class="modal-sheet" id="homeCostSheet"></div></div>
+<!-- tarot card zoom : body-level fixed overlay, so it always opens over
+     the part of the screen the player is looking at right now, at any
+     scroll position, instead of at the top of the fortune panel -->
+<div class="tt-zoom" id="ttZoom" hidden role="dialog" aria-label="タロットカード拡大表示">
+  <div class="tt-zoom-bg" data-ttzoom-close></div>
+  <figure class="tt-zoom-card">
+    <div class="tt-zoom-pos" id="ttZoomPos"></div>
+    <img id="ttZoomImg" src="assets/tarot_back.webp" alt="">
+    <figcaption class="tt-zoom-cap"><span id="ttZoomName"></span><span class="tt-orient up" id="ttZoomOrient">正位置</span></figcaption>
+    <button type="button" class="btn gold tt-zoom-btn" data-ttzoom-close>閉じる</button>
+  </figure>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -22218,10 +22226,13 @@ window.mgShow=function(which){
 .tt-zoom-hint{text-align:center;font-size:11.5px;font-weight:700;color:#cdbcf5;margin-top:9px}
 .tt-mean-thumb{width:66px;height:96px;object-fit:cover;border-radius:7px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.45);border:1.5px solid rgba(255,217,122,.6);cursor:zoom-in;background:#150830}
 .tt-mean-thumb.rev{transform:rotate(180deg)}
-.tt-zoom{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px 16px}
+/* body-level overlay (see markup note) : fixed to the VIEWPORT, so the
+   enlarged card appears centred over whatever is on screen now — no
+   scrolling back to the top of the panel to see it */
+.tt-zoom{position:fixed;inset:0;height:100dvh;z-index:320;display:flex;align-items:center;justify-content:center;padding:20px 16px;overflow-y:auto;overscroll-behavior:contain}
 .tt-zoom[hidden]{display:none}
 .tt-zoom-bg{position:absolute;inset:0;background:rgba(9,2,18,.9)}
-.tt-zoom-card{position:relative;margin:0;text-align:center;animation:ttZoomIn .25s ease}
+.tt-zoom-card{position:relative;margin:auto;text-align:center;animation:ttZoomIn .25s ease}
 @keyframes ttZoomIn{from{transform:scale(.84);opacity:0}to{transform:scale(1);opacity:1}}
 .tt-zoom-pos{font-size:13px;font-weight:900;letter-spacing:.16em;color:#ffd9f2;margin-bottom:9px}
 .tt-zoom-card img{width:min(80vw,302px);height:auto;display:block;margin:0 auto;border-radius:13px;box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 0 2px rgba(255,217,122,.75)}
@@ -22392,8 +22403,17 @@ function ttOpenZoom(i){
   o.className="tt-orient "+(x.rev?"rev":"up");
   $("ttZoomPos").textContent=TT_POS[i]+"のカード";
   z.hidden=false;
+  ttScrollLock(true);
 }
-function ttCloseZoom(){var z=$("ttZoom"); if(z)z.hidden=true;}
+/* while the zoom overlay is up, freeze the game view underneath so the
+   page cannot drift behind it; the overlay itself is viewport-fixed,
+   so it stays centred on the current screen either way */
+function ttScrollLock(on){
+  var vg=$("v-game"); if(!vg)return;
+  if(on){if(vg._ttOvY===undefined)vg._ttOvY=vg.style.overflowY||"";vg.style.overflowY="hidden";}
+  else if(vg._ttOvY!==undefined){vg.style.overflowY=vg._ttOvY;vg._ttOvY=undefined;}
+}
+function ttCloseZoom(){var z=$("ttZoom"); if(z)z.hidden=true; ttScrollLock(false);}
 document.addEventListener("click",function(e){
   var t=e.target;
   if(!t||!t.closest)return;
