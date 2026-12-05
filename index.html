@@ -20435,7 +20435,7 @@ HS.init();
 
 /* ---------- save / load ---------- */
 var SAVE_KEY="paranovel_save_v1";
-var SAVE_FIELDS=["coin","coinPaid","pt","rankPt","playerName","owned","lv","dupStock","deck","endings","extraDone","extra2Done","scene","extraScene","flags","selected","started","bonusClaimed","missionsClaimed","shopOwned","readScenes","log","skipMode","pulls","cardViews","wallpapers","shots","clues","clueTried","mapDone","mapVisited","obWins","obLosses","obStreak","obDraws","form","formCard","oshi","purchases","hs","fortuneBirth","fortuneClaimDay","fortuneHour","seikakuResult"];
+var SAVE_FIELDS=["coin","coinPaid","pt","rankPt","playerName","nameSet","owned","lv","dupStock","deck","endings","extraDone","extra2Done","scene","extraScene","flags","selected","started","bonusClaimed","missionsClaimed","shopOwned","readScenes","log","skipMode","pulls","cardViews","wallpapers","shots","clues","clueTried","mapDone","mapVisited","obWins","obLosses","obStreak","obDraws","form","formCard","oshi","purchases","hs","fortuneBirth","fortuneClaimDay","fortuneHour","seikakuResult"];
 var SAVE_VN=null, RESUME_PENDING=false;
 function saveGame(){
   try{
@@ -22900,9 +22900,16 @@ window.__fxShichuOf=shichu; window.__fxKimonOf=kimon; window.__fxSkScoreOf=skSco
    block runs, and the flag is merged back into the same save. */
 (function(){
   try{
-    if(typeof SAVE_FIELDS!=="undefined"&&SAVE_FIELDS.indexOf("nameSet")<0)SAVE_FIELDS.push("nameSet");
     var raw=localStorage.getItem("paranovel_save_v1");
     if(raw){var d=JSON.parse(raw); if(d&&d.S&&d.S.nameSet)S.nameSet=1;}
+    /* heal saves written while nameSet could not persist (it was
+       missing from SAVE_FIELDS, so every launch re-asked): a saved
+       name that is not the auto-generated プレイヤーNNNN placeholder
+       was chosen by the player, so it counts as registered */
+    if(!S.nameSet&&S.playerName&&!/^プレイヤー\d{4}$/.test(String(S.playerName))){
+      S.nameSet=1;
+      try{saveGame();}catch(e){}
+    }
   }catch(e){}
   function isAutoName(n){return /^プレイヤー\d{4}$/.test(String(n||""));}
   function updMenuName(){
