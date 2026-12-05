@@ -64,6 +64,7 @@
 <script src="assets-data-61.js"></script>
 <script src="assets-data-62.js"></script>
 <script src="assets-data-63.js"></script>
+<script src="assets-data-64.js"></script>
 <script>
 /* __ASSET_PRELUDE__ v2: resolve 'assets/<name>' references to embedded data URIs.
    Covers: img src setter, setAttribute('src'), innerHTML strings (src=/href=/url()),
@@ -4164,6 +4165,7 @@ img{-webkit-user-drag:none}
               <div class="tt-slot-name">？？？</div>
             </div>
           </div>
+          <div class="tt-zoom-hint" id="ttZoomHint" hidden>🔍 めくれたカードはタップで大きく見られます</div>
           <div id="ttResult" hidden>
             <div class="tt-result-ttl">✨ 3枚の意味 ✨</div>
             <div id="ttMeans"></div>
@@ -4175,6 +4177,15 @@ img{-webkit-user-drag:none}
             <button type="button" class="btn ghost tt-close-btn" id="ttClose">占いトップへ戻る</button>
           </div>
           <div class="pz-bang" id="ttBang" hidden></div>
+          <div class="tt-zoom" id="ttZoom" hidden role="dialog" aria-label="タロットカード拡大表示">
+            <div class="tt-zoom-bg" data-ttzoom-close></div>
+            <figure class="tt-zoom-card">
+              <div class="tt-zoom-pos" id="ttZoomPos"></div>
+              <img id="ttZoomImg" src="assets/tarot_back.webp" alt="">
+              <figcaption class="tt-zoom-cap"><span id="ttZoomName"></span><span class="tt-orient up" id="ttZoomOrient">正位置</span></figcaption>
+              <button type="button" class="btn gold tt-zoom-btn" data-ttzoom-close>閉じる</button>
+            </figure>
+          </div>
         </div>
         <!-- v146 : 4 more fortune menus (shichu / kimon / seikaku / sogo) -->
         <div class="fx-menu" id="ftMenu4">
@@ -22178,9 +22189,26 @@ window.mgShow=function(which){
 .tt-mean-main p{margin:4px 0 0;font-size:13px;line-height:1.65;color:#e9dcff;font-weight:600}
 .tt-para{margin-top:12px}
 .tt-close-btn{width:100%;margin-top:9px;min-height:50px}
+/* card zoom : the special Graco x Paradise art is the star, so a
+   flipped card (or its result thumbnail) opens near full-screen */
+.tt-flip.flipped{cursor:zoom-in}
+.tt-zoom-hint{text-align:center;font-size:11.5px;font-weight:700;color:#cdbcf5;margin-top:9px}
+.tt-mean-thumb{width:66px;height:96px;object-fit:cover;border-radius:7px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.45);border:1.5px solid rgba(255,217,122,.6);cursor:zoom-in;background:#150830}
+.tt-mean-thumb.rev{transform:rotate(180deg)}
+.tt-zoom{position:fixed;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;padding:20px 16px}
+.tt-zoom[hidden]{display:none}
+.tt-zoom-bg{position:absolute;inset:0;background:rgba(9,2,18,.9)}
+.tt-zoom-card{position:relative;margin:0;text-align:center;animation:ttZoomIn .25s ease}
+@keyframes ttZoomIn{from{transform:scale(.84);opacity:0}to{transform:scale(1);opacity:1}}
+.tt-zoom-pos{font-size:13px;font-weight:900;letter-spacing:.16em;color:#ffd9f2;margin-bottom:9px}
+.tt-zoom-card img{width:min(80vw,302px);height:auto;display:block;margin:0 auto;border-radius:13px;box-shadow:0 26px 60px rgba(0,0,0,.65),0 0 0 2px rgba(255,217,122,.75)}
+.tt-zoom-card img.rev{transform:rotate(180deg)}
+.tt-zoom-cap{margin-top:12px;font-size:21px;font-weight:900;color:#fff;display:flex;align-items:center;justify-content:center;gap:9px}
+.tt-zoom-cap .tt-orient{font-size:12px;border-radius:999px;padding:3px 11px}
+.tt-zoom-btn{margin-top:13px;min-width:190px;min-height:50px;font-size:15px}
 @media (prefers-reduced-motion:reduce){
   .tt-flip-in{transition:none}
-  .tt-deck.drawing,.tt-deck-lb{animation:none}
+  .tt-deck.drawing,.tt-deck-lb,.tt-zoom-card{animation:none}
 }
 </style>
 <script>
@@ -22236,6 +22264,8 @@ function ttSteps(){
   if(lb)lb.textContent=(TT.drawn.length>=3)?"結果発表！":"👆 タップで引く！";
   var dk=$("ttDeck");
   if(dk)dk.classList.toggle("done",TT.drawn.length>=3);
+  var zh=$("ttZoomHint");
+  if(zh)zh.hidden=(TT.drawn.length===0);
 }
 function ttReset(){
   TT.deck=ttShuffle(); TT.drawn=[]; TT.busy=false;
@@ -22275,7 +22305,9 @@ function ttShowResult(){
   var means=$("ttMeans"); if(!means)return;
   means.innerHTML=TT.drawn.map(function(x,i){
     var c=x.card;
-    return '<div class="tt-mean"><div class="tt-mean-pos">'+TT_POS[i]+'</div><div class="tt-mean-main">'
+    return '<div class="tt-mean"><div class="tt-mean-pos">'+TT_POS[i]+'</div>'
+      +'<img class="tt-mean-thumb'+(x.rev?" rev":"")+'" src="assets/tarot_'+ttPad2(x.idx)+'.webp" alt="'+c.jp+'のカード（タップで拡大）" data-ttzoom="'+i+'">'
+      +'<div class="tt-mean-main">'
       +'<div class="tt-mean-name">'+c.num+' '+c.jp+'<span class="tt-orient '+(x.rev?"rev":"up")+'">'+(x.rev?"逆位置":"正位置")+'</span></div>'
       +'<div class="tt-mean-key">'+(x.rev?c.revKey:c.upKey)+'</div>'
       +'<p>'+(x.rev?c.revTxt:c.upTxt)+'</p></div></div>';
@@ -22324,6 +22356,34 @@ function ttDraw(){
     },820);
   },260);
 }
+function ttOpenZoom(i){
+  var x=TT.drawn[i]; if(!x)return;
+  var z=$("ttZoom"); if(!z)return;
+  var img=$("ttZoomImg");
+  img.src="assets/tarot_"+ttPad2(x.idx)+".webp";
+  img.alt=x.card.jp+"のカード";
+  img.classList.toggle("rev",x.rev);
+  $("ttZoomName").textContent=x.card.num+" "+x.card.jp;
+  var o=$("ttZoomOrient");
+  o.textContent=x.rev?"逆位置":"正位置";
+  o.className="tt-orient "+(x.rev?"rev":"up");
+  $("ttZoomPos").textContent=TT_POS[i]+"のカード";
+  z.hidden=false;
+}
+function ttCloseZoom(){var z=$("ttZoom"); if(z)z.hidden=true;}
+document.addEventListener("click",function(e){
+  var t=e.target;
+  if(!t||!t.closest)return;
+  var th=t.closest("[data-ttzoom]");
+  if(th){ttOpenZoom(parseInt(th.getAttribute("data-ttzoom"),10));return;}
+  if(t.closest("[data-ttzoom-close]")){ttCloseZoom();return;}
+  var fl=t.closest(".tt-flip.flipped");
+  if(fl){
+    var slot=fl.closest(".tt-slot");
+    if(slot)ttOpenZoom(parseInt(slot.getAttribute("data-slot"),10));
+  }
+});
+window.__ttZoom=ttOpenZoom; window.__ttZoomClose=ttCloseZoom;
 window.__on("ttDeck",ttDraw);
 window.__on("ttAgain",function(){ttReset();var p=$("ftTarot");if(p)try{p.scrollIntoView({behavior:"smooth",block:"start"});}catch(e){}});
 window.__on("ttClose",function(){var p=$("ftTarot");if(p)p.hidden=true;var e=$("ftTarotEntry");if(e)try{e.scrollIntoView({behavior:"smooth",block:"center"});}catch(e2){}});
