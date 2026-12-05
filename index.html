@@ -6383,7 +6383,23 @@ var OnlineAPI={
   _hydrate:function(d){
     if(!d)return false;
     var changed=false;
-    if(d.name&&obCleanName(d.name)&&obCleanName(d.name)!==S.playerName){S.playerName=obCleanName(d.name);changed=true;}
+    var rn=obCleanName(d.name||"");
+    if(rn){
+      /* name priority (v157 fix): a user-registered name is never
+         overwritten by the auto-generated プレイヤーNNNN placeholder.
+         The cloud doc is created with the placeholder on the very
+         first visit, and the old unconditional adopt let that stale
+         placeholder clobber the registered name on later launches —
+         the registration then looked "forgotten". Rules:
+         - local registered name wins; init's _saveNow() pushes it up.
+         - otherwise a registered (non-placeholder) cloud name is
+           adopted AND counts as registration (nameSet), so the
+           first-run gate stays closed on this device too. */
+      var rnAuto=/^プレイヤー\d{4}$/.test(rn);
+      var localReg=!!S.nameSet||!!(S.playerName&&!/^プレイヤー\d{4}$/.test(String(S.playerName)));
+      if(!localReg&&!rnAuto&&rn!==S.playerName){S.playerName=rn;changed=true;}
+      if((localReg||!rnAuto)&&!S.nameSet){S.nameSet=1;changed=true;}
+    }
     var rp=(typeof d.rp==="number")?d.rp:(typeof d.rankPt==="number"?d.rankPt:null);
     if(rp!==null&&rp!==S.rankPt){S.rankPt=Math.max(0,Math.round(rp));changed=true;}
     if(typeof d.wins==="number"&&d.wins!==S.obWins){S.obWins=d.wins;changed=true;}
@@ -6455,6 +6471,10 @@ var OnlineAPI={
           }else{
             self._saveNow(); /* first visit: register this player */
           }
+          /* if the cloud profile carried the registered name, the
+             first-run name gate (v148) may already be open — let it
+             adopt the name and close instead of asking again */
+          try{if(window.__pnOnProfile)window.__pnOnProfile();}catch(e){}
         }).catch(function(){self._saveNow();});
         self._fetchPlayers(function(list){if(list&&list.length)self._refreshHomeIfIdle();});
       });
@@ -6511,7 +6531,10 @@ function obEditName(){
   window.__on("obNameSave",function(){
     var v=obCleanName(($("obNameInput")||{}).value||"");
     if(!v){toast("名前を入力してください");return;}
-    S.playerName=v; closeModal();
+    S.playerName=v; S.nameSet=1;
+    try{localStorage.setItem("paranovel_player_name_v1",v);}catch(e){}
+    closeModal();
+    try{saveGame();}catch(e){}
     OnlineAPI.syncProfile(true);
     try{renderOnlineHome();}catch(e){}
     toast("プレイヤー名を「"+v+"」にしました");
@@ -22974,6 +22997,23 @@ window.__fxShichuOf=shichu; window.__fxKimonOf=kimon; window.__fxSkScoreOf=skSco
       try{saveGame();}catch(e){}
     }
   }catch(e){}
+  /* dedicated name record (v157 fix): the registration used to live
+     ONLY inside the main save blob, so any launch where that blob was
+     missing, reset or written by an older build re-asked for the name
+     even though the player had registered before. The name is now
+     also kept under its own key; a registered name found there (or in
+     the main save) restores the registration, and a registration in
+     the main save refreshes the dedicated record. */
+  try{
+    var nkName="";
+    try{nkName=obCleanName(localStorage.getItem("paranovel_player_name_v1")||"");}catch(e){}
+    if(nkName&&!/^プレイヤー\d{4}$/.test(nkName)&&(!S.nameSet||!S.playerName||/^プレイヤー\d{4}$/.test(String(S.playerName)))){
+      S.playerName=nkName; S.nameSet=1;
+      try{saveGame();}catch(e){}
+    }else if(S.nameSet&&S.playerName&&!/^プレイヤー\d{4}$/.test(String(S.playerName))){
+      try{localStorage.setItem("paranovel_player_name_v1",obCleanName(S.playerName));}catch(e){}
+    }
+  }catch(e){}
   function isAutoName(n){return /^プレイヤー\d{4}$/.test(String(n||""));}
   function updMenuName(){
     var el=document.getElementById("dmNameNow");
@@ -22999,6 +23039,7 @@ window.__fxShichuOf=shichu; window.__fxKimonOf=kimon; window.__fxSkScoreOf=skSco
       var v=obCleanName(($("pnNameInput")||{}).value||"");
       if(!v){toast("名前を入力してください");var i=$("pnNameInput"); if(i)i.focus(); return;}
       S.playerName=v; S.nameSet=1;
+      try{localStorage.setItem("paranovel_player_name_v1",v);}catch(e){}
       window.__pnGate=false;
       closeModal();
       try{saveGame();}catch(e){}
@@ -23018,6 +23059,22 @@ window.__fxShichuOf=shichu; window.__fxKimonOf=kimon; window.__fxSkScoreOf=skSco
   var row=$("dmNameRow");
   if(row)row.addEventListener("click",function(){openNameModal(false);});
   window.__pnOpenName=openNameModal;
+  /* called by OnlineAPI after the cloud profile is read: when the
+     registered name arrives from the cloud while the first-run gate
+     is still open (this device's local save was missing), adopt it —
+     persist it locally, refresh the dedicated record, and lift the
+     gate instead of asking the player to register again */
+  window.__pnOnProfile=function(){
+    try{
+      if(!S.nameSet)return;
+      if(S.playerName&&!/^プレイヤー\d{4}$/.test(String(S.playerName))){
+        try{localStorage.setItem("paranovel_player_name_v1",obCleanName(S.playerName));}catch(e){}
+      }
+      try{saveGame();}catch(e){}
+      updMenuName();
+      if(window.__pnGate){window.__pnGate=false; closeModal();}
+    }catch(e){}
+  };
   updMenuName();
   if(!S.nameSet)setTimeout(function(){ if(!S.nameSet)openNameModal(true); },500);
 })();
