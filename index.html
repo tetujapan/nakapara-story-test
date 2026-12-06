@@ -3524,7 +3524,7 @@ img{-webkit-user-drag:none}
           <div class="rt-ov-in">
             <img loading="lazy" decoding="async" class="kv-img" src="assets/mg_fantasy.webp" alt="ファンタジースカイ ― 翼でパステルの空を飛ぶアイドルとドーム基地、気球ショップ" style="object-position:50% 42%">
             <p class="rt-ov-ttl">ファンタジースカイ</p>
-            <p class="rt-ov-tx">翼で空を左右自由に飛び回り、レーダーを頼りに基地を全部壊そう！<br>敵を倒してコインを集め、気球ショップでパワーアップ ― 基地を全滅させるとボスが現れる！<br>ショットは十字キーを押している方向へ撃てる（上下左右・斜めの8方向）。</p>
+            <p class="rt-ov-tx">翼で空を左右自由に飛び回り、レーダーを頼りに基地を全部壊そう！<br>敵を倒してコインを集め、気球ショップでパワーアップ ― 基地を全滅させるとボスが現れる！</p>
             <p class="rt-charlab">― 主人公を選ぶ ―</p>
             <div class="rt-chars" data-charsel></div>
             <button type="button" class="btn gold rt-start" id="fzStartBtn">▶ スタート</button>
@@ -23357,7 +23357,7 @@ window.__fzReset=function(){
   var ov=$("fzOverlay");
   if(ov){
     ov.querySelector(".rt-ov-ttl").textContent="ファンタジースカイ";
-    ov.querySelector(".rt-ov-tx").innerHTML="翼で空を左右自由に飛び回り、レーダーを頼りに基地を全部壊そう！<br>敵を倒してコインを集め、気球ショップでパワーアップ ― 基地を全滅させるとボスが現れる！<br>ショットは十字キーを押している方向へ撃てる（上下左右・斜めの8方向）。";
+    ov.querySelector(".rt-ov-tx").innerHTML="翼で空を左右自由に飛び回り、レーダーを頼りに基地を全部壊そう！<br>敵を倒してコインを集め、気球ショップでパワーアップ ― 基地を全滅させるとボスが現れる！";
     ov.hidden=false;
   }
   var sb=$("fzStartBtn");if(sb)sb.textContent="▶ スタート";
@@ -23728,34 +23728,20 @@ function fzUpdate(){
     return;
   }
   if(FZ.state!=="play")return;
-  /* firing : hold A, auto-repeat — aim follows the direction
-     currently held on the D-pad / arrow keys (8-way: up, down,
-     left, right and the diagonals). With no direction held the
-     shot falls back to the character's facing (left/right).
-     Aim is read straight from the keys, independent of the
-     velocity above, so a shot goes where the pad points even
-     mid-flight (or while steering by canvas drag). The shop
-     spread levels fan out AROUND the aim direction: twin shots
-     split along the perpendicular, 3-way / 5-way add a
-     perpendicular velocity component, so aiming up spreads
-     the fan upward, aiming diagonally spreads it diagonally. */
+  /* firing : hold A, auto-repeat, direction = facing */
   if(FZ.fireT>0)FZ.fireT--;
   if(kx.a&&FZ.fireT<=0){
     FZ.fireT=[9,8,8,10][FZ.shot-1];
-    var ax=(kx.r?1:0)-(kx.l?1:0),ay=(kx.d?1:0)-(kx.u?1:0);
-    if(ax===0&&ay===0){ax=FZ.face;ay=0;}
-    var al=Math.sqrt(ax*ax+ay*ay);ax/=al;ay/=al;
-    var qx=-ay,qy=ax; /* perpendicular to the aim */
-    var bspd=7.2;
-    var nx=FZ.x+ax*32,ny=FZ.y+ay*32-4;
+    var nx=FZ.x+FZ.face*32,ny=FZ.y-4,bs=7.2;
     if(FZ.shot===1){
-      FZ.bullets.push({x:nx,y:ny,vx:ax*bspd,vy:ay*bspd,r:4,life:0,dead:false});
+      FZ.bullets.push({x:nx,y:ny,vx:FZ.face*bs,vy:0,r:4,life:0,dead:false});
     }else if(FZ.shot===2){
-      [-8,7].forEach(function(off){FZ.bullets.push({x:nx+qx*off,y:ny+qy*off,vx:ax*bspd,vy:ay*bspd,r:4,life:0,dead:false});});
+      FZ.bullets.push({x:nx,y:ny-8,vx:FZ.face*bs,vy:0,r:4,life:0,dead:false});
+      FZ.bullets.push({x:nx,y:ny+7,vx:FZ.face*bs,vy:0,r:4,life:0,dead:false});
     }else if(FZ.shot===3){
-      [-1.05,0,1.05].forEach(function(off){FZ.bullets.push({x:nx,y:ny,vx:ax*bspd+qx*off,vy:ay*bspd+qy*off,r:4,life:0,dead:false});});
+      [-1.05,0,1.05].forEach(function(vy){FZ.bullets.push({x:nx,y:ny,vx:FZ.face*bs,vy:vy,r:4,life:0,dead:false});});
     }else{
-      [-1.9,-0.95,0,0.95,1.9].forEach(function(off){FZ.bullets.push({x:nx,y:ny,vx:ax*bspd+qx*off,vy:ay*bspd+qy*off,r:5,life:0,dead:false});});
+      [-1.9,-0.95,0,0.95,1.9].forEach(function(vy){FZ.bullets.push({x:nx,y:ny,vx:FZ.face*bs,vy:vy,r:5,life:0,dead:false});});
     }
   }
   FZ.bullets.forEach(function(b){b.x+=b.vx;b.y+=b.vy;b.life++;});
@@ -24373,7 +24359,6 @@ window.__fzState=function(){
     basesLeft:fzBasesLeft(),boss:FZ.boss?FZ.boss.hp:null,
     x:Math.round(FZ.x),y:Math.round(FZ.y),cam:Math.round(FZ.cam),
     enemies:FZ.enemies.length,coins:FZ.coins.length,
-    bullets:FZ.bullets.map(function(b){return {vx:Math.round(b.vx*10)/10,vy:Math.round(b.vy*10)/10};}),
     best:(window.HS?(HS.best("fz")||0):0)};
 };
 window.__fzGo=function(x,y){
