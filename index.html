@@ -24986,7 +24986,92 @@ if(typeof drawChara==="function"&&drawChara(g,im,cx-w/2,feetY-h,w,h,{}))return;
 if(typeof drawSD==="function"){drawSD(g,charId,cx-16,feetY-44,2,{});return;}
 g.fillStyle="#e91e7a";g.fillRect(cx-10,feetY-34,20,34);
 }
+/* ---- v166: image tilesets for the three maps (town / field / cave).
+   pq_tiles_out.webp is a 4x4 sheet — (col,row):
+     (0,0) grass (1,0) grass+pebbles (2,0) dirt path (3,0) tree
+     (0,1) forest (1,1) flowers (2,1) river (3,1) bridge
+     (0,2) mountain (1,2) cave entrance (2,2) signpost fallback (3,2) town gate
+     (0,3) roof (1,3) wall+window (2,3) door (3,3) fountain
+   pq_tiles_cave.webp is a 3x2 sheet — (0,0) torch wall (1,0) floor (2,0) chest
+     (0,1) stairs to the light (1,1) throne (2,1) stalagmite floor.
+   The signpost and the plain cave wall are single-tile images.
+   Until a sheet has loaded, pqDrawTileVec (the old vector tiles)
+   paints the tile, so the map is never blank. Shops get a coloured
+   signboard with a kanji (宿/剣/盾/薬) on the wall above the door. */
+var PQOUT=new Image();PQOUT.src="assets/pq_tiles_out.webp";
+var PQCAVE=new Image();PQCAVE.src="assets/pq_tiles_cave.webp";
+var PQSIGN=new Image();PQSIGN.src="assets/pq_tile_sign.webp";
+var PQWALL=new Image();PQWALL.src="assets/pq_tile_cavewall.webp";
+function pqImgReady(im){return !!(im&&im.complete&&im.naturalWidth>0);}
+function pqCell(g,im,c,r,cols,rows,sx,sy,w,h){
+  if(!pqImgReady(im))return false;
+  var cw=im.naturalWidth/cols,chh=im.naturalHeight/rows,pad=cw*0.02;
+  g.drawImage(im,c*cw+pad,r*chh+pad,cw-2*pad,chh-2*pad,sx,sy,w,h);
+  return true;
+}
+function pqFullImg(g,im,sx,sy,w,h){if(!pqImgReady(im))return false;g.drawImage(im,sx,sy,w,h);return true;}
+function pqBldgAt(x,y){ /* the shop a town tile belongs to (keyed by door coords) */
+  if(P.map!=="town")return null;
+  return BUILDINGS[((x<8)?4:11)+","+((y<=3)?3:7)]||null;
+}
+var PQSHOP={
+  inn:{kanji:"宿",col:"#c23b2a"},
+  weapon:{kanji:"剣",col:"#2765a6"},
+  armor:{kanji:"盾",col:"#1e8449"},
+  item:{kanji:"薬",col:"#8e44ad"}
+};
 function pqDrawTile(g,ch,sx,sy,x,y){
+  var T=TILE,h=pqHash(x,y);
+  if(P.map==="cave"){
+    if(ch==="#"){if(pqFullImg(g,PQWALL,sx,sy,T,T))return;}
+    else if(ch==="G"){if(pqCell(g,PQCAVE,0,1,3,2,sx,sy,T,T))return;}
+    else if(ch==="t"){if(pqCell(g,PQCAVE,2,0,3,2,sx,sy,T,T))return;}
+    else if(ch==="B"){
+      if(pqImgReady(PQCAVE)){
+        var cw=PQCAVE.naturalWidth/3,chh=PQCAVE.naturalHeight/2;
+        g.drawImage(PQCAVE,cw,chh+chh*0.22,cw,chh*0.78,sx-15,sy-16,60,46);
+        return;
+      }
+    }
+    else if(pqCell(g,PQCAVE,1,0,3,2,sx,sy,T,T))return;
+    pqDrawTileVec(g,ch,sx,sy,x,y);return;
+  }
+  var done=false;
+  switch(ch){
+    case ".":done=pqCell(g,PQOUT,h<0.35?1:0,0,4,4,sx,sy,T,T);break;
+    case ",":done=pqCell(g,PQOUT,2,0,4,4,sx,sy,T,T);break;
+    case "=":done=pqCell(g,PQOUT,3,1,4,4,sx,sy,T,T);break;
+    case "~":done=pqCell(g,PQOUT,2,1,4,4,sx,sy,T,T);break;
+    case "f":done=pqCell(g,PQOUT,1,1,4,4,sx,sy,T,T);break;
+    case "T":done=pqCell(g,PQOUT,3,0,4,4,sx,sy,T,T);break;
+    case "M":done=pqCell(g,PQOUT,0,2,4,4,sx,sy,T,T);break;
+    case "C":done=pqCell(g,PQOUT,1,2,4,4,sx,sy,T,T);break;
+    case "G":done=pqCell(g,PQOUT,3,2,4,4,sx,sy,T,T);break;
+    case "s":done=pqFullImg(g,PQSIGN,sx,sy,T,T)||pqCell(g,PQOUT,2,2,4,4,sx,sy,T,T);break;
+    case "r":done=pqCell(g,PQOUT,0,3,4,4,sx,sy,T,T);break;
+    case "w":{
+      done=pqCell(g,PQOUT,1,3,4,4,sx,sy,T,T);
+      if(done){var b3=pqBldgAt(x,y),s3=b3&&PQSHOP[b3.type];
+        if(s3&&x===((x<8)?4:11)){ /* signboard on the wall right above the door */
+          g.fillStyle="rgba(24,14,4,.45)";g.fillRect(sx+2,sy+T-10,T-4,11);
+          g.fillStyle=s3.col;g.fillRect(sx+2,sy+T-12,T-4,11);
+          g.fillStyle="#fff";g.font="900 10px 'M PLUS Rounded 1c',sans-serif";g.textAlign="center";g.textBaseline="middle";
+          g.fillText(s3.kanji,sx+T/2,sy+T-6);g.textBaseline="alphabetic";
+        }}
+      break;}
+    case "D":done=pqCell(g,PQOUT,2,3,4,4,sx,sy,T,T);break;
+    case "F":{
+      if(P.map==="town"){
+        if(pqTile(x-1,y)!=="F"){ /* left half of the fountain: paint it across both tiles */
+          pqCell(g,PQOUT,0,0,4,4,sx,sy,T,T);
+          done=pqCell(g,PQOUT,3,3,4,4,sx,sy-T,T*2,T*2);
+        }else done=pqCell(g,PQOUT,0,0,4,4,sx,sy,T,T);
+      }else done=pqCell(g,PQOUT,0,1,4,4,sx,sy,T,T);
+      break;}
+  }
+  if(!done)pqDrawTileVec(g,ch,sx,sy,x,y);
+}
+function pqDrawTileVec(g,ch,sx,sy,x,y){
 var h=pqHash(x,y),T=TILE;
 if(P.map==="cave"){
 if(ch==="#"){g.fillStyle="#2c2140";g.fillRect(sx,sy,T,T);g.fillStyle="#3a2d55";g.fillRect(sx+3,sy+4,10,7);g.fillRect(sx+16,sy+16,11,8);if(h<0.2){g.fillStyle="#ffb347";g.fillRect(sx+13,sy+8,4,7);g.fillStyle="#ff7847";g.fillRect(sx+14,sy+5,2,4);}return;}
