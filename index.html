@@ -4138,7 +4138,7 @@ img{-webkit-user-drag:none}
             <div id="hlNext"></div>
           </div>
         </div>
-        <div class="hl-scale"><span class="hl-scale-end weak">2 弱い</span><div class="hl-scale-bar"><i id="hlScaleMark"></i></div><span class="hl-scale-end strong">A 強い</span></div>
+        <div class="hl-scale"><span class="hl-scale-end weak">A 弱い</span><div class="hl-scale-bar"><i id="hlScaleMark"></i></div><span class="hl-scale-end strong">K 強い</span></div>
         <p class="hl-msg" id="hlMsg">次に出るカードは、いまのカードより高い？ 低い？</p>
         <div class="hl-btns">
           <button type="button" class="hl-btn high" id="hlBtnHigh" aria-label="次は高い（HIGH）"><span class="hl-btn-arrow">▲</span><span class="hl-btn-tx">HIGH<small>もっと高い</small></span></button>
@@ -4153,8 +4153,8 @@ img{-webkit-user-drag:none}
             <p class="rt-ov-ttl">ハイアンドロー</p>
             <p class="rt-ov-tx" id="hlOvTx">次は <b class="hl-t-high">▲高い</b> か <b class="hl-t-low">▼低い</b> か、当て続けろ！</p>
             <div class="hl-rules">
-              <span class="hl-rule"><b>A</b> が最強</span>
-              <span class="hl-rule"><b>2</b> が最弱</span>
+              <span class="hl-rule"><b>K</b> が最強</span>
+              <span class="hl-rule"><b>A</b> が最弱</span>
               <span class="hl-rule warn">同じ数字は <b>外れ</b></span>
             </div>
             <div id="hlUe" hidden></div>
@@ -21266,7 +21266,7 @@ body.gfs #rnStage .vpad{position:relative;left:auto;right:auto;bottom:auto;
 /* ============================================================
    v122 — HIGH & LOW （ハイアンドロー) : the current trump is
    face-up ; call whether the next card is HIGHER or LOWER
-   (A strongest, 2 weakest, a tie loses). Every hit grows the
+   (A weakest, K strongest, a tie loses). Every hit grows the
    streak and the points per hit with it ; one miss ends the
    run and the score is recorded. Cards reuse the indian-poker
    trump face + 3D flip, so the deck looks identical across
@@ -21339,8 +21339,10 @@ body.gfs #rnStage .vpad{position:relative;left:auto;right:auto;bottom:auto;
 /* ================================================================
    v122 — HIGH & LOW （ハイアンドロー)
    One face-up trump on the table. Call HIGH (next card is
-   stronger) or LOW (weaker) : strength is A > K > Q > J >
-   10 ... > 2, and the SAME rank loses, like the real game.
+   stronger) or LOW (weaker) : strength is A (weakest) <
+   2 < 3 < ... < J < Q < K (strongest) — the deck stores the
+   ace as r=14 (poker convention), so hlStr() maps it to 1
+   for every HIGH & LOW judgement. The SAME rank loses.
    A hit pays 100 + (streak-1) x 50, so the longer the run,
    the bigger each call ; milestones get the bang + confetti
    treatment. One miss (or a tie) ends the game : the score
@@ -21363,6 +21365,13 @@ var HL={state:"ready",score:0,streak:0,deck:[],cur:null,next:null,busy:false,pai
 function hlLater(fn,ms){var t=setTimeout(fn,ms);HL.timers.push(t);return t;}
 function hlClearTimers(){for(var i=0;i<HL.timers.length;i++)clearTimeout(HL.timers[i]);HL.timers=[];}
 function hlDraw(){if(!HL.deck.length)HL.deck=pkShuffled();return HL.deck.pop();}
+/* HIGH & LOW strength (Hashi, 2026-12-06) : the ace is the
+   WEAKEST card here and bigger numbers are stronger, K on top.
+   The shared deck stores the ace as r=14, so map 14 -> 1 and
+   keep 2..13 as-is : strength order A(1) < 2 < ... < Q(12) < K(13).
+   Poker / indian-poker keep their own A-strongest rules and do
+   NOT use this helper. */
+function hlStr(r){return r===14?1:r;}
 /* the trump face, drawn with the exact markup / classes of the
    indian-poker huge card (.ip-hugecard) so the deck is identical
    across the arcade — ipHugecardHTML itself lives inside the
@@ -21398,7 +21407,7 @@ function hlCardHTML(c){
       return '<span class="ip-pip'+(p[2]?" inv":"")+'" style="left:'+p[0]+'%;top:'+p[1]+'%">'+suit+'</span>';
     }).join("")+'</div>';
   }
-  return '<div class="ip-hugecard'+((c.s===1||c.s===2)?" red":"")+((c.r>=13)?" hot":"")+'">'
+  return '<div class="ip-hugecard'+((c.s===1||c.s===2)?" red":"")+((c.r===13)?" hot":"")+'">'
     +corner+mid+'</div>';
 }
 function hlFlipHTML(c,mode){
@@ -21419,7 +21428,7 @@ function hlHud(){
     else st.textContent="連勝 0";
     st.classList.toggle("hot",HL.streak>=5);
   }
-  var mk=$("hlScaleMark");if(mk&&HL.cur)mk.style.left=((HL.cur.r-2)/12*100)+"%";
+  var mk=$("hlScaleMark");if(mk&&HL.cur)mk.style.left=((hlStr(HL.cur.r)-1)/12*100)+"%";
 }
 function hlRenderCards(nextMode){
   var cur=$("hlCur"),nx=$("hlNext");
@@ -21463,7 +21472,7 @@ function hlGuess(high){
     if(HL.state!=="play")return;
     if(nx)nx.innerHTML=hlFlipHTML(HL.next,"done");
     var tie=HL.next.r===HL.cur.r;
-    var win=!tie&&(high?(HL.next.r>HL.cur.r):(HL.next.r<HL.cur.r));
+    var win=!tie&&(high?(hlStr(HL.next.r)>hlStr(HL.cur.r)):(hlStr(HL.next.r)<hlStr(HL.cur.r)));
     var msg=$("hlMsg");
     if(win){
       HL.streak++;
