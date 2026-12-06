@@ -3278,7 +3278,7 @@ img{-webkit-user-drag:none}
         <span class="mg-badge">🔢 2〜4人 ・ スマホを回して対戦</span>
         <span class="mg-tx">
         <h3>🔢 101カウントダウン</h3>
-        <p>101から順番にめくれ ― 最後の「1」をめくったら負け！</p></span>
+        <p>自分の番は最大5枚まで引ける ― 最後の「1」をめくったら負け！</p></span>
       </button>
       <button type="button" class="mg-entry" id="mgToFortune">
         <img loading="lazy" decoding="async" class="mg-bg" src="assets/mg_uranai.webp" alt="パラダイス占い ― 金に輝く水晶玉とタロットカード、星々" style="object-position:50% 42%">
@@ -4175,6 +4175,7 @@ img{-webkit-user-drag:none}
         <div class="rt-hud"><span id="c1HudLeft">残り 101枚</span><span id="c1HudDir">回転 ➡︎ 順まわり</span><span id="c1HudTurn">―</span></div>
         <div class="c1-players" id="c1Players"></div>
         <div class="c1-turnbar" id="c1TurnBar"><span class="c1-turnbar-lb">つぎにめくるのは</span><b class="c1-turnbar-num" id="c1NextNum">101</b><span class="c1-turnbar-turn" id="c1TurnName">プレイヤー1 の番</span></div>
+        <div class="c1-drawbar" id="c1DrawBar"><span class="c1-dots" id="c1Dots" aria-hidden="true"></span><span class="c1-drawtx" id="c1DrawTx">自分の番は最大5枚まで引ける</span></div>
         <div class="c1-single" id="c1Single">
           <div class="c1-progress" aria-hidden="true"><i id="c1ProgFill"></i></div>
           <button type="button" class="c1-bigcard" id="c1BigCard" aria-label="カードをめくる">
@@ -4196,6 +4197,10 @@ img{-webkit-user-drag:none}
             </span>
           </button>
           <div class="c1-pile" aria-hidden="true"><span id="c1PileTxt">残り 101枚</span><span class="c1-pile-dot">•</span><span>「1」をめくったら負け</span></div>
+        </div>
+        <div class="c1-choicebar" id="c1ChoiceBar" hidden>
+          <button type="button" class="btn gold c1-choice-more" id="c1MoreBtn">👆 もう1枚引く</button>
+          <button type="button" class="btn ghost c1-choice-stop" id="c1StopBtn">✋ やめる（次の人へ）</button>
         </div>
         <p class="c1-msg" id="c1Msg">カードをタップしてめくろう！</p>
         <div class="c1-fx" id="c1Fx" hidden>
@@ -21591,7 +21596,7 @@ window.mgStopAll=function(){
    so the card is the star of the stage. White paper margin, corner
    indices top-left / bottom-right, a printed inner frame, a gloss
    sheen, and the rest of the deck peeking out underneath */
-.c1-bigcard{position:relative;width:min(352px,calc(100vw - 44px));aspect-ratio:63/88;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:1100px;filter:drop-shadow(0 20px 18px rgba(0,0,0,.55))}
+.c1-bigcard{position:relative;width:min(320px,calc(100vw - 44px));aspect-ratio:63/88;border:none;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;perspective:1100px;filter:drop-shadow(0 20px 18px rgba(0,0,0,.55))}
 .c1-bigcard:before,.c1-bigcard:after{content:"";position:absolute;inset:0;border-radius:14px;background:linear-gradient(155deg,#402a6e,#22113f);border:2px solid rgba(255,243,176,.4);box-shadow:inset 0 0 0 5px rgba(255,255,255,.07),inset 0 0 0 7px rgba(0,0,0,.25)}
 .c1-bigcard:before{transform:rotate(-2.8deg) translate(-4px,3px)}
 .c1-bigcard:after{transform:rotate(2deg) translate(4px,2px)}
@@ -21621,6 +21626,20 @@ window.mgStopAll=function(){
 .c1-pile{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:#c9b6ea}
 .c1-pile #c1PileTxt{color:#ffe9a8;font-size:13px}
 .c1-pile-dot{opacity:.5}
+/* --- draw allowance (v165) : up to 5 cards per turn, stop anytime ---
+   The dot meter + "あと○枚引ける" line stay on the table for the
+   whole turn, so whose turn it is and how many cards they have
+   already drawn is readable at a glance. The choice bar appears
+   after every draw (while draws remain) : keep drawing or stop. */
+.c1-drawbar{display:flex;align-items:center;justify-content:center;gap:9px;padding:6px 12px 0}
+.c1-dots{display:flex;gap:5px}
+.c1-dots i{width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,217,122,.45)}
+.c1-dots i.used{background:linear-gradient(180deg,#ffe98a,#f5c542);border-color:#ffd23f;box-shadow:0 0 8px rgba(255,190,40,.65)}
+.c1-dots i.next{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.28)}
+.c1-drawtx{font-size:13px;font-weight:900;color:#ffe9a8;white-space:nowrap}
+.c1-choicebar{display:flex;gap:9px;padding:6px 12px 0}
+.c1-choicebar[hidden]{display:none}
+.c1-choicebar .btn{flex:1;min-height:52px;font-size:15px;padding:10px 8px}
 /* --- dread stages (v124) : the whole table darkens as "1" approaches ---
    Zone 0: 101-61 bright gold / Zone 1: 60-31 amber / Zone 2: 30-16 orange
    Zone 3: 15-6 red-dark / Zone 4: 5-2 critical heartbeat / Zone 5: the "1" */
@@ -21728,7 +21747,13 @@ window.mgStopAll=function(){
 /* ================================================================
    v123 — 101 COUNTDOWN （101カウントダウン)
    Pass-and-play on one phone, exactly chinchiro's shape : pick
-   2-4 players, then take turns. The cards 101..1 lie face-up ;
+   2-4 players, then take turns. On one player's turn they may
+   flip UP TO 5 cards, one at a time — after each flip they
+   choose to draw another or stop and pass (v165, Hashi's rule
+   correction : NOT one card each in rotation). Drawing the
+   5th card ends the turn automatically. The draw meter on the
+   table always shows how many they have drawn and how many
+   remain ("あと○枚引ける"). The cards 101..1 lie face-up ;
    the glowing card is the next one, and tapping it flips it
    (turned dark, so flipped / unflipped is unmistakable). After
    a flip, fate may strike : SKIP 10 / 20 / 30 flips that many
@@ -21750,7 +21775,7 @@ window.mgStopAll=function(){
 "use strict";
 function $(id){return document.getElementById(id);}
 var C1_COLS=["#ffd23f","#59c2ff","#ff5c9e","#3ddc84"];
-var C1={state:"setup",count:2,turn:0,dir:1,next:101,busy:false,loser:-1,timers:[],faceBack:false};
+var C1={state:"setup",count:2,turn:0,dir:1,next:101,busy:false,loser:-1,timers:[],faceBack:false,drawn:0,awaiting:false};
 function c1Later(fn,ms){var t=setTimeout(fn,ms);C1.timers.push(t);return t;}
 function c1ClearTimers(){for(var i=0;i<C1.timers.length;i++)clearTimeout(C1.timers[i]);C1.timers=[];}
 function c1Name(i){return "プレイヤー"+(i+1);}
@@ -21812,7 +21837,18 @@ function c1SyncCard(){
 function c1Render(){
   var left=$("c1HudLeft");if(left)left.textContent="残り "+c1Remaining()+"枚";
   var dir=$("c1HudDir");if(dir)dir.textContent=C1.dir>0?"回転 ➡ 順まわり":"回転 ⬅ 逆まわり";
-  var tn=$("c1HudTurn");if(tn)tn.textContent=(C1.state==="play")?(c1Name(C1.turn)+"の番"):"―";
+  var tn=$("c1HudTurn");if(tn)tn.textContent=(C1.state==="play")?(c1Name(C1.turn)+"の番（"+C1.drawn+"/5枚）"):"―";
+  var dots=$("c1Dots");
+  if(dots){var dh="";for(var d=0;d<5;d++)dh+='<i class="'+(d<C1.drawn?"used":(d===C1.drawn&&C1.state==="play"?"next":""))+'"></i>';dots.innerHTML=dh;}
+  var dtx=$("c1DrawTx");
+  if(dtx){
+    if(C1.state==="play")dtx.textContent=C1.drawn>0?("この番 "+C1.drawn+"枚引いた ・ あと"+(5-C1.drawn)+"枚引ける"):"あと5枚引ける";
+    else dtx.textContent="自分の番は最大5枚まで引ける";
+  }
+  var chb=$("c1ChoiceBar");
+  if(chb)chb.hidden=!(C1.state==="play"&&C1.awaiting&&!C1.busy);
+  var mb=$("c1MoreBtn");
+  if(mb)mb.textContent="👆 もう1枚引く（あと"+Math.max(0,5-C1.drawn)+"枚）";
   var num=$("c1NextNum");if(num)num.textContent=C1.next>=1?C1.next:"―";
   var tname=$("c1TurnName");
   if(tname){tname.textContent=c1Name(C1.turn)+" の番";tname.style.color=C1_COLS[C1.turn];}
@@ -21885,7 +21921,7 @@ function c1SetupOv(){
   c1Ov('<img class="kv-img" src="assets/mg_count101.webp" alt="101カウントダウン ― 金の数字カードから赤い1のカードへ" style="object-position:50% 30%">'
     +'<p class="rt-ov-ttl">101カウントダウン</p>'
     +'<div class="c1-flow"><span class="fc">101</span><span class="fa">→</span><span class="fc">100</span><span class="fa">→</span><span class="fc">99</span><span class="fa">→</span><span class="fa">…</span><span class="fa">→</span><span class="fc last">1 💀</span></div>'
-    +'<div class="c1-rules"><span class="c1-rule">順番に <b>1枚ずつ</b> めくる</span><span class="c1-rule">⚡ スキップ <b>10・20・30</b></span><span class="c1-rule rev">🔄 リバース <b>逆まわり</b></span><span class="c1-rule warn">💀「1」をめくったら <b>負け</b></span></div>'
+    +'<div class="c1-rules"><span class="c1-rule">自分の番は <b>最大5枚</b> ・ 途中でやめてOK</span><span class="c1-rule">⚡ スキップ <b>10・20・30</b></span><span class="c1-rule rev">🔄 リバース <b>逆まわり</b></span><span class="c1-rule warn">💀「1」をめくったら <b>負け</b></span></div>'
     +'<p class="rt-ov-tx" style="margin-top:2px">人数</p><div class="cn-choices">'+cnt+'</div>'
     +'<button type="button" class="btn gold rt-start" id="c1StartBtn">▶ ゲームスタート</button>');
   c1Msg("人数を選んでスタート！");
@@ -21893,7 +21929,7 @@ function c1SetupOv(){
 }
 function c1StartGame(){
   c1ClearTimers();c1HideFx();c1HideBatsu();c1OvHide();
-  C1.turn=0;C1.dir=1;C1.next=101;C1.busy=false;C1.loser=-1;
+  C1.turn=0;C1.dir=1;C1.next=101;C1.busy=false;C1.loser=-1;C1.drawn=0;C1.awaiting=false;
   C1.state="play";
   c1ResetCardFace();
   var cf=$("c1Confetti");if(cf)cf.innerHTML="";
@@ -21931,22 +21967,51 @@ function c1VisualFlip(fast,cb){
   },Math.round(dur/2));
   c1Later(function(){cb(fell);},dur+30);
 }
-function c1NextTurn(){
+/* end the current player's turn and pass to the next player.
+   The flipped card stays face-up on the table — only the turn
+   indicator changes ; no handover screen ever covers the card */
+function c1EndTurn(){
+  C1.awaiting=false;
+  C1.drawn=0;
   C1.turn=((C1.turn+C1.dir)%C1.count+C1.count)%C1.count;
   C1.busy=false;
   c1Render();c1ZoneMsg();
-  /* the flipped card stays face-up on the table — only the turn
-     indicator changes ; no handover screen ever covers the card */
   c1RolePop();
+}
+/* after one voluntary draw (and any fate it triggered) has fully
+   resolved : while draws remain, the SAME player chooses — draw
+   another card or stop and pass the turn. At 5 draws the turn
+   ends automatically. SKIP chains are bonus flips and never
+   count toward the 5. */
+function c1ShowChoice(){
+  C1.busy=false;C1.awaiting=true;
+  c1Render();
+  c1Msg("あと"+(5-C1.drawn)+"枚引ける ― もう1枚引く？ それとも やめる？");
+  /* on short screens the choice bar can sit under the bottom
+     nav : pull it into view so both buttons stay tappable */
+  var cb=$("c1ChoiceBar");
+  if(cb&&cb.scrollIntoView){try{cb.scrollIntoView({block:"nearest",behavior:"smooth"});}catch(e){}}
+}
+function c1AfterDraw(){
+  if(C1.state!=="play")return;
+  if(C1.drawn>=5){
+    C1.awaiting=false;C1.busy=true;c1Render();
+    c1Msg("5枚引いた！ "+c1Name(C1.turn)+" の番はおわり ― 交代！");
+    c1Bang("5枚！ 交代","");
+    c1Later(function(){c1EndTurn();},850);
+  }else{
+    c1ShowChoice();
+  }
 }
 function c1DoTurn(){
   if(C1.state!=="play"||C1.busy)return;
   var ov=$("c1Overlay");if(ov&&!ov.hidden)return;
   var fx=$("c1Fx");if(fx&&!fx.hidden)return;
-  C1.busy=true;c1Render();
+  C1.busy=true;C1.awaiting=false;c1Render();
   c1VisualFlip(false,function(fell){
     if(C1.state!=="play")return;
     if(fell){c1Later(c1GameOver,650);return;}
+    C1.drawn++;c1Render();
     var before=C1.next+1;
     if(before>15&&(C1.next===15||C1.next===10||C1.next===5))c1Bang("⚠ あと"+C1.next+"枚…！","");
     var r=Math.random();
@@ -21969,7 +22034,7 @@ function c1DoTurn(){
       var done=0;
       var step=function(){
         if(C1.state!=="play")return;
-        if(done>=skipN||C1.next<=1){c1NextTurn();return;}
+        if(done>=skipN||C1.next<=1){c1AfterDraw();return;}
         done++;
         c1VisualFlip(true,function(f){
           if(C1.state!=="play")return;
@@ -21985,31 +22050,31 @@ function c1DoTurn(){
       c1Later(function(){c1HideFx();step();},1150);
     }else if(r<0.09){
       /* a skip was rolled but only the "1" is left : no skip can
-         fire — the turn simply passes, and whoever flips next
-         flips the "1" with a normal single flip */
-      c1Later(function(){c1NextTurn();},260);
+         fire — play returns to the draw / stop choice, and the
+         "1" can still only fall to a normal single flip */
+      c1Later(function(){c1AfterDraw();},260);
     }else if(r<0.16){
       /* REVERSE : announce BIG with a spinning direction arrow */
       C1.dir*=-1;
       var nxt=c1Name(((C1.turn+C1.dir)%C1.count+C1.count)%C1.count);
       var arrow=C1.dir>0?"➡":"⬅";
       var dirWord=C1.dir>0?"順まわり":"逆まわり";
-      c1ShowFx("rev","リバース！","🔄 順番が逆になった！","回転は <b>"+arrow+" "+dirWord+"</b> に変更 ― つぎは <b>"+nxt+"</b> から",arrow);
+      c1ShowFx("rev","リバース！","🔄 順番が逆になった！","回転は <b>"+arrow+" "+dirWord+"</b> に変更 ― この番のあとは <b>"+nxt+"</b> の番",arrow);
       var da=$("c1DirArrow");
       if(da){da.textContent=arrow;da.classList.remove("go");void da.offsetWidth;da.classList.add("go");}
       try{if(navigator.vibrate)navigator.vibrate([60,40,60]);}catch(e){}
       c1Render();
-      c1Msg("🔄 リバース！ 回転が逆になった ― つぎは "+nxt+" から");
-      c1Later(function(){c1HideFx();c1NextTurn();},1500);
+      c1Msg("🔄 リバース！ 回転が逆になった ― この番のあとは "+nxt+" の番");
+      c1Later(function(){c1HideFx();c1AfterDraw();},1500);
     }else{
-      c1Later(function(){c1NextTurn();},260);
+      c1Later(function(){c1AfterDraw();},260);
     }
   });
 }
 function c1GameOver(){
   if(C1.state!=="play")return;
   c1HideFx();
-  C1.state="over";C1.busy=false;
+  C1.state="over";C1.busy=false;C1.awaiting=false;
   C1.loser=C1.turn;
   var fl=$("c1Flash");if(fl)mgFlash(fl,false);
   var st=$("c1Stage");if(st)st.classList.add("danger");
@@ -22038,7 +22103,7 @@ function c1GameOver(){
 window.__c1Stop=function(){c1ClearTimers();c1HideFx();c1HideBatsu();};
 window.__c1Reset=function(){
   c1ClearTimers();c1HideFx();
-  C1.state="setup";C1.busy=false;C1.turn=0;C1.dir=1;C1.next=101;C1.loser=-1;
+  C1.state="setup";C1.busy=false;C1.turn=0;C1.dir=1;C1.next=101;C1.loser=-1;C1.drawn=0;C1.awaiting=false;
   c1ResetCardFace();
   var cf=$("c1Confetti");if(cf)cf.innerHTML="";
   var st=$("c1Stage");if(st)st.classList.remove("danger");
@@ -22046,7 +22111,7 @@ window.__c1Reset=function(){
 };
 /* read-only state snapshot (play-testing / debugging) */
 window.__c1State=function(){
-  return {state:C1.state,count:C1.count,turn:C1.turn,dir:C1.dir,next:C1.next,busy:C1.busy,loser:C1.loser,remaining:c1Remaining(),zone:c1ZoneOf(Math.max(1,C1.next))};
+  return {state:C1.state,count:C1.count,turn:C1.turn,dir:C1.dir,next:C1.next,busy:C1.busy,loser:C1.loser,drawn:C1.drawn,canDraw:Math.max(0,5-C1.drawn),awaiting:C1.awaiting,remaining:c1Remaining(),zone:c1ZoneOf(Math.max(1,C1.next))};
 };
 window.__c1Flip=c1DoTurn;
 /* test hooks : jump the deck / force the next fate (play-testing only) */
@@ -22065,6 +22130,8 @@ window.__c1TestFx=function(kind,n){
         var cnt=el.getAttribute("data-c1-count");
         if(cnt){C1.count=+cnt;c1SetupOv();return;}
       }
+      if(el.id==="c1MoreBtn"){c1DoTurn();return;}
+      if(el.id==="c1StopBtn"){if(C1.state==="play"&&C1.awaiting&&!C1.busy)c1EndTurn();return;}
       if(el.id==="c1BigCard"){c1DoTurn();return;}
       if(el.id==="c1StartBtn"){c1OvHide();c1StartGame();return;}
       if(el.id==="c1AgainBtn"){c1OvHide();c1StartGame();return;}
