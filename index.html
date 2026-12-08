@@ -1651,6 +1651,40 @@ footer{color:#8d76b8}
 .pk-handlist{display:grid;grid-template-columns:1fr 1fr;gap:4px 14px;margin-top:6px}
 .pk-handlist span{font-size:12px;font-weight:700;color:var(--ink2)}
 .pk-handlist b{color:var(--ink)}
+/* ---------- v169 — poker fits ONE screen (Hashi : スクロールしないと
+   ゲームできないのはダメ). The key visual is dropped from the play
+   view (the hub card already carries it) and the table is tightened
+   — smaller cards, thinner lines, shorter buttons — so CPU cards /
+   board / pot / your cards / chips / action buttons all sit in the
+   first screen (目安 390x670). The hand list below the table stays
+   as reference reading, like every other game's notes. */
+#mgPoker .kv-banner{display:none}
+#mgPoker>section{margin-top:2px!important}
+#mgPoker .sec-head{margin-bottom:4px}
+#mgPoker .pk-stage{margin-top:6px;padding:9px 10px 10px}
+#pkStageWrap .pcard2{width:44px;height:62px;border-radius:8px}
+#pkStageWrap .pcard2 .pr{font-size:18px}
+#pkStageWrap .pcard2 .ps{font-size:16px}
+#pkStageWrap .pcard2.big{width:56px;height:78px}
+#pkStageWrap .pcard2.big .pr{font-size:23px}
+#pkStageWrap .pcard2.big .ps{font-size:21px}
+#pkStageWrap .pk-board .pcard2{width:42px;height:59px}
+#pkStageWrap .pk-board .pcard2 .pr{font-size:16px}
+#pkStageWrap .pk-board .pcard2 .ps{font-size:14px}
+#pkStageWrap .pk-cards{min-height:62px;margin:4px 0 0}
+#pkStageWrap .pk-cards.big{min-height:78px}
+#pkStageWrap .pk-board{margin:6px 0 2px}
+#pkStageWrap .pk-pot{font-size:13.5px}
+#pkStageWrap .pk-pot b{font-size:18px}
+#pkStageWrap .pk-msg{font-size:12.5px;min-height:17px;margin-top:1px}
+#pkStageWrap .pk-betline{font-size:11px;min-height:13px}
+#pkStageWrap .pk-stack{font-size:11.5px;padding:2px 9px}
+#pkStageWrap .pk-actions{margin-top:7px;gap:8px}
+#pkStageWrap .pk-actions .btn{min-height:47px;font-size:14.5px;padding:8px 4px}
+#pkStageWrap .pk-raise{margin-top:7px;gap:7px}
+#pkStageWrap .pk-raise .btn{min-height:42px;font-size:13px}
+#pkStageWrap .pk-stamp{font-size:23px;margin:6px auto 0;padding:0 14px 2px;border-width:3px}
+#pkStageWrap .pk-buyin{min-height:50px;margin-top:9px;font-size:15.5px}
 /* ---------- slot : a real PACHISLOT cabinet ----------
    Crown emblem + chase lamps, a big LCD show screen on top,
    the 3x3 drum window with data displays and a lever, three
@@ -2746,6 +2780,21 @@ img{-webkit-user-drag:none}
 #soFly{position:absolute;inset:0;z-index:80;pointer-events:none;overflow:hidden}
 #soFly .so-card{cursor:default}
 @media (max-width:380px){.so-card .rk{font-size:17px}.so-card .mk{font-size:15px}.so-card .ctr{font-size:25px}.so-card .ctm{font-size:21px}}
+/* ---------- v174 : suika — wider field (Hashi : ゲーム画面は
+   出来る限り広く). The 420x640 world is fixed, so the field is
+   enlarged by taking room back from the chrome around it : the
+   section pulls 10px wider on each side (nearly edge-to-edge),
+   the title row and stage margin tighten, the in-stage HUD
+   slims, and the evolution strip under the stage gives up
+   about a third of its height. Score / NEXT / BEST stay. */
+#mgSuika>section{margin-left:-10px;margin-right:-10px}
+#mgSuika .sec-head{margin-top:2px;margin-bottom:6px}
+#mgSuika .sk-stage{margin-top:6px}
+#skStage .rt-hud{padding-top:5px;padding-bottom:5px}
+.sk-evo{margin-top:8px;padding:6px 6px}
+.sk-evo .ev{gap:2px}
+.sk-evo .ev span{font-size:8px}
+.sk-evo .arr{padding-bottom:10px}
 /* ---------- v40 : hero name clip fix + pachislot reel rebuild ----------
    HERO NAME : on a real 390px phone the vertical heroine name was
    sliced on the right of every glyph (it reproduced in the 390px
@@ -3097,7 +3146,7 @@ img{-webkit-user-drag:none}
         <p>金ゾーンでシャッター！</p></span>
       </button>
       <button type="button" class="mg-entry" id="mgToOnline">
-        <img loading="lazy" decoding="async" class="mg-bg" src="assets/mg_battle.webp" alt="オンライン対戦 ― スタジオで対峙する2人" style="object-position:50% 62%">
+        <img loading="lazy" decoding="async" class="mg-bg" src="assets/kv_online.webp" alt="オンライン対戦 ― ネットワーク越しにつながる2人のバトラーと地球のホログラム" style="object-position:50% 30%">
         <span class="mg-shade"></span>
         <span class="mg-badge">🌐 ランク戦 ・ RPが上下</span>
         <span class="mg-tx">
@@ -3198,7 +3247,7 @@ img{-webkit-user-drag:none}
         <span class="mg-badge">✨ スコア÷10パラコイン（最大500）</span>
         <span class="mg-tx">
         <h3>🍹 キラキラドリンク</h3>
-        <p>マッチ3 ― 90秒で3つ揃えて連鎖＆FEVER！</p></span>
+        <p>マッチ3バトル ― 消して攻撃、敵を倒して進め！</p></span>
       </button>
       <button type="button" class="mg-entry" id="mgToCandy">
         <img loading="lazy" decoding="async" class="mg-bg" src="assets/mg_candy.webp" alt="パラダイスキャンディ ― ピンクの盤面に並ぶカラフルなキャンディとカラーボム" style="object-position:50% 50%">
@@ -3338,7 +3387,7 @@ img{-webkit-user-drag:none}
       <div id="obTop">
         <button type="button" class="mg-back" id="obBack">‹ ゲーセン一覧へ</button>
         <div class="sec-head"><h2>🌐 オンライン対戦</h2><p>ランク戦 ・ 他プレイヤーのデッキと対戦</p></div>
-        <img loading="lazy" decoding="async" class="kv-banner" src="assets/kv_versus.webp" alt="オンライン対戦 ― ステージで対峙する2人" style="object-position:50% 42%">
+        <img loading="lazy" decoding="async" class="kv-banner" src="assets/kv_online.webp" alt="オンライン対戦 ― ネットワーク越しにつながる2人のバトラーと地球のホログラム" style="object-position:50% 30%">
         <div id="obHome"></div>
       </div>
       <div id="obStageWrap"></div>
@@ -3376,14 +3425,18 @@ img{-webkit-user-drag:none}
       <div class="sl-stage" id="slStage">
         <div class="mg-flash" id="slFlash"></div>
         <div class="mg-confetti" id="slConfetti"></div>
-        <!-- the cabinet frame itself (photographed slim frame,
-             cut out of its backdrop) — everything else on the
-             machine is an overlay fitted to its windows -->
-        <img loading="lazy" decoding="async" class="sl-cab" src="assets/sl_cabinet.webp" alt="" width="760" height="1151">
-        <!-- cabinet crown : title emblem sign over the frame top -->
-        <div class="sl-emblem">
-          <img loading="lazy" decoding="async" src="assets/sl_emblem.webp" alt="NAKAPARA SLOT ― スロット筐体の紋章" width="1000" height="286">
-        </div>
+        <!-- v171 — the LCD is now its own wide panel ABOVE the
+             cabinet (Hashi : 液晶もっとデカく). It used to live
+             inside the cabinet photo's upper window (83.66% x
+             38.68% of the frame); as a standalone panel it spans
+             the full stage width and a taller share of the
+             machine. The cabinet photo moves below, clipped to
+             its lower half (reel window down) inside
+             .sl-cabclip / .sl-cabbox — every overlay inside keeps
+             its % geometry of the FULL frame, so nothing about
+             the reels / stops / deck had to be re-tuned, and the
+             whole machine still fits one screen. -->
+        <div class="sl-lcdwrap">
         <!-- LCD : the show screen. Scenes breathe every game
              (foreshadow), heat up on a chance / reach (build),
              erupt for the climax (cut-in / PUSH / stacking
@@ -3400,6 +3453,14 @@ img{-webkit-user-drag:none}
           <button type="button" class="sl-push" id="slPush" hidden><img loading="lazy" decoding="async" src="assets/sl_push.webp" alt="PUSHボタン"></button>
           <div class="sl-reach" id="slReach" style="display:none">テンパイ！</div>
         </div>
+        </div>
+        <!-- cabinet crown : title emblem sign over the panel top -->
+        <div class="sl-emblem">
+          <img loading="lazy" decoding="async" src="assets/sl_emblem.webp" alt="NAKAPARA SLOT ― スロット筐体の紋章" width="1000" height="286">
+        </div>
+        <div class="sl-cabclip">
+        <div class="sl-cabbox">
+        <img loading="lazy" decoding="async" class="sl-cab" src="assets/sl_cabinet.webp" alt="" width="760" height="1151">
         <!-- the drums, fitted into the frame's reel window -->
         <div class="sl-reelbox">
           <div class="sl-reels">
@@ -3414,9 +3475,9 @@ img{-webkit-user-drag:none}
         <button type="button" class="sl-lever" id="slLever" aria-label="レバーを引いて回す"><img loading="lazy" decoding="async" src="assets/sl_lever.webp" alt="" width="190" height="620"></button>
         <!-- stop buttons : any order, player's own timing -->
         <div class="sl-stops">
-          <button type="button" class="sl-stop" id="slStop0" data-stop="0" aria-label="左リールを止める"></button>
-          <button type="button" class="sl-stop" id="slStop1" data-stop="1" aria-label="中リールを止める"></button>
-          <button type="button" class="sl-stop" id="slStop2" data-stop="2" aria-label="右リールを止める"></button>
+          <button type="button" class="sl-stop" id="slStop0" data-stop="0" aria-label="左リールを止める"><img class="sl-stop-img" src="assets/sl_stop_btn.webp" alt="" draggable="false"></button>
+          <button type="button" class="sl-stop" id="slStop1" data-stop="1" aria-label="中リールを止める"><img class="sl-stop-img" src="assets/sl_stop_btn.webp" alt="" draggable="false"></button>
+          <button type="button" class="sl-stop" id="slStop2" data-stop="2" aria-label="右リールを止める"><img class="sl-stop-img" src="assets/sl_stop_btn.webp" alt="" draggable="false"></button>
         </div>
         <!-- data unit : the small LED readouts on the deck,
              right of the stop buttons, like a real machine -->
@@ -3436,6 +3497,8 @@ img{-webkit-user-drag:none}
           </div>
           <button type="button" class="sl-spin" id="slSpinBtn">スタート</button>
           <div class="sl-pushdock" aria-hidden="true"><img loading="lazy" decoding="async" src="assets/sl_push.webp" alt=""></div>
+        </div>
+        </div>
         </div>
       </div>
       <img loading="lazy" decoding="async" class="mg-bang" id="slBang" src="assets/bang_jackpot.webp" alt="大当たり！">
@@ -3508,7 +3571,7 @@ img{-webkit-user-drag:none}
           <div class="rt-ov-in">
             <img loading="lazy" decoding="async" class="kv-img" src="assets/kv_sky.webp" alt="スカイシューティング ― 音符ショットでドローンを迎撃する主人公" style="object-position:50% 42%">
             <p class="rt-ov-ttl">スカイシューティング</p>
-            <p class="rt-ov-tx">音符ショットでドローンを撃ち落とせ！<br>ソロは1人で出撃 ― 🌐 2P協力では相方と手をつないで合体できる</p>
+            <p class="rt-ov-tx">音符ショットでドローンを撃ち落とせ！<br>敵を落とし切ると巨大ボス出現 ― 倒せばステージクリアで次の空へ<br>ソロは1人で出撃 ― 🌐 2P協力では相方と手をつないで合体できる</p>
             <p class="rt-charlab">― 主人公を選ぶ ―</p>
             <div class="rt-chars" data-charsel></div>
             <button type="button" class="btn gold rt-start" id="tbStartBtn">▶ スタート</button>
@@ -3541,7 +3604,7 @@ img{-webkit-user-drag:none}
           <div class="rt-ov-in">
             <img loading="lazy" decoding="async" class="kv-img" src="assets/mg_fantasy.webp" alt="ファンタジースカイ ― 翼でパステルの空を飛ぶアイドルとドーム基地、気球ショップ" style="object-position:50% 42%">
             <p class="rt-ov-ttl">ファンタジースカイ</p>
-            <p class="rt-ov-tx">翼で空を左右自由に飛び回り、レーダーを頼りに基地を全部壊そう！<br>敵を倒してコインを集め、気球ショップでパワーアップ ― 基地を全滅させるとボスが現れる！</p>
+            <p class="rt-ov-tx">翼で空を左右自由に飛び回り、レーダーを頼りに基地を全部壊そう！<br>ショットは一番近い敵へ自動で狙う（オート照準）から、上下の敵も狙える！<br>敵を倒してコインを集め、気球ショップでパワーアップ ― 基地を全滅させるとボスが現れる！</p>
             <p class="rt-charlab">― 主人公を選ぶ ―</p>
             <div class="rt-chars" data-charsel></div>
             <button type="button" class="btn gold rt-start" id="fzStartBtn">▶ スタート</button>
@@ -3813,9 +3876,28 @@ img{-webkit-user-drag:none}
   <div id="mgMatch3" style="display:none">
     <section style="margin-top:0">
       <button type="button" class="mg-back" id="m3Back">‹ ゲーセン一覧へ</button>
-      <div class="sec-head"><h2>🍹 キラキラドリンク</h2><p>マッチ3 ・ 90秒スコアアタック</p></div>
+      <div class="sec-head"><h2>🍹 キラキラドリンク</h2><p>マッチ3 ・ パズドラ式バトル</p></div>
       <div class="m3-stage" id="m3Stage">
-        <div class="rt-hud"><span id="m3HudScore">SCORE 0</span><span id="m3HudFever">FEVERゲージ</span><span id="m3HudTime">⏱ 90</span></div>
+        <div class="rt-hud"><span id="m3HudScore">SCORE 0</span><span id="m3HudFever">FEVERゲージ</span><span id="m3HudTime">WAVE 1</span></div>
+        <div class="m3-battle">
+          <div class="m3-enemy">
+            <div class="m3-enemy-spr" id="m3EnemySpr"><img id="m3EnemyImg" src="assets/en_papa.webp" alt="敵：パパラッチ"></div>
+            <div class="m3-enemy-info">
+              <div class="m3-enemy-hd"><b id="m3EnemyName">パパラッチ</b><span id="m3WaveTx">WAVE 1</span></div>
+              <div class="m3-hpbar enemy"><i id="m3EnemyHpFill"></i><b id="m3EnemyHpTx">500 / 500</b></div>
+              <div class="m3-atkline" id="m3AtkTx">次の攻撃まで 6.5秒</div>
+            </div>
+          </div>
+          <div class="m3-party">
+            <div class="m3-party-imgs" id="m3PartyImgs">
+              <img src="assets/sd_momona.webp" alt="桃川ももな"><img src="assets/sd_akari.webp" alt="藤川あかり"><img src="assets/sd_kaede.webp" alt="七川楓"><img src="assets/sd_nana.webp" alt="松岡奈々"><img src="assets/sd_misa.webp" alt="愛桜みさ">
+            </div>
+            <div class="m3-party-info">
+              <div class="m3-party-lbl">PARTY HP</div>
+              <div class="m3-hpbar party"><i id="m3PartyHpFill"></i><b id="m3PartyHpTx">1200 / 1200</b></div>
+            </div>
+          </div>
+        </div>
         <div class="m3-feverbar"><i id="m3FeverFill"></i><b id="m3FeverTx"></b></div>
         <canvas id="m3Canvas" width="400" height="400"></canvas>
         <div class="mg-confetti" id="m3Confetti"></div>
@@ -3824,7 +3906,7 @@ img{-webkit-user-drag:none}
           <div class="rt-ov-in">
             <img loading="lazy" decoding="async" class="kv-img" src="assets/mg_match3.webp" alt="キラキラドリンク ― 宝石のように光るドリンクパネル" style="object-position:50% 50%">
             <p class="rt-ov-ttl">キラキラドリンク</p>
-            <p class="rt-ov-tx" id="m3OvTx">同じドリンクを3つそろえて消そう！</p>
+            <p class="rt-ov-tx" id="m3OvTx">ドリンクを消してパーティが攻撃！<br>敵の反撃でHPが尽きる前に、どこまで進める？</p>
             <div id="m3Ue" hidden></div>
             <button type="button" class="btn gold rt-start" id="m3StartBtn">▶ スタート</button>
           </div>
@@ -3848,7 +3930,7 @@ img{-webkit-user-drag:none}
             <img loading="lazy" decoding="async" class="kv-img" src="assets/mg_candy.webp" alt="パラダイスキャンディ ― ピンクの盤面に並ぶカラフルなキャンディ" style="object-position:50% 50%">
             <p class="rt-ov-ttl">パラダイスキャンディ</p>
             <p class="rt-ov-tx" id="cdOvTx">ステージを選んでスタート！</p>
-            <div class="cd-stages" id="cdStages"></div>
+            <div class="cd-map" id="cdStages"><svg class="cd-map-svg" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><polyline id="cdMapPath" points=""/></svg></div>
             <div id="cdUe" hidden></div>
             <button type="button" class="btn gold rt-start" id="cdStartBtn">▶ スタート</button>
           </div>
@@ -3862,6 +3944,14 @@ img{-webkit-user-drag:none}
             <button type="button" class="btn gold rt-start" id="cdNextBtn">▶ 次のステージへ</button>
             <button type="button" class="btn ghost rt-start" id="cdRetryBtn">↻ もう一度</button>
             <button type="button" class="btn ghost rt-start" id="cdSelectBtn">ステージ選択へ</button>
+          </div>
+        </div>
+        <div class="sk-overlay" id="cdIntro" style="display:none">
+          <div class="rt-ov-in">
+            <p class="rt-ov-ttl cd-intro-ttl" id="cdIntroTtl">✨ NEW！</p>
+            <div class="cd-intro-demo" id="cdIntroDemo"></div>
+            <p class="rt-ov-tx" id="cdIntroTx"></p>
+            <button type="button" class="btn gold rt-start" id="cdIntroBtn">わかった！</button>
           </div>
         </div>
       </div>
@@ -3890,7 +3980,7 @@ img{-webkit-user-drag:none}
             <button type="button" class="btn gold rt-start" id="rnStartBtn">▶ スタート</button>
           </div>
         </div>
-        <button type="button" class="rt-exit" data-exit="rnBack" aria-label="やめる">✕</button>
+        <button type="button" class="rt-exit" data-exit="rnBack" aria-label="やめる">✕ 終了</button>
         <div class="vpad">
           <div class="vp-dpad">
             <span class="vp-sp"></span><span class="vp-sp"></span><span class="vp-sp"></span>
@@ -4065,7 +4155,7 @@ img{-webkit-user-drag:none}
             <button type="button" class="btn gold rt-start" id="dgStartBtn">▶ スタート</button>
           </div>
         </div>
-        <button type="button" class="rt-exit" data-exit="dgBack" aria-label="やめる">✕</button>
+        <button type="button" class="rt-exit" data-exit="dgBack" aria-label="やめる">✕ 終了</button>
         <div class="vpad">
           <div class="vp-dpad">
             <span class="vp-sp"></span><button type="button" class="vp-btn vp-dir" id="dgUp" data-vp="u" aria-label="上へ">▲</button><span class="vp-sp"></span>
@@ -4108,7 +4198,7 @@ img{-webkit-user-drag:none}
             <button type="button" class="btn gold rt-start" id="pmStartBtn">▶ スタート</button>
           </div>
         </div>
-        <button type="button" class="rt-exit" data-exit="pmBack" aria-label="やめる">✕</button>
+        <button type="button" class="rt-exit" data-exit="pmBack" aria-label="やめる">✕ 終了</button>
         <div class="vpad">
           <div class="vp-dpad">
             <span class="vp-sp"></span><button type="button" class="vp-btn vp-dir" id="pmUp" data-vp="u" aria-label="上へ">▲</button><span class="vp-sp"></span>
@@ -6636,12 +6726,24 @@ var OnlineAPI={
   init:function(){
     if(this._initDone)return; this._initDone=true;
     var self=this;
+    var sdkTries=0;
+    var boot=function(){
     try{
-      if(typeof firebase==="undefined"||!firebase.initializeApp){this._status="offline";return;}
+      if(typeof firebase==="undefined"||!firebase.initializeApp){
+        /* v169 fix — the SDK arrives via deferred CDN scripts, so on
+           a slow connection it may not exist yet when this deferred
+           init fires. The old code latched _status="offline" at that
+           moment and NEVER retried, which is exactly the ranking
+           screen's 「接続できません」on healthy-but-slow networks.
+           Wait for the SDK (up to ~20s) instead of giving up. */
+        if(sdkTries++<40){self._status="connecting";setTimeout(boot,500);}
+        else self._status="offline";
+        return;
+      }
       var app=null;
       try{app=firebase.app();}catch(e1){}
-      if(!app){try{app=firebase.initializeApp(this._cfg);}catch(e2){this._status="offline";return;}}
-      this._db=firebase.firestore();
+      if(!app){try{app=firebase.initializeApp(self._cfg);}catch(e2){self._status="offline";return;}}
+      self._db=firebase.firestore();
       firebase.auth().onAuthStateChanged(function(user){
         if(!user)return;
         self._uid=user.uid; self._status="online";
@@ -6661,9 +6763,37 @@ var OnlineAPI={
         }).catch(function(){self._saveNow();});
         self._fetchPlayers(function(list){if(list&&list.length)self._refreshHomeIfIdle();});
       });
-      var authP=firebase.auth().signInAnonymously();
-      if(authP&&authP.catch)authP.catch(function(){self._status="offline";});
-    }catch(e){this._status="offline";}
+      var signTries=0;
+      var sign=function(){
+        try{
+          var authP=firebase.auth().signInAnonymously();
+          if(authP&&authP.catch)authP.catch(function(){
+            /* v169 : a transient auth failure used to latch
+               "offline" for the whole session — retry a few times */
+            if(signTries++<3)setTimeout(sign,1600);
+            else self._status="offline";
+          });
+        }catch(e3){
+          if(signTries++<3)setTimeout(sign,1600);
+          else self._status="offline";
+        }
+      };
+      sign();
+    }catch(e){
+      if(sdkTries++<6)setTimeout(boot,800);
+      else self._status="offline";
+    }
+    };
+    boot();
+  },
+  /* v169 : revive a connection attempt that gave up earlier (SDK
+     race / transient auth failure) when a screen that needs the
+     network opens and finds "offline" although the SDK is in
+     fact available by now */
+  revive:function(){
+    if(this._status!=="offline")return;
+    if(typeof firebase==="undefined"||!firebase.initializeApp)return;
+    this._initDone=false;this._status="connecting";this.init();
   },
   /* matchmaking: nearest-RP real player, else CPU — never blocks */
   searchOpponent:function(done){
@@ -9669,13 +9799,35 @@ function rtWarpTop(e){
   e.x=side?446:8;e.y=158;e.vy=0;e.vx=side?-sp:sp;
   e.plat=null;e.ground=false;e.warpFx=26;
 }
-function rtBonk(plat){
+function rtBonk(plat,bx){
   /* the floor answers the head-bonk : it flexes upward with a spring
      bulge at the hit point and settles back (drawn in rtDraw) */
   plat.bounceT=16;
-  plat.bounceX=RT.p?RT.p.x+RT.p.w/2:plat.x+plat.w/2;
+  plat.bounceX=(typeof bx==="number")?bx:(RT.p?RT.p.x+RT.p.w/2:plat.x+plat.w/2);
+  /* v170 — the launch (Hashi : 下から突き上げた時、敵は勢いで少し
+     飛ばなかったかな？バウンドの位置で). The old bonk flipped every
+     enemy on the floor in place, with no hop and no sense of WHERE
+     the hit landed. Now the shock travels through the floorboards
+     from the hit point : an enemy standing close is LAUNCHED —
+     ballistic up to ~55px, tumbling over — and lands on its back
+     (the kickable flipped state); one near the edge of the reach
+     only hops a few px and keeps its feet; beyond the reach
+     (~100px) the bump never arrives and it walks on, untouched. */
+  var R=100;
   RT.enemies.forEach(function(e){
-    if(e.state==="walk"&&e.plat===plat){e.state="flipped";e.flipT=(e.flipDur||280);e.fdir=e.vx<0?-1:1;e.vx=0;e.kickGrace=30;}
+    if(e.state!=="walk"||e.plat!==plat||!e.ground)return;
+    var ecx=e.x+e.w/2,d=Math.abs(ecx-plat.bounceX);
+    if(d>=R)return;
+    var pw=1-d/R;
+    e.bvx=e.vx;e.bdir=e.vx<0?-1:1;
+    e.state="bounced";
+    e.vy=-(2.6+4.6*pw);
+    e.vx=0;e.ground=false;e.plat=null;
+    e.flipLand=pw>=0.42;
+    e.spin=0;
+    /* tumble away from the hit point, exactly one half-turn by
+       touchdown : spin speed from the ballistic air time */
+    e.spinV=e.flipLand?(Math.PI/(2*Math.abs(e.vy)/0.45))*(ecx>=plat.bounceX?1:-1):0;
   });
 }
 function rtKillPlayer(){
@@ -9802,7 +9954,7 @@ function rtUpdate(){
     for(var i=1;i<RT_PLATS.length;i++){
       var pl=RT_PLATS[i],bottom=pl.y+10;
       if(prevY>=bottom&&p.y<bottom&&p.x+p.w>pl.x+3&&p.x<pl.x+pl.w-3){
-        p.y=bottom;p.vy=0;rtBonk(pl);break;
+        p.y=bottom;p.vy=0;rtBonk(pl,p.x+p.w/2);break;
       }
     }
   }
@@ -9826,10 +9978,7 @@ function rtUpdate(){
       for(var qi=1;qi<RT_PLATS.length;qi++){
         var qpl=RT_PLATS[qi],qbot=qpl.y+10;
         if(qPrevY>=qbot&&pq.y<qbot&&pq.x+pq.w>qpl.x+3&&pq.x<qpl.x+qpl.w-3){
-          pq.y=qbot;pq.vy=0;qpl.bounceT=16;qpl.bounceX=pq.x+pq.w/2;
-          RT.enemies.forEach(function(e){
-            if(e.state==="walk"&&e.plat===qpl){e.state="flipped";e.flipT=(e.flipDur||280);e.fdir=e.vx<0?-1:1;e.vx=0;e.kickGrace=30;}
-          });
+          pq.y=qbot;pq.vy=0;rtBonk(qpl,pq.x+pq.w/2);
           break;
         }
       }
@@ -9850,10 +9999,29 @@ function rtUpdate(){
     }
     alive++;
     if(e.state==="flipped"){
+      /* a flip caught mid-air (a stomp on a launched enemy) still
+         has to FALL to a floor before the stun timer runs — the
+         grounded case skips physics exactly as before */
+      if(!e.ground)rtPhys(e,0.45);
       if(e.kickGrace>0)e.kickGrace--;
       if(--e.flipT<=0){e.state="walk";e.vx=(e.fdir||1)*(0.55+RT.wave*0.08)*1.4*(((RT_KINDS[e.kind]||{}).spd)||1);}
       return;
     }
+    if(e.state==="bounced"){
+      /* v170 : ballistic after a floor bonk — gravity only, no
+         steering, tumbling if the hit was solid. Touchdown decides :
+         flipLand -> flat on its back (flipped, kickable); a glancing
+         hop -> back on its feet at its old walking speed. */
+      e.isEnemy=true;
+      var wasG2=e.ground;
+      rtPhys(e,0.45);
+      if(e.flipLand)e.spin+=(e.spinV||0);
+      if(!wasG2&&e.ground){
+        e.spin=0;
+        if(e.flipLand){e.state="flipped";e.flipT=(e.flipDur||280);e.fdir=e.bdir||1;e.vx=0;e.kickGrace=30;}
+        else{e.state="walk";e.vx=e.bvx||0.6;}
+      }
+    }else{
     if(e.warpFx>0)e.warpFx--;
     e.isEnemy=true;
     /* an enemy walking the ground floor is heading OUT : stop the
@@ -9861,6 +10029,7 @@ function rtUpdate(){
        so it can walk off the edge, Mario Bros. style */
     e.noWrap=(e.ground&&e.plat===RT_PLATS[0]);
     rtPhys(e,0.45);
+    }
     /* ...and once it is fully out, it warps back in at the top.
        Until it leaves, it can still be stomped flat right where
        it walks on the ground floor. */
@@ -9928,7 +10097,7 @@ function rtUpdate(){
      moment (same as Angel Wing), a celebration pause, then the
      next WAVE starts — count and speed scale with the wave
      (rtWaveCount / rtSpawnEnemy), and the HUD WAVE number moves */
-  var rtRemaining=RT.enemies.some(function(e){return e.state==="walk"||e.state==="flipped"||e.state==="kicked";});
+  var rtRemaining=RT.enemies.some(function(e){return e.state==="walk"||e.state==="flipped"||e.state==="kicked"||e.state==="bounced";});
   if(RT.spawned>=rtWaveCount()&&!rtRemaining){
     /* same house staging as Angel Wing : charge, slam, stack */
     RT.state="clear";RT.clearT=215;
@@ -10020,8 +10189,13 @@ function rtDraw(){
          harder as the timer runs out — "kick it NOW" made visible */
       var shx=0;
       if(e.state==="flipped"&&e.flipT<80)shx=(Math.floor(RT.frame/3)%2===0?1:-1)*(1.2+(80-e.flipT)*0.03);
-      if(!drawChara(g,im,e.x-10+shx,e.y-18,46,48,{flipped:e.state==="flipped",faceLeft:e.vx<0}))
-        drawDrunk(g,e.x-3+shx,e.y-10+(e.state==="flipped"?2:0),u,{flipped:e.state==="flipped",faceLeft:e.vx<0});
+      /* v170 : a launched enemy tumbles through its half-turn
+         while airborne (rot), then lands already upside down */
+      var brot=(e.state==="bounced"&&e.flipLand)?(e.spin||0):0;
+      if(!drawChara(g,im,e.x-10+shx,e.y-18,46,48,{flipped:e.state==="flipped",faceLeft:e.vx<0,rot:brot})){
+        if(brot){g.save();g.translate(e.x+13,e.y+15);g.rotate(brot);g.translate(-13,-15);drawDrunk(g,e.x-3+shx,e.y-10,u,{flipped:false,faceLeft:e.vx<0});g.restore();}
+        else drawDrunk(g,e.x-3+shx,e.y-10+(e.state==="flipped"?2:0),u,{flipped:e.state==="flipped",faceLeft:e.vx<0});
+      }
       /* just warped in at the top : a ring of sparkles marks the
          re-entry, so the return never reads as a teleport glitch */
       if(e.warpFx>0){
@@ -10101,7 +10275,12 @@ document.addEventListener("keyup",function(e){
 /* ================= RETRO 2 : TwinBee style vertical shooter ================= */
 var TB={on:false,raf:0,frame:0,score:0,bells:0,lives:3,pow:1,rate:1,barrier:0,state:"ready",px:180,tx:180,py:520,ty:520,invuln:0,fireT:0,spawnT:0,
   bullets:[],enemies:[],ebullets:[],items:[],stars:[],fx:[],trail:[],net:null,mySlot:0,p2:null,p1char:null,remoteIn:null,netRaf:0,_snapSeq:-1,
-  union:false,unionSide:1,unionCD:0,unionFireT:0,relSeq:0,_relSeen:0};
+  union:false,unionSide:1,unionCD:0,unionFireT:0,relSeq:0,_relSeen:0,
+  /* v172 — stages & boss (Hashi : ステージって概念ある？永遠に
+     続くんだが) : the endless score attack is now a stage run.
+     phase "wave" (down stageNeed drones) -> "warn" -> "boss" ->
+     state "clear" (celebration) -> next stage, harder + a new sky */
+  stage:1,phase:"wave",stageKills:0,stageNeed:12,boss:null,bossWarn:0,clearT:0,banner:null};
 function tbStart(){
   TB.net=null;TB.p1char=null;TB.remoteIn=null;
   TB.union=false;TB.unionReq=false;TB.unionCD=0;TB.unionFireT=0;TB.relSeq=0;TB._relSeen=0;
@@ -10114,6 +10293,7 @@ function tbStart(){
   TB.p2=null;
   TB.score=0;TB.bells=0;TB.lives=3;TB.pow=1;TB.rate=1;TB.barrier=0;TB.px=180;TB.tx=180;TB.py=520;TB.ty=520;TB.invuln=0;
   TB.bullets=[];TB.enemies=[];TB.ebullets=[];TB.items=[];TB.fx=[];TB.trail=[];TB.spawnT=40;TB.state="play";
+  tbStageStart(1);
   if(TB.stars.length===0)for(var i=0;i<40;i++)TB.stars.push({x:Math.random()*360,y:Math.random()*690,s:Math.random()*2+0.5});
   $("tbOverlay").hidden=true;
   mgPad("tbStage",true);
@@ -10122,12 +10302,105 @@ function tbStart(){
 }
 function tbHud(){
   $("tbHudScore").textContent="SCORE "+TB.score;
-  $("tbHudPow").textContent="SHOT Lv."+TB.pow+(TB.rate>1?" ⚡連射"+TB.rate:"")+(TB.barrier>0?" 🛡バリア":"")+(TB.union?" 🤝合体中":"");
+  $("tbHudPow").textContent="STAGE "+TB.stage+(TB.phase==="boss"?" 👹ボス戦！":TB.phase==="warn"?" ⚠接近中":"")+" ・ SHOT Lv."+TB.pow+(TB.rate>1?" ⚡連射"+TB.rate:"")+(TB.barrier>0?" 🛡バリア":"")+(TB.union?" 🤝合体中":"");
   $("tbHudLife").textContent=TB.lives>0?("❤️".repeat(TB.lives)):"";
   /* union controls are an online-co-op-only surface : in solo
      (TB.net null, TB.p2 null) neither button ever shows */
   var ub=$("tbUnionBtn");if(ub)ub.hidden=!(TB.net&&TB.union&&TB.state==="play");
   var ug=$("tbUnionGoBtn");if(ug)ug.hidden=!(!TB.union&&TB.state==="play"&&TB.net&&TB.p2&&TB.p2.ai);
+}
+/* ================= v172 — stages & the boss =================
+   Three skies cycle (夜 -> 夕焼け -> あかつき), each with its own
+   background colours and a fatter share of big paparazzi; every
+   loop also raises drone speed, density and armour. The boss is
+   the giant camera drone : it strafes across the top of the sky
+   under its own HP bar and cycles attack patterns — aimed scoop
+   flashes, a three-way flash fan, and (stage 2+) calling in a
+   pair of escort drones. Score stays cumulative across stages,
+   exactly as the ranking expects. */
+var TB_THEMES=[
+  {name:"よるの街",top:"#0d1030",bot:"#241243",city:"#120826",big:0.14},
+  {name:"ゆうやけスカイ",top:"#33104a",bot:"#7a2a4d",city:"#260e33",big:0.18},
+  {name:"あかつき決戦",top:"#160a33",bot:"#57163f",city:"#1a0826",big:0.22}
+];
+var TB_BOSSNAMES=["巨大カメラドローン","重装パパラッチ機","超巨大カメラドローン改"];
+function tbTheme(){return TB_THEMES[(TB.stage-1)%TB_THEMES.length];}
+function tbBanner(big,sub,t){TB.banner={big:big,sub:sub||"",t:t||150,max:t||150};}
+function tbStageStart(n){
+  TB.stage=n;TB.phase="wave";TB.stageKills=0;TB.stageNeed=10+n*2;
+  TB.boss=null;TB.bossWarn=0;TB.spawnT=50;
+  TB.enemies=[];TB.ebullets=[];
+  tbBanner("STAGE "+n,tbTheme().name+" ― あと "+TB.stageNeed+" 機でボス出現！",160);
+  tbHud();
+}
+function tbMkEnemy(x,y,big,fast){
+  var st=TB.stage;
+  return {x:x,y:y,w:big?40:30,h:big?30:24,
+    hp:big?3:(st>=4&&Math.random()<0.25?2:1),
+    ph:Math.random()*6.28,
+    sp:fast?1.9:(1+Math.random()*0.7+TB.frame/9000+(st-1)*0.06),
+    shootT:(fast?50:70)+Math.random()*80,big:big,flash:0};
+}
+function tbBossSpawn(){
+  var st=TB.stage,loop=Math.floor((st-1)/3);
+  TB.boss={x:180,y:-84,w:132,h:96,t:0,atkT:110,pat:0,flash:0,
+    hp:44+st*16+loop*22,maxhp:44+st*16+loop*22,
+    name:TB_BOSSNAMES[(st-1)%TB_BOSSNAMES.length]+(loop>0?" +"+loop:"")};
+  tbBanner("👹 "+TB.boss.name+" 出現！","弱点は大きなレンズ ― 撃ちまくれ！",130);
+  tbHud();
+}
+function tbBossShoot(kind){
+  var bo=TB.boss;if(!bo)return;
+  if(kind===0){
+    /* aimed scoop flashes at the player (and the partner) */
+    var targets=[[TB.px,TB.py]];
+    if(TB.p2&&TB.p2.active)targets.push([TB.p2.x,TB.p2.y]);
+    targets.forEach(function(tp){
+      var dx=tp[0]-bo.x,dy=tp[1]-bo.y,d=Math.sqrt(dx*dx+dy*dy)||1,sp=3.1;
+      TB.ebullets.push({x:bo.x,y:bo.y+34,vx:dx/d*sp,vy:dy/d*sp});
+    });
+  }else if(kind===1){
+    /* three-way flash fan straight down the sky */
+    [-0.42,0,0.42].forEach(function(a){
+      TB.ebullets.push({x:bo.x,y:bo.y+38,vx:Math.sin(a)*3.0,vy:Math.cos(a)*3.0});
+    });
+  }else{
+    /* escort call-in : a drone off each wingtip */
+    TB.enemies.push(tbMkEnemy(Math.max(26,bo.x-84),bo.y+8,false,false));
+    TB.enemies.push(tbMkEnemy(Math.min(334,bo.x+84),bo.y+8,false,false));
+    tbPop(bo.x,bo.y+52,"増援を呼んだ！","#ffb3c2");
+  }
+}
+function tbBossUpdate(){
+  var bo=TB.boss;if(!bo)return;
+  bo.t++;
+  if(bo.flash>0)bo.flash--;
+  if(bo.y<104){bo.y+=1.15;return;}
+  var rage=bo.hp<bo.maxhp*0.4?1.35:1;
+  bo.x=180+Math.sin(bo.t*0.011*rage*(1+TB.stage*0.05))*116;
+  bo.y=104+Math.sin(bo.t*0.023*rage)*15;
+  if(--bo.atkT<=0){
+    var kinds=TB.stage>=2?[0,1,2,1]:[0,1,0];
+    tbBossShoot(kinds[bo.pat%kinds.length]);
+    bo.pat++;
+    bo.atkT=Math.max(44,(96-TB.stage*5-(bo.hp<bo.maxhp*0.4?16:0)));
+  }
+}
+function tbBossDown(){
+  var bo=TB.boss;if(!bo)return;
+  var gain=1500+TB.stage*500;
+  TB.score+=gain;
+  tbKillFx({x:bo.x,y:bo.y,big:true});
+  tbBurst(bo.x,bo.y,"#ffb300",26,true);
+  tbBurst(bo.x,bo.y,"#7ce7ff",16,true);
+  tbPop(bo.x,bo.y,"ボス撃破！ +"+gain,"#ffd23f");
+  TB.items.push({x:bo.x-34,y:bo.y,vy:1.4,ph:1.1,kind:"heart"});
+  TB.items.push({x:bo.x+34,y:bo.y,vy:1.4,ph:2.2,kind:"mic"});
+  TB.items.push({x:bo.x,y:bo.y+12,vy:1.4,ph:3.3,kind:"star"});
+  TB.boss=null;TB.ebullets=[];
+  TB.phase="clear";TB.state="clear";TB.clearT=230;
+  tbBanner("🎉 STAGE "+TB.stage+" CLEAR！","ボス撃破ボーナス +"+gain+" ― 次の空へ！",220);
+  tbHud();
 }
 /* ---- defeat & pickup effects : flash, shock ring, debris
    shards and a rising score popup. Bigger enemies burst bigger. */
@@ -10232,7 +10505,7 @@ function tbGameOver(){
   if(reward>0){S.coin+=reward;renderStats();}
   var ov=$("tbOverlay");
   ov.querySelector(".rt-ov-ttl").textContent="ゲームオーバー";
-  ov.querySelector(".rt-ov-tx").innerHTML="SCORE "+TB.score+"<br>🎤 マイク "+TB.bells+"本 ＋ スコアボーナス ＝ <b>+"+reward+"パラコイン</b>";
+  ov.querySelector(".rt-ov-tx").innerHTML="STAGE "+TB.stage+" 到達 ・ SCORE "+TB.score+"<br>🎤 マイク "+TB.bells+"本 ＋ スコアボーナス ＝ <b>+"+reward+"パラコイン</b>";
   $("tbStartBtn").textContent="▶ もう一度";
   ov.hidden=false;
 }
@@ -10240,7 +10513,12 @@ function tbLoop(ts){if(!TB.on)return;mgFixed(TB,ts||0,function(){TB.frame++;tbUp
 function tbUpdate(){
   TB.stars.forEach(function(s){s.y+=s.s*1.6;if(s.y>692){s.y=-2;s.x=Math.random()*360;}});
   tbFxUpdate();
-  if(TB.state!=="play")return;
+  if(TB.banner&&TB.banner.t>0)TB.banner.t--;
+  /* stage-clear celebration : she keeps flying while the sky
+     settles, then the next stage opens */
+  if(TB.state==="clear"&&--TB.clearT<=0){TB.state="play";tbStageStart(TB.stage+1);}
+  if(TB.state!=="play"&&TB.state!=="clear")return;
+  var inClear=TB.state==="clear";
   /* free 4-direction movement (diagonals included) : the pad is
      position-tracked, so holding a diagonal corner drives both
      axes at once, exactly like a stick. The bottom limit keeps
@@ -10263,7 +10541,7 @@ function tbUpdate(){
   /* fire : musical notes stream from the mic in her raised
      hand — the penlight item shortens the interval
      (rate Lv.1:9 / Lv.2:5 / Lv.3:4) */
-  if(!TB.union&&--TB.fireT<=0){
+  if(!inClear&&!TB.union&&--TB.fireT<=0){
     /* solo balance : with no wingman doubling the volley, the
        lone ship fires a little faster (interval 9→7 frames at
        rate Lv.1) so one player can still clear the sky */
@@ -10332,7 +10610,7 @@ function tbUpdate(){
          joined hands, both mics firing as one, and a pair of
          angled notes fanning out — denser and harder-hitting
          than the two ships could ever manage apart */
-      if(--TB.unionFireT<=0){
+      if(!inClear&&--TB.unionFireT<=0){
         TB.unionFireT=Math.max(3,Math.round(9/TB.rate)-1);
         var umx=(TB.px+pq.x)/2,umy=Math.min(TB.py,pq.y);
         TB.bullets.push({x:umx,y:umy-52,vx:0,vy:-8.4,dmg:2,u:1});
@@ -10342,7 +10620,7 @@ function tbUpdate(){
         TB.bullets.push({x:umx+14,y:umy-42,vx:1.7,vy:-6.8});
       }
       if(TB.frame%9===0)TB.fx.push({type:"shard",x:(TB.px+pq.x)/2+(Math.random()*16-8),y:TB.py-16+(Math.random()*10-5),vx:(Math.random()-0.5)*0.5,vy:-0.6-Math.random()*0.5,life:14,col:"#ff9ec4",r:1.6});
-    }else if(--pq.fireT<=0){
+    }else if(!inClear&&--pq.fireT<=0){
       pq.fireT=Math.max(4,Math.round(9/TB.rate));
       if(TB.pow===1)TB.bullets.push({x:pq.x+15,y:pq.y-46,vx:0,vy:-7});
       else if(TB.pow===2){TB.bullets.push({x:pq.x+7,y:pq.y-43,vx:0,vy:-7});TB.bullets.push({x:pq.x+23,y:pq.y-43,vx:0,vy:-7});}
@@ -10351,20 +10629,39 @@ function tbUpdate(){
     if(TB.frame%2===0)TB.trail.push({x:pq.x+(Math.random()*22-11),y:pq.y+8+Math.random()*5,vy:1.5+Math.random()*1.3,vx:(Math.random()-0.5)*0.4,life:15,max:26,r:1.4,col:"#aef3ff"});
   }
   TB.bullets.forEach(function(b){b.x+=b.vx;b.y+=b.vy;if(b.y<-12)b.dead=true;});
-  /* spawn paparazzi drones */
-  if(--TB.spawnT<=0){
-    /* solo spawns a touch slower, matching the one-ship balance */
-    TB.spawnT=TB.net?Math.max(26,64-Math.floor(TB.frame/300)):Math.max(30,72-Math.floor(TB.frame/300));
-    var big=Math.random()<0.14;
-    TB.enemies.push({x:26+Math.random()*308,y:-24,w:big?40:30,h:big?30:24,hp:big?3:1,ph:Math.random()*6.28,sp:1+Math.random()*0.7+TB.frame/9000,shootT:70+Math.random()*80,big:big});
+  /* spawn paparazzi drones — only while the stage's wave phase
+     runs ; the WARNING and the boss own the sky after that.
+     Patterns unlock with the stage : a three-drone line from
+     stage 2, fast pairs from stage 3 */
+  if(TB.phase==="wave"&&--TB.spawnT<=0){
+    TB.spawnT=Math.max(26,(TB.net?64:72)-Math.floor(TB.frame/300)-(TB.stage-1)*4);
+    var th2=tbTheme(),roll=Math.random();
+    if(TB.stage>=2&&roll<0.30){
+      var lx=44+Math.random()*190;
+      for(var li2=0;li2<3;li2++)TB.enemies.push(tbMkEnemy(lx+li2*46,-24-Math.abs(li2-1)*12,false,false));
+    }else if(TB.stage>=3&&roll<0.44){
+      for(var fi2=0;fi2<2;fi2++)TB.enemies.push(tbMkEnemy(40+Math.random()*280,-24-fi2*30,false,true));
+    }else{
+      TB.enemies.push(tbMkEnemy(26+Math.random()*308,-24,Math.random()<th2.big,false));
+    }
+  }
+  /* stage flow : quota reached -> WARNING -> the boss drops in */
+  if(TB.phase==="wave"&&TB.stageKills>=TB.stageNeed){
+    TB.phase="warn";TB.bossWarn=170;
+    tbBanner("⚠ WARNING ⚠","巨大な反応が接近中…！",150);
+    tbHud();
+  }else if(TB.phase==="warn"){
+    if(--TB.bossWarn<=0){TB.phase="boss";tbBossSpawn();}
+  }else if(TB.phase==="boss"){
+    tbBossUpdate();
   }
   TB.enemies.forEach(function(e){
     e.y+=e.sp;e.x+=Math.sin(TB.frame*0.03+e.ph)*0.7;
     if(e.flash>0)e.flash--;
     if(e.y>706)e.dead=true;
-    if(--e.shootT<=0&&e.y>10&&e.y<460){e.shootT=110+Math.random()*70;TB.ebullets.push({x:e.x,y:e.y+14,vy:2.4});}
+    if(--e.shootT<=0&&e.y>10&&e.y<460&&TB.state==="play"){e.shootT=110+Math.random()*70;TB.ebullets.push({x:e.x,y:e.y+14,vy:2.4});}
   });
-  TB.ebullets.forEach(function(b){b.y+=b.vy;if(b.y>700)b.dead=true;});
+  TB.ebullets.forEach(function(b){b.x+=(b.vx||0);b.y+=b.vy;if(b.y>700||b.x<-16||b.x>376)b.dead=true;});
   /* bullets vs enemies */
   TB.bullets.forEach(function(b){
     if(b.dead)return;
@@ -10372,11 +10669,24 @@ function tbUpdate(){
       if(e.dead||b.dead)return;
       if(Math.abs(b.x-e.x)<e.w/2+(b.u?7:3)&&Math.abs(b.y-e.y)<e.h/2+(b.u?9:6)){
         b.dead=true;e.hp-=(b.dmg||1);
-        if(e.hp<=0){e.dead=true;TB.score+=e.big?300:100;tbKillFx(e);tbDrop(e);tbHud();}
+        if(e.hp<=0){e.dead=true;TB.score+=e.big?300:100;if(TB.phase==="wave")TB.stageKills++;tbKillFx(e);tbDrop(e);tbHud();}
         else{e.flash=5;tbBurst(b.x,b.y-4,"#ffd23f",3,false);}
       }
     });
   });
+  /* bullets vs the boss — its lens takes the same notes, just
+     a lot more of them */
+  if(TB.boss){
+    var boB=TB.boss;
+    TB.bullets.forEach(function(b){
+      if(b.dead||!TB.boss)return;
+      if(Math.abs(b.x-boB.x)<boB.w/2+(b.u?7:3)&&Math.abs(b.y-boB.y)<boB.h/2+(b.u?9:6)){
+        b.dead=true;boB.hp-=(b.dmg||1);boB.flash=4;
+        if(boB.hp<=0)tbBossDown();
+        else tbBurst(b.x,b.y-4,"#ffd23f",3,false);
+      }
+    });
+  }
   /* items : five kinds now (mic / penlight / heart / gem / star),
      each with its own sprite, colour and pickup effect */
   TB.items.forEach(function(it){
@@ -10388,9 +10698,10 @@ function tbUpdate(){
   });
   /* hits on player — the star barrier eats one hit instead of
      a life, and shatters in a ring of light */
-  if(TB.invuln<=0){
+  if(!inClear&&TB.invuln<=0){
     var hit=false;
     TB.enemies.forEach(function(e){if(!e.dead&&Math.abs(e.x-TB.px)<26&&Math.abs(e.y-TB.py)<26)hit=true;});
+    if(TB.boss&&Math.abs(TB.boss.x-TB.px)<TB.boss.w/2-2&&Math.abs(TB.boss.y-TB.py)<TB.boss.h/2)hit=true;
     TB.ebullets.forEach(function(b){if(!b.dead&&Math.abs(b.x-TB.px)<13&&Math.abs(b.y-TB.py)<15){hit=true;b.dead=true;}});
     if(hit&&TB.barrier>0){
       TB.barrier=0;TB.invuln=100;
@@ -10407,9 +10718,10 @@ function tbUpdate(){
   }
   /* partner hits : the team shares lives and power-downs, the
      star barrier covers whichever ship it saves */
-  if(TB.p2&&TB.p2.active&&TB.p2.invuln<=0&&TB.state==="play"){
+  if(!inClear&&TB.p2&&TB.p2.active&&TB.p2.invuln<=0&&TB.state==="play"){
     var hit2=false;
     TB.enemies.forEach(function(e){if(!e.dead&&Math.abs(e.x-TB.p2.x)<26&&Math.abs(e.y-TB.p2.y)<26)hit2=true;});
+    if(TB.boss&&Math.abs(TB.boss.x-TB.p2.x)<TB.boss.w/2-2&&Math.abs(TB.boss.y-TB.p2.y)<TB.boss.h/2)hit2=true;
     TB.ebullets.forEach(function(b){if(!b.dead&&Math.abs(b.x-TB.p2.x)<13&&Math.abs(b.y-TB.p2.y)<15){hit2=true;b.dead=true;}});
     if(hit2&&TB.barrier>0){
       TB.barrier=0;TB.p2.invuln=100;
@@ -10429,15 +10741,16 @@ function tbUpdate(){
 }
 function tbDraw(){
   var cv=$("tbCanvas");if(!cv)return;var g=cv.getContext("2d");mgDPR(g,cv);
-  var grad=g.createLinearGradient(0,0,0,690);grad.addColorStop(0,"#0d1030");grad.addColorStop(1,"#241243");
+  var thD=tbTheme();
+  var grad=g.createLinearGradient(0,0,0,690);grad.addColorStop(0,thD.top);grad.addColorStop(1,thD.bot);
   g.fillStyle=grad;g.fillRect(0,0,360,690);
   g.fillStyle="#ffffff";
   TB.stars.forEach(function(s){g.globalAlpha=0.35+s.s*0.3;g.beginPath();g.arc(s.x,s.y,(s.s+0.6)/2,0,7);g.fill();});
   g.globalAlpha=1;
-  /* scrolling night city silhouette */
-  g.fillStyle="#120826";
+  /* scrolling city silhouette, tinted per stage sky */
+  g.fillStyle=thD.city;
   var off=(TB.frame*1.2)%60;
-  for(var i=-1;i<7;i++){var bx=i*60+off%60-30;g.fillRect(bx-30,648,54,42);g.fillStyle="#ffd23f";for(var wnd=0;wnd<3;wnd++)if((i*7+wnd*3+Math.floor(TB.frame/40))%4!==0)g.fillRect(bx-20+wnd*14,656+((i+wnd)%2)*10,5,6);g.fillStyle="#120826";}
+  for(var i=-1;i<7;i++){var bx=i*60+off%60-30;g.fillRect(bx-30,648,54,42);g.fillStyle="#ffd23f";for(var wnd=0;wnd<3;wnd++)if((i*7+wnd*3+Math.floor(TB.frame/40))%4!==0)g.fillRect(bx-20+wnd*14,656+((i+wnd)%2)*10,5,6);g.fillStyle=thD.city;}
   /* items : one sprite per kind, each on a pulsing halo in its
      own colour, so what it does reads before it is caught —
      mic = shot power / penlight = rapid fire / heart = life /
@@ -10495,6 +10808,31 @@ function tbDraw(){
     g.fillStyle="#7ce7ff";g.beginPath();g.arc(-hw+4.6,-hh+4.6,1.5,0,7);g.fill();
     g.restore();
   });
+  /* the boss : the giant camera drone, hovering over the sky
+     under its own name plate and HP bar */
+  if(TB.boss){
+    var bo2=TB.boss,bw3=178,bh3=134,bobB=Math.sin(TB.frame*0.05)*3;
+    if(!drawChara(g,ENIMG.papa,bo2.x-bw3/2,bo2.y-bh3/2+bobB,bw3,bh3,{})){
+      g.save();g.translate(bo2.x,bo2.y+bobB);g.scale(2.6,2.6);
+      g.fillStyle="#3a3f4d";rr2(g,-24,-16,48,32,7);g.fill();
+      var lgB=g.createRadialGradient(-3,-3,1,0,1,13);
+      lgB.addColorStop(0,"#dff8ff");lgB.addColorStop(0.45,"#54b8d8");lgB.addColorStop(0.8,"#14506e");lgB.addColorStop(1,"#081c2c");
+      g.fillStyle=lgB;g.beginPath();g.arc(0,1,13,0,7);g.fill();
+      g.strokeStyle="#c9d4e6";g.lineWidth=1.6;g.beginPath();g.arc(0,1,13,0,7);g.stroke();
+      g.restore();
+    }
+    if(bo2.flash>0){g.save();g.globalAlpha=0.45*(bo2.flash/4);g.fillStyle="#ffffff";g.beginPath();g.arc(bo2.x,bo2.y,bw3*0.34,0,7);g.fill();g.restore();}
+    /* name plate + HP bar */
+    g.fillStyle="#ffd9d9";g.font="900 12px 'M PLUS Rounded 1c',sans-serif";g.textAlign="center";
+    g.shadowColor="rgba(0,0,0,.8)";g.shadowBlur=4;
+    g.fillText("👹 "+bo2.name,180,26);g.shadowBlur=0;
+    g.fillStyle="rgba(5,2,14,.72)";rr2(g,40,32,280,15,7);g.fill();
+    g.fillStyle="#3a0d1e";rr2(g,42,34,276,11,5);g.fill();
+    var hpr=Math.max(0,bo2.hp/bo2.maxhp);
+    var hpg=g.createLinearGradient(40,0,320,0);hpg.addColorStop(0,"#ff5040");hpg.addColorStop(1,"#ff9d2e");
+    g.fillStyle=hpg;if(hpr>0){rr2(g,42,34,276*hpr,11,5);g.fill();}
+    g.strokeStyle="rgba(255,217,122,.85)";g.lineWidth=1.2;rr2(g,40,32,280,15,7);g.stroke();
+  }
   /* player shots : musical notes, bobbing as they fly */
   TB.bullets.forEach(function(b){
     g.save();g.translate(b.x,b.y);g.rotate(Math.sin(TB.frame*0.3+b.x)*0.14);
@@ -10632,16 +10970,35 @@ function tbDraw(){
       g.fillText(f.txt,f.x,f.y);g.shadowBlur=0;g.globalAlpha=1;
     }
   });
+  /* stage banner : STAGE ○ / WARNING / CLEAR, announced big
+     across the middle of the sky, fading in and out */
+  if(TB.banner&&TB.banner.t>0){
+    var bt2=TB.banner,ba2=Math.min(1,bt2.t/22,(bt2.max-bt2.t)/22+0.25);
+    g.save();g.globalAlpha=Math.max(0,Math.min(1,ba2));
+    g.fillStyle="rgba(6,2,18,.55)";g.fillRect(0,268,360,104);
+    g.fillStyle="rgba(255,210,63,.9)";g.fillRect(0,268,360,2);g.fillRect(0,370,360,2);
+    g.textAlign="center";
+    g.font="900 30px 'M PLUS Rounded 1c',sans-serif";
+    g.shadowColor="rgba(0,0,0,.85)";g.shadowBlur=6;
+    g.lineWidth=5;g.strokeStyle="rgba(20,4,40,.9)";
+    g.strokeText(bt2.big,180,326);g.fillStyle="#ffd23f";g.fillText(bt2.big,180,326);
+    if(bt2.sub){
+      g.font="900 13px 'M PLUS Rounded 1c',sans-serif";
+      g.lineWidth=3.4;g.strokeText(bt2.sub,180,352);g.fillStyle="#ffffff";g.fillText(bt2.sub,180,352);
+    }
+    g.restore();
+  }
 }
 window.__tbStop=function(){TB.on=false;TB._lt=0;TB._acc=0;if(TB.raf)cancelAnimationFrame(TB.raf);if(TB.netRaf){cancelAnimationFrame(TB.netRaf);TB.netRaf=0;}};
 /* back to a clean start screen after a mid-game exit (see __rtReset) */
 window.__tbReset=function(){
   TB.state="ready";TB.score=0;TB.bells=0;TB.lives=3;TB.pow=1;TB.rate=1;TB.barrier=0;TB.invuln=0;TB.net=null;TB.p2=null;TB.p1char=null;TB.remoteIn=null;TB.union=false;TB.unionCD=0;TB.unionFireT=0;TB.relSeq=0;TB._relSeen=0;
+  TB.stage=1;TB.phase="wave";TB.stageKills=0;TB.boss=null;TB.bossWarn=0;TB.banner=null;
   TB.bullets=[];TB.enemies=[];TB.ebullets=[];TB.items=[];TB.fx=[];TB.trail=[];TB.px=180;TB.tx=180;TB.py=520;TB.ty=520;
   if(TB.keys){TB.keys.l=false;TB.keys.r=false;TB.keys.u=false;TB.keys.d=false;}
   var ov=$("tbOverlay");
   ov.querySelector(".rt-ov-ttl").textContent="スカイシューティング";
-  ov.querySelector(".rt-ov-tx").innerHTML="音符ショットでドローンを撃ち落とせ！<br>ソロは1人で出撃 ― 🌐 2P協力では相方と手をつないで合体できる";
+  ov.querySelector(".rt-ov-tx").innerHTML="音符ショットでドローンを撃ち落とせ！<br>敵を落とし切ると巨大ボス出現 ― 倒せばステージクリアで次の空へ<br>ソロは1人で出撃 ― 🌐 2P協力では相方と手をつないで合体できる";
   $("tbStartBtn").textContent="▶ スタート";
   ov.hidden=false;
   mgPad("tbStage",false);tbHud();
@@ -12181,11 +12538,15 @@ function skStep(){
     }
     for(it=0;it<2;it++){
       for(i=0;i<SK.balls.length;i++){b=SK.balls[i];var r=SK_TIERS[b.tier].r;
-        if(b.x<SK_WALL+r){b.x=SK_WALL+r;if(b.vx<0){b.vx=-b.vx*skRest(-b.vx,r);b.vy*=0.94;}}
-        if(b.x>SK_W-SK_WALL-r){b.x=SK_W-SK_WALL-r;if(b.vx>0){b.vx=-b.vx*skRest(b.vx,r);b.vy*=0.94;}}
+        if(b.x<SK_WALL+r){b.x=SK_WALL+r;if(b.vx<0){b.vx=-b.vx*skRest(-b.vx,r);b.vy*=0.97;}}
+        if(b.x>SK_W-SK_WALL-r){b.x=SK_W-SK_WALL-r;if(b.vx>0){b.vx=-b.vx*skRest(b.vx,r);b.vy*=0.97;}}
         if(b.y>SK_FLOOR-r){b.y=SK_FLOOR-r;b._sup=true;
           if(b.vy>0)b.vy=-b.vy*skRest(b.vy,r);
-          b.vx*=Math.max(0,1-2.4*sdt);
+          /* v174 — slicker floor (Hashi : もう少し滑りを良く) :
+             rolling friction 2.4 -> 0.85, so a landed ball keeps
+             rolling about three times as long and slides into the
+             gaps of the pile instead of stopping dead */
+          b.vx*=Math.max(0,1-0.85*sdt);
         }
       }
       for(i=0;i<SK.balls.length;i++)for(j=i+1;j<SK.balls.length;j++){
@@ -12204,7 +12565,11 @@ function skStep(){
           a.vx-=nx*jn*ima;a.vy-=ny*jn*ima;
           c.vx+=nx*jn*imc;c.vy+=ny*jn*imc;
           var tx=-ny,ty=nx,vt=(c.vx-a.vx)*tx+(c.vy-a.vy)*ty;
-          var jt=-vt/itm,mf=0.38*jn;
+          /* v174 — contact friction 0.38 -> 0.16 : balls slip and
+             roll over each other far more freely, so piles settle
+             by sliding into place (the merge/bounce impulses are
+             untouched) */
+          var jt=-vt/itm,mf=0.16*jn;
           if(jt>mf)jt=mf;else if(jt<-mf)jt=-mf;
           a.vx-=tx*jt*ima;a.vy-=ty*jt*ima;
           c.vx+=tx*jt*imc;c.vy+=ty*jt*imc;
@@ -12213,7 +12578,11 @@ function skStep(){
       }
     }
     for(i=0;i<SK.balls.length;i++){b=SK.balls[i];
-      if(b._sup&&b.vx*b.vx+b.vy*b.vy<3025){b.vx*=0.78;b.vy*=0.78;}
+      /* v174 — the settle pass grabs later and softer (45px/s,
+         x0.86 per substep instead of 55px/s, x0.78) : slow balls
+         keep gliding a little before they park, without the pile
+         ever jittering awake again */
+      if(b._sup&&b.vx*b.vx+b.vy*b.vy<2025){b.vx*=0.86;b.vy*=0.86;}
     }
   }
   /* merges : one pass per step, each ball merges at most once */
@@ -12253,7 +12622,15 @@ function skStep(){
   /* game over : a settled ball riding over the line for ~1.2 s */
   var danger=false;
   for(i=0;i<SK.balls.length;i++){b=SK.balls[i];if(b.age>80&&b.y-SK_TIERS[b.tier].r<SK_LINE){danger=true;break;}}
-  if(danger){SK.over++;if(SK.over>70)skGameOver();}
+  /* v175 — dead-line grace (Hashi : LINE超えたら数秒は待って、
+     なんか消して生き残りできるように) : crossing the line now
+     starts a full 3-second countdown (SK.over counts 60 steps
+     per second) instead of ending the run after ~1.2 s. Physics
+     and merges keep running through the grace, so a merge that
+     drops the pile back under the line drains the countdown
+     and the run survives ; only a pile still over the line
+     when the countdown runs out is game over. */
+  if(danger){SK.over++;if(SK.over>180)skGameOver();}
   else if(SK.over>0)SK.over=Math.max(0,SK.over-3);
 }
 function skFxStep(){
@@ -12303,6 +12680,18 @@ function skDraw(){
   g.beginPath();g.moveTo(SK_WALL,SK_LINE);g.lineTo(SK_W-SK_WALL,SK_LINE);g.stroke();g.restore();
   g.fillStyle=danger?"#ff6b6b":"rgba(255,120,120,.65)";g.font="900 10px sans-serif";g.textAlign="left";g.textBaseline="alphabetic";
   g.fillText("DEAD LINE",SK_WALL+4,SK_LINE-5);
+  /* v175 — the grace countdown, big and impossible to miss :
+     a pulsing red pill under the HUD counting the seconds left
+     to clear the pile back under the line */
+  if(danger){
+    var gleft=Math.max(0,(181-SK.over)/60),gpu=0.82+0.18*Math.sin(Date.now()/85);
+    g.save();g.globalAlpha=gpu;
+    g.fillStyle="rgba(178,18,32,.92)";rr2(g,72,62,276,30,15);g.fill();
+    g.strokeStyle="#ffd9d9";g.lineWidth=1.6;rr2(g,72,62,276,30,15);g.stroke();
+    g.fillStyle="#ffffff";g.font="900 15px 'M PLUS Rounded 1c',sans-serif";g.textAlign="center";g.textBaseline="middle";
+    g.fillText("⚠ あと "+gleft.toFixed(1)+" 秒でゲームオーバー！",210,78);
+    g.restore();
+  }
   if(SK.state==="play"){
     var ct=SK_TIERS[SK.cur],cr=ct.r;
     var hx=Math.max(SK_WALL+cr,Math.min(SK_W-SK_WALL-cr,SK.dropX));
@@ -12718,6 +13107,28 @@ if(window.__skReset)window.__skReset();
    dragging and an animated return when the drop is not legal.
    ============================================================ */
 .so-card{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* ============================================================
+   v173 — SOLITAIRE CARD FACES, DE-OVERLAPPED (Hashi : トランプ
+   の文字が重なって見にくい). The centre block used to start at
+   top:19% — inside the corner index's own height — with a 29px
+   rank and a 25px suit, nearly the index's own size, so the
+   rank printed twice on top of itself and the suits collided.
+   Now the face is laid out like a real card : a compact corner
+   index (kept small — it is the only way to read a card buried
+   in a tableau column, where just the top ~23px strip shows),
+   and the big rank + suit centred in the clear space BELOW it,
+   sized to fit with daylight between rank and suit. Face-card
+   photos start under the index strip instead of underneath it,
+   so the rank letter never lands on the photo or a face.
+   ============================================================ */
+.so-card .hd{gap:2px;padding:2px 3px}
+.so-card .rk{font-size:16px}
+.so-card .mk{font-size:13px}
+.so-card .ph{top:22px}
+.so-card .ct{top:21px;gap:2px}
+.so-card .ctr{font-size:25px;letter-spacing:-.5px}
+.so-card .ctm{font-size:20px}
+@media (max-width:380px){.so-card .rk{font-size:15px}.so-card .mk{font-size:12px}.so-card .ctr{font-size:22px}.so-card .ctm{font-size:18px}}
 .so-drag{position:fixed;left:0;top:0;z-index:400;pointer-events:none;filter:drop-shadow(0 14px 18px rgba(0,0,0,.55))}
 .so-card.so-drag-src{opacity:.28}
 .so-col.so-drop-ok,.so-cell.so-drop-ok{outline:2px dashed rgba(255,210,63,.6);outline-offset:-2px;border-radius:10px}
@@ -13058,8 +13469,37 @@ body.vn-playing #vnEnd .btn{min-height:40px;padding:7px 14px;font-size:12.5px}
    the whole machine and its controls fit between the header
    and the nav — slLayout() derives every inner size (reel
    cells, drum, overlays) from the stage width, so the machine
-   scales as one piece. 0.6603 = the cabinet art's w/h ratio ---------- */
-#mgSlot .sl-stage{width:min(100%,calc((100dvh - 232px)*0.6603));margin-left:auto;margin-right:auto}
+   scales as one piece. v171 : the stage is now the LCD panel
+   (0.67 of width) stacked on the clipped cabinet (633/760 of
+   width), total height = width x 1.5029, hence the factor. ---------- */
+#mgSlot .sl-stage{width:min(100%,calc((100dvh - 232px)*0.6654));margin-left:auto;margin-right:auto}
+/* ---------- v171 — BIG LCD + REAL STOP BUTTONS (Hashi :
+   液晶もっとデカく / ボタンがリアルじゃない). The LCD panel
+   (.sl-lcdwrap) carries the show screen full-width over the
+   machine; the cabinet photo is clipped to its lower 55%
+   (reel window down) inside .sl-cabclip, its inner overlays
+   still positioned in % of the full frame inside .sl-cabbox.
+   The stop buttons stop being CSS circles : each one IS the
+   photographed chrome-bezel / red-dome button
+   (assets/sl_stop_btn.webp) — dimmed while idle, backlit
+   while its reel spins (.live, driven by slRenderCtl), and
+   sinking under the tap (:active). The lever and the PUSH
+   button were already photographed parts (sl_lever.webp /
+   sl_push.webp), so they stay exactly as they were. ---------- */
+.sl-lcdwrap{position:relative;aspect-ratio:100/67;border-radius:14px;padding:6px;background:linear-gradient(165deg,#54248a,#2a1150 55%,#1d0b3a);border:2px solid rgba(227,188,102,.9);box-shadow:inset 0 0 0 2px rgba(15,3,35,.85),inset 0 0 22px rgba(0,0,0,.6),0 12px 24px rgba(0,0,0,.45)}
+.sl-lcdwrap .sl-lcd{position:absolute;left:6px;top:6px;right:6px;bottom:6px;width:auto;height:auto}
+.sl-cabclip{position:relative;overflow:hidden;margin-top:5px;border-radius:6px 6px 12px 12px;aspect-ratio:760/633}
+.sl-cabbox{position:relative;transform:translateY(-45%)}
+.sl-stop{width:54px;height:54px;border:none;background:none;box-shadow:0 7px 13px rgba(0,0,0,.55);transition:transform .07s ease,box-shadow .07s ease}
+.sl-stop:before{content:none}
+.sl-stop-img{width:100%;height:100%;display:block;border-radius:50%;pointer-events:none;filter:brightness(.8) saturate(.88);transition:filter .18s ease}
+.sl-stop.live{background:none;border-color:transparent;box-shadow:0 7px 13px rgba(0,0,0,.55)}
+.sl-stop.live .sl-stop-img{filter:brightness(1.14) saturate(1.18) drop-shadow(0 0 15px rgba(255,64,32,.95))}
+.sl-stop.navi{border-color:transparent;box-shadow:0 7px 13px rgba(0,0,0,.55)}
+.sl-stop.navi .sl-stop-img{filter:brightness(1.22) saturate(1.2) drop-shadow(0 0 17px rgba(255,200,60,1))}
+.sl-stop:active{transform:translateY(3px) scale(.93);box-shadow:0 2px 5px rgba(0,0,0,.6)}
+.sl-stop:active .sl-stop-img{filter:brightness(.94) saturate(1.02)}
+.sl-stop:disabled{opacity:1}
 
 /* ---------- SHUTTER : the start button used to sit under the
    nav — banner compacts, the finder stage flexes into the
@@ -14049,6 +14489,8 @@ function tbStartNet(cfg){
   TB.score=0;TB.bells=0;TB.lives=3;TB.pow=1;TB.rate=1;TB.barrier=0;TB.invuln=0;
   TB.union=false;TB.unionCD=0;TB.unionFireT=0;TB.relSeq=0;TB._relSeen=0;
   TB.bullets=[];TB.enemies=[];TB.ebullets=[];TB.items=[];TB.fx=[];TB.trail=[];TB.spawnT=40;TB.state="play";
+  TB.stage=1;TB.phase="wave";TB.stageKills=0;TB.stageNeed=12;TB.boss=null;TB.bossWarn=0;TB.banner=null;
+  if(cfg.role!=="guest")tbStageStart(1);
   TB.px=140;TB.py=520;
   if(cfg.role==="guest"){TB.tx=230;TB.ty=520;}
   else{TB.tx=140;TB.ty=520;}
@@ -14065,9 +14507,11 @@ function tbHostStart(){tbStartNet({role:"host",slots:MP.cur.slots,mySlot:0});}
 function tbGuestStart(d){tbStartNet({role:"guest",slots:d.slots,mySlot:MP.cur.mySlot});}
 function tbSnap(){
   var cur=MP.cur;if(!cur)return null;
-  if(TB.state!=="play"&&TB.state!=="over")return null;
+  if(TB.state!=="play"&&TB.state!=="over"&&TB.state!=="clear")return null;
   cur.seq++;
   return {seq:cur.seq,t:Date.now(),score:TB.score,bells:TB.bells,lives:TB.lives,pow:TB.pow,rate:TB.rate,barrier:TB.barrier,
+    stage:TB.stage,phase:TB.phase,
+    boss:TB.boss?{x:Math.round(TB.boss.x),y:Math.round(TB.boss.y),w:TB.boss.w,h:TB.boss.h,hp:TB.boss.hp,maxhp:TB.boss.maxhp,name:TB.boss.name,flash:TB.boss.flash||0}:null,
     p1:{x:Math.round(TB.px),y:Math.round(TB.py),invuln:TB.invuln},
     p2:TB.p2?{x:Math.round(TB.p2.x),y:Math.round(TB.p2.y),invuln:TB.p2.invuln,active:TB.p2.active!==false}:null,
     union:TB.union?1:0,
@@ -14084,6 +14528,10 @@ function tbApplyState(st){
   if(st.p1){TB._sx=st.p1.x;TB._sy=st.p1.y;TB.invuln=st.p1.invuln;}
   if(TB.p2&&st.p2){TB.p2._sx=st.p2.x;TB.p2._sy=st.p2.y;TB.p2.invuln=st.p2.invuln;TB.p2.active=st.p2.active!==false;}
   TB.union=!!st.union;
+  if(typeof st.stage==="number")TB.stage=st.stage;
+  TB.phase=st.phase||TB.phase;
+  TB.boss=st.boss||null;
+  if(st.state==="clear")TB.state="clear";else if(st.state==="play"&&TB.state==="clear")TB.state="play";
   TB.enemies=st.enemies||[];TB.bullets=st.bullets||[];TB.ebullets=st.ebullets||[];TB.items=st.items||[];
   tbHud();
   if(st.state==="over"&&TB.state!=="over"){TB.state="over";tbGuestOver(st);}
@@ -15253,6 +15701,44 @@ try{renderFormation();}catch(e){}
 .m3-feverbar i{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,#ff5ca8,#ffd23f);transition:width .18s ease}
 .m3-feverbar b{position:absolute;right:6px;top:-1px;font-size:9.5px;font-weight:900;color:#ffb3dd;letter-spacing:.08em}
 .m3-stage.fever-on{border-color:#ff5ca8;box-shadow:0 0 0 2px rgba(255,92,168,.45),0 16px 32px rgba(0,0,0,.5)}
+/* ---------- v177 : kirakira drink becomes a Pazudora-style
+   battle (Hashi : バトルさせてもいいよ — the gauge-deck plan is
+   replaced). Enemy + its HP bar on top, the talent party + its
+   HP bar under it, the board at the bottom : no void anywhere.
+   The stage width cap accounts for the battle area, so the
+   whole stage still fits one screen on short phones. */
+#mgMatch3>section{margin-left:-10px;margin-right:-10px}
+.m3-stage{width:min(100%,calc(100dvh - 384px))}
+.m3-battle{padding:8px 12px 9px;background:radial-gradient(120% 130% at 50% 0%,rgba(122,44,191,.30),rgba(0,0,0,.25));border-bottom:1px solid rgba(255,217,122,.22)}
+.m3-enemy{display:flex;gap:10px;align-items:center}
+.m3-enemy-spr{position:relative;width:84px;height:84px;flex:0 0 auto}
+.m3-enemy-spr img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
+.m3-enemy-spr.hit img{animation:m3HitA .3s ease}
+.m3-enemy-spr.spawn img{animation:m3SpawnA .45s ease}
+@keyframes m3HitA{0%{transform:translateX(0)}25%{transform:translateX(-5px) rotate(-3deg)}55%{transform:translateX(4px)}100%{transform:translateX(0)}}
+@keyframes m3SpawnA{0%{transform:scale(.4);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:scale(1);opacity:1}}
+.m3-enemy-info{flex:1;min-width:0}
+.m3-enemy-hd{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.m3-enemy-hd b{font-size:16px;font-weight:900;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m3-enemy-hd span{font-size:11px;font-weight:900;color:#ffd23f;letter-spacing:.08em;white-space:nowrap}
+.m3-hpbar{position:relative;height:16px;margin-top:5px;border-radius:99px;background:#0d0620;border:1px solid rgba(255,255,255,.25);overflow:hidden}
+.m3-hpbar i{position:absolute;left:0;top:0;bottom:0;width:100%;transition:width .25s ease}
+.m3-hpbar.enemy i{background:linear-gradient(90deg,#ff5040,#ff9d2e)}
+.m3-hpbar.party i{background:linear-gradient(90deg,#37d67a,#aef29a)}
+.m3-hpbar b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.85)}
+.m3-atkline{margin-top:4px;font-size:10.5px;font-weight:800;color:#ffb3c2}
+.m3-party{display:flex;gap:10px;align-items:center;margin-top:8px}
+.m3-party-imgs{position:relative;display:flex;flex:0 0 auto}
+.m3-party-imgs img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:50% 15%;border:2px solid rgba(255,217,122,.75);background:#2a1454;margin-left:-8px}
+.m3-party-imgs img:first-child{margin-left:0}
+.m3-party-imgs.shake{animation:m3HitA .3s ease}
+.m3-party-info{flex:1;min-width:0}
+.m3-party-lbl{font-size:10px;font-weight:900;letter-spacing:.1em;color:#aef29a;margin-bottom:3px}
+.m3-party-info .m3-hpbar{margin-top:0}
+.m3-dmgpop{position:absolute;left:50%;top:0;transform:translateX(-50%);font-weight:900;font-size:17px;color:#ffd23f;text-shadow:0 2px 0 rgba(90,20,0,.9),0 0 12px rgba(255,160,40,.6);animation:m3DmgA .9s ease-out forwards;pointer-events:none;white-space:nowrap;z-index:5}
+.m3-dmgpop.hurt{color:#ff8f8f}
+.m3-dmgpop.heal{color:#aef29a}
+@keyframes m3DmgA{0%{opacity:0;transform:translate(-50%,6px) scale(.7)}18%{opacity:1;transform:translate(-50%,0) scale(1.15)}100%{opacity:0;transform:translate(-50%,-30px) scale(1)}}
 #m3Overlay .rt-ov-in,#rnOverlay .rt-ov-in{overflow:hidden;justify-content:center}
 /* ---------- RENSA ---------- */
 .rn-stage{position:relative;margin-top:3px;border-radius:16px;overflow:hidden;border:1.5px solid rgba(255,217,122,.6);background:#150b28;box-shadow:0 16px 32px rgba(0,0,0,.5);-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
@@ -15539,7 +16025,10 @@ function pzBang(el,txt,cls){
 
 /* ==================== MATCH-3 : kirakira drink ==================== */
 var M3={on:false,raf:0,_lt:0,_acc:0,state:"ready",grid:[],sel:null,busy:false,score:0,time:90,
-  chain:0,fever:0,feverOn:0,fx:[],paid:false,swp:null,ptr:null};
+  chain:0,fever:0,feverOn:0,fx:[],paid:false,swp:null,ptr:null,
+  /* v177 — battle state : wave / enemy HP / party HP / the
+     enemy's attack timer (the 90-second clock is retired) */
+  wave:1,ehp:500,ehpMax:500,php:1200,phpMax:1200,atkT:6.5,enemy:0};
 var M3_N=8,M3_CELL=50,M3_TYPES=6;
 var M3_IMGS=[];
 (function(){for(var i=0;i<M3_TYPES;i++){var im=new Image();im.src="assets/m3_p"+i+".webp";M3_IMGS.push(im);}})();
@@ -15580,11 +16069,74 @@ function m3HasMove(){
 }
 function m3Hud(){
   var s=$("m3HudScore");if(s)s.textContent="SCORE "+M3.score;
-  var t=$("m3HudTime");if(t)t.textContent="⏱ "+Math.max(0,Math.ceil(M3.time));
+  var t=$("m3HudTime");if(t)t.textContent="WAVE "+M3.wave;
   var f=$("m3HudFever");if(f)f.textContent=M3.feverOn>0?("🔥 FEVER "+Math.ceil(M3.feverOn)+"秒"):"FEVERゲージ";
   var fill=$("m3FeverFill");if(fill)fill.style.width=(M3.feverOn>0?Math.min(100,M3.feverOn*10):M3.fever)+"%";
   var ft=$("m3FeverTx");if(ft)ft.textContent=M3.feverOn>0?"FEVER!! スコア2倍":"";
   var st=$("m3Stage");if(st)st.classList.toggle("fever-on",M3.feverOn>0);
+  /* v177 — battle HUD : enemy name / wave / both HP bars and
+     the enemy's attack countdown */
+  var en=$("m3EnemyName");if(en)en.textContent=M3_ENEMIES[M3.enemy].name+(M3.wave>6?" ・改":"");
+  var wv=$("m3WaveTx");if(wv)wv.textContent="WAVE "+M3.wave;
+  var ef=$("m3EnemyHpFill");if(ef)ef.style.width=Math.max(0,M3.ehp/M3.ehpMax*100)+"%";
+  var et=$("m3EnemyHpTx");if(et)et.textContent=Math.max(0,M3.ehp)+" / "+M3.ehpMax;
+  var pf=$("m3PartyHpFill");if(pf)pf.style.width=Math.max(0,M3.php/M3.phpMax*100)+"%";
+  var pt=$("m3PartyHpTx");if(pt)pt.textContent=Math.max(0,M3.php)+" / "+M3.phpMax;
+  var at=$("m3AtkTx");if(at)at.textContent="次の攻撃まで あと "+Math.max(0,M3.atkT).toFixed(1)+" 秒（"+(55+M3.wave*18)+"ダメージ）";
+}
+/* ================= v177 — the battle layer =================
+   The enemy roster is the bar's uninvited photographers, cycling
+   every wave with rising HP and attack power. Damage is the
+   pop score x3, so chains and FEVER hit exactly as hard as they
+   score ; a kill pays a wave bonus and patches the party up a
+   little, and the enemy strikes back on its own timer. Party
+   HP reaching zero is the game over the 90-second clock used
+   to deliver. */
+var M3_ENEMIES=[
+  {name:"パパラッチ",img:"assets/en_papa.webp"},
+  {name:"カメラドローン",img:"assets/en_drone.webp"},
+  {name:"カメラカラス",img:"assets/en_crow.webp"},
+  {name:"酔っぱらい客",img:"assets/en_drunk.webp"},
+  {name:"週刊誌の記者",img:"assets/en_press.webp"},
+  {name:"スマホ撮影マン",img:"assets/en_phone.webp"}
+];
+function m3DmgPop(host,txt,cls){
+  if(!host)return;
+  var s=document.createElement("span");
+  s.className="m3-dmgpop"+(cls?" "+cls:"");s.textContent=txt;
+  host.appendChild(s);
+  setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s);},950);
+}
+function m3SetEnemy(wave){
+  M3.wave=wave;
+  M3.enemy=(wave-1)%M3_ENEMIES.length;
+  M3.ehpMax=260+wave*240;M3.ehp=M3.ehpMax;
+  M3.atkT=Math.max(4,6.5-wave*0.2);
+  var img=$("m3EnemyImg"),spr=$("m3EnemySpr"),e=M3_ENEMIES[M3.enemy];
+  if(img){img.src=e.img;img.alt="敵："+e.name;}
+  if(spr){spr.classList.remove("spawn");void spr.offsetWidth;spr.classList.add("spawn");}
+  m3Hud();
+}
+function m3HitEnemy(dmg){
+  if(M3.state!=="play"||dmg<=0)return;
+  M3.ehp-=dmg;
+  var spr=$("m3EnemySpr");
+  m3DmgPop(spr,"-"+dmg,"");
+  if(spr){spr.classList.remove("hit");void spr.offsetWidth;spr.classList.add("hit");}
+  if(M3.ehp<=0){
+    var bonus=300*M3.wave;
+    M3.score+=bonus;
+    pzBang($("m3Bang"),"撃破！ +"+bonus,"show");
+    var heal=Math.min(120,M3.phpMax-M3.php);
+    if(heal>0){M3.php+=heal;m3DmgPop($("m3PartyImgs"),"+"+heal+" 回復","heal");}
+    m3SetEnemy(M3.wave+1);
+  }
+  m3Hud();
+}
+function m3PartyHurt(dmg){
+  var pi=$("m3PartyImgs");
+  m3DmgPop(pi,"-"+dmg,"hurt");
+  if(pi){pi.classList.remove("shake");void pi.offsetWidth;pi.classList.add("shake");}
 }
 function m3Swap(a,b){
   /* a,b : [r,c] */
@@ -15620,6 +16172,9 @@ function m3Pop(hit){
   var mult=M3.chain*(M3.feverOn>0?2:1);
   var pts=n*10*mult;
   M3.score+=pts;
+  /* v177 — the same pop is the party's attack : damage is the
+     score x3, so a long chain (or FEVER) hits the enemy hard */
+  m3HitEnemy(pts*3);
   M3.fx.push({x:(cx/n+0.5)*M3_CELL,y:(cy/n+0.5)*M3_CELL,txt:"+"+pts,life:50,max:50,col:M3.chain>=2?"#ffd23f":"#ffffff",size:M3.chain>=2?30:22});
   if(M3.chain>=2)pzBang($("m3Bang"),M3.chain+"連鎖！","show");
   if(M3.feverOn<=0){
@@ -15671,8 +16226,17 @@ function m3Step(){
   for(var i=M3.fx.length-1;i>=0;i--){M3.fx[i].life--;M3.fx[i].y-=0.7;if(M3.fx[i].life<=0)M3.fx.splice(i,1);}
   if(M3.state!=="play")return;
   if(M3.feverOn>0){M3.feverOn-=1/60;if(M3.feverOn<=0){M3.feverOn=0;M3.fever=0;}}
-  M3.time-=1/60;
-  if(M3.time<=0){M3.time=0;m3Hud();m3Finish();return;}
+  /* v177 — the enemy strikes back on its own timer (faster and
+     harder as the waves climb) ; party HP at zero ends the run */
+  M3.atkT-=1/60;
+  if(M3.atkT<=0){
+    M3.atkT=Math.max(4,6.5-M3.wave*0.2);
+    var admg=55+M3.wave*18;
+    M3.php-=admg;
+    m3PartyHurt(admg);
+    if(M3.php<=0){M3.php=0;m3Hud();m3Finish();return;}
+    m3Hud();
+  }
   if(M3.swp){M3.swp.t--;if(M3.swp.t<=0)m3AfterSwap();}
   else if(M3.busy&&m3Settled()){
     var anyDead=false;
@@ -15753,6 +16317,7 @@ function m3LoopStart(){if(M3.on)return;M3.on=true;M3._lt=0;M3._acc=0;M3.raf=requ
 function m3Start(){
   M3.grid=[];m3NewBoard();
   M3.score=0;M3.time=90;M3.chain=0;M3.fever=0;M3.feverOn=0;M3.fx=[];M3.sel=null;M3.drag=null;M3.busy=false;M3.swp=null;M3.paid=false;
+  M3.php=M3.phpMax;m3SetEnemy(1);
   M3.state="play";
   $("m3Overlay").hidden=true;
   var ue=$("m3Ue");ue.hidden=true;ue.innerHTML="";
@@ -15765,8 +16330,8 @@ function m3Finish(){
   HS.record("m3",M3.score);
   var reward=Math.max(0,Math.min(500,Math.floor(M3.score/10)));
   var ov=$("m3Overlay");
-  ov.querySelector(".rt-ov-ttl").textContent="⏱ タイムアップ！";
-  $("m3OvTx").innerHTML="SCORE <b>"+M3.score+"</b><br>報酬 <b>"+reward+"パラコイン</b>";
+  ov.querySelector(".rt-ov-ttl").textContent="💥 パーティ全滅！";
+  $("m3OvTx").innerHTML="WAVE "+M3.wave+" 到達 ・ SCORE <b>"+M3.score+"</b><br>報酬 <b>"+reward+"パラコイン</b>";
   $("m3StartBtn").textContent="▶ もう一度";
   ov.hidden=false;
   if(M3.score>=1500)pzConfetti($("m3Confetti"),26);
@@ -15778,9 +16343,10 @@ function m3Finish(){
 window.__m3Stop=function(){M3.on=false;M3._lt=0;M3._acc=0;if(M3.raf)cancelAnimationFrame(M3.raf);};
 window.__m3Reset=function(){
   M3.state="ready";M3.grid=[];m3NewBoard();M3.score=0;M3.time=90;M3.chain=0;M3.fever=0;M3.feverOn=0;M3.fx=[];M3.sel=null;M3.busy=false;M3.swp=null;M3.paid=false;
+  M3.php=M3.phpMax;m3SetEnemy(1);
   var ov=$("m3Overlay");if(!ov)return;
   ov.querySelector(".rt-ov-ttl").textContent="キラキラドリンク";
-  $("m3OvTx").innerHTML="同じドリンクを3つそろえて消そう！";
+  $("m3OvTx").innerHTML="ドリンクを消してパーティが攻撃！<br>敵の反撃でHPが尽きる前に、どこまで進める？";
   $("m3StartBtn").textContent="▶ スタート";
   var ue=$("m3Ue");ue.hidden=true;ue.innerHTML="";
   $("m3Confetti").innerHTML="";
@@ -16573,7 +17139,7 @@ function cnPhysStep(now){
       d.rx+=d.sx*dt;d.ry+=d.sy*dt;
       cnPlaceCube(d.el,d.u,d.v,(0.92-P.h*0.13)+0.06*k,d.lift*(1-k*k));
       cnSpin(i,d.rx,d.ry,d.rz);
-      if(k>=1)d.mode="roll";
+      if(k>=1){d.mode="roll";d.hopT=0;}
       continue;
     }
     if(d.mode==="out"){
@@ -16587,30 +17153,35 @@ function cnPhysStep(now){
       continue;
     }
     if(d.mode==="settle"){
-      /* the last act : glide into the rest slot while the tumble
-         eases back to whole turns — the rolled face lands on top */
+      /* the last act : the die stays where it stopped — only the
+         tumble eases back to whole turns, so the rolled face lands
+         on top without the die gliding across the porcelain */
       d.setT+=dt;
       var sk=Math.min(1,d.setT/0.38), se=1-Math.pow(1-sk,3);
-      d.u=d.fu+(d.slot.x-d.fu)*se;
-      d.v=d.fv+(d.slot.y-d.fv)*se;
       cnPlaceCube(d.el,d.u,d.v,0.9+0.2*((d.v+1)/2),0);
       cnSpin(i,d.frx+(d.trx-d.frx)*se,d.fry+(d.try_-d.fry)*se,d.frz+(d.trz-d.frz)*se);
       if(sk>=1){d.mode="done";cnSpin(i,d.trx,d.try_,d.trz);}
       continue;
     }
-    /* rolling inside the bowl : a slope spring draws each die
-       toward its rest slot at the bottom, with strong damping, so
-       the roll dies out in about a second and a half */
-    d.vx+=(d.slot.x-d.u)*3.4*dt;
-    d.vy+=(d.slot.y-d.v)*3.4*dt;
+    /* v181: free rolling — no spring, no rails, no fixed rest
+       slot. The bowl's shallow curve pulls each die gently toward
+       the middle, rolling friction (a steady deceleration plus a
+       light drag) bleeds the speed away until the die stops where
+       it stops, and the cube tips at the rate its travel implies,
+       so it tumbles and rattles instead of gliding. A short hop
+       right after landing sells the impact with the porcelain. */
+    d.vx+=-d.u*1.15*dt;
+    d.vy+=-d.v*1.15*dt;
     var spd0=Math.sqrt(d.vx*d.vx+d.vy*d.vy);
-    var damp=Math.pow(spd0>1.1?0.42:0.16,dt);
-    d.vx*=damp;d.vy*=damp;
+    if(spd0>0){
+      var ns=Math.max(0,spd0-0.85*dt)*Math.pow(0.72,dt);
+      d.vx*=ns/spd0;d.vy*=ns/spd0;
+    }
     d.u+=d.vx*dt;d.v+=d.vy*dt;
-    /* the cube tips in its direction of travel, like a real die */
-    d.rx+=-d.vy*235*dt;
-    d.rz+=d.vx*235*dt;
-    d.ry+=d.vx*36*dt;
+    d.rx+=-d.vy*265*dt;
+    d.rz+=d.vx*265*dt;
+    d.ry+=d.vx*30*dt;
+    if(d.hopT!=null&&d.hopT<0.5)d.hopT+=dt;
     /* the bowl wall : the die's centre is held to 0.78 of the
        interior ellipse (its faces reach the rim, never past it).
        Contact REFLECTS the outward velocity with restitution and
@@ -16653,16 +17224,22 @@ function cnPhysStep(now){
         o.u-=pxn*push/rxPx;o.v-=pyn*push/ryPx;
         var rvn=(d.vx-o.vx)*pxn+(d.vy-o.vy)*pyn;
         if(rvn<0){
-          d.vx-=rvn*pxn*0.7;d.vy-=rvn*pyn*0.7;
-          o.vx+=rvn*pxn*0.7;o.vy+=rvn*pyn*0.7;
+          /* equal-mass impulse with restitution : the pair knock
+             off each other and both pick up spin from the hit */
+          var imp=-rvn*0.78;
+          d.vx+=imp*pxn;d.vy+=imp*pyn;
+          o.vx-=imp*pxn;o.vy-=imp*pyn;
           d.ry+=(Math.random()*120-60);
+          o.ry+=(Math.random()*120-60);
+          d.rx+=(Math.random()*90-45);o.rx+=(Math.random()*90-45);
         }
       }
     }
-    cnPlaceCube(d.el,d.u,d.v,0.9+0.2*((d.v+1)/2),0);
+    var hop=(d.hopT!=null&&d.hopT<0.5)?Math.abs(Math.cos(d.hopT*16))*13*(1-d.hopT/0.5):0;
+    cnPlaceCube(d.el,d.u,d.v,0.9+0.2*((d.v+1)/2),hop);
     cnSpin(i,d.rx,d.ry,d.rz);
     var spd2=Math.sqrt(d.vx*d.vx+d.vy*d.vy);
-    if(spd2<0.34||elapsed>3.1){
+    if(spd2<0.13||elapsed>4.2){
       d.mode="settle";d.setT=0;
       d.fu=d.u;d.fv=d.v;d.frx=d.rx;d.fry=d.ry;d.frz=d.rz;
       d.trx=Math.round(d.rx/360)*360;
@@ -20540,19 +21117,36 @@ var HS={
   fetch:function(k,cb){
     var self=this,now=Date.now();
     if(this.cache[k]&&now-this.cacheAt[k]<20000){cb(this.cache[k]);return;}
-    var col=(typeof OnlineAPI!=="undefined"&&OnlineAPI._col)?OnlineAPI._col():null;
-    if(!col||!OnlineAPI._uid){cb(null);return;}
-    OnlineAPI._timeout(col.limit(100).get(),7000).then(function(snap){
-      var list=[],wk=self.weekKey();
-      snap.forEach(function(doc){
-        var d=doc.data()||{},w=d["hsw_"+k];
-        list.push({uid:doc.id,name:(typeof obCleanName==="function"?obCleanName(d.name):d.name)||"プレイヤー",
-          v:typeof d["hs_"+k]==="number"?d["hs_"+k]:null,
-          wv:(w&&w.w===wk&&typeof w.v==="number")?w.v:null,
-          claimed:d["hsc_"+k]===wk});
+    var attempt=function(n){
+      var col=(typeof OnlineAPI!=="undefined"&&OnlineAPI._col)?OnlineAPI._col():null;
+      if(!col||!OnlineAPI._uid){
+        /* v169 fix — "not connected YET" is not "cannot connect".
+           The old code answered null instantly, so anyone who opened
+           the ranking before the (deferred) anonymous sign-in had
+           finished — or after the init had lost the SDK race — got
+           the offline message on a perfectly healthy connection.
+           Revive a latched-offline API once, then wait while it is
+           still connecting before deciding it is really offline. */
+        if(n===0&&typeof OnlineAPI!=="undefined"&&OnlineAPI._status==="offline"&&OnlineAPI.revive)OnlineAPI.revive();
+        if(n<6&&(typeof OnlineAPI==="undefined"||OnlineAPI._status!=="offline")){setTimeout(function(){attempt(n+1);},1200);return;}
+        cb(null);return;
+      }
+      OnlineAPI._timeout(col.limit(100).get(),7000).then(function(snap){
+        var list=[],wk=self.weekKey();
+        snap.forEach(function(doc){
+          var d=doc.data()||{},w=d["hsw_"+k];
+          list.push({uid:doc.id,name:(typeof obCleanName==="function"?obCleanName(d.name):d.name)||"プレイヤー",
+            v:typeof d["hs_"+k]==="number"?d["hs_"+k]:null,
+            wv:(w&&w.w===wk&&typeof w.v==="number")?w.v:null,
+            claimed:d["hsc_"+k]===wk});
+        });
+        self.cache[k]=list;self.cacheAt[k]=Date.now();cb(list);
+      }).catch(function(){
+        if(n<2)setTimeout(function(){attempt(n+1);},1500);
+        else cb(null);
       });
-      self.cache[k]=list;self.cacheAt[k]=Date.now();cb(list);
-    }).catch(function(){cb(null);});
+    };
+    attempt(0);
   },
   rewardFor:function(rank){for(var i=0;i<this.REW.length;i++)if(rank<=this.REW[i][0])return this.REW[i][1];return 0;},
   badges:function(){
@@ -20577,7 +21171,7 @@ var HS={
     $("hsMyBest").innerHTML="自分のベスト： <b>"+this.fmt(k,this.best(k))+"</b>　今週： <b>"+this.fmt(k,this.bestWeek(k))+"</b>"+(this.claimed(k)?"　（今週の報酬は受け取り済み）":"");
     var html="";
     if(!list){
-      html=this._loading?'<li class="hs-off">読み込み中…</li>':'<li class="hs-off">オンラインに接続できないため、ランキングは表示できません。<br>自分のベスト記録はこの端末に保存されています。</li>';
+      html=this._loading?'<li class="hs-off">読み込み中…</li>':'<li class="hs-off">オンラインに接続できないため、ランキングは表示できません。<br>自分のベスト記録はこの端末に保存されています。<br><button type="button" class="hs-retry" id="hsRetry">🔄 再接続してみる</button></li>';
       this._rows=null;
     }else{
       var rows=list.filter(function(r){return typeof r[field]==="number";});
@@ -20596,6 +21190,12 @@ var HS={
       this._rows=rows;
     }
     $("hsList").innerHTML=html;
+    var rb=$("hsRetry");
+    if(rb)rb.addEventListener("click",function(){
+      if(typeof OnlineAPI!=="undefined"&&OnlineAPI.revive)OnlineAPI.revive();
+      if(window.__npInitOnline)window.__npInitOnline();
+      self.open(k);
+    });
     $("hsRew").innerHTML="<b>🎁 週間ランキング報酬（パラコイン）</b><br>1位 <b>1,000</b> ／ 2位 <b>600</b> ／ 3位 <b>400</b> ／ 4〜5位 <b>250</b> ／ 6〜10位 <b>100</b><br><span class=\"hs-sm\">毎週リセット。報酬は各ゲーム・各週に1回だけ受け取れます。</span>";
     var btn=$("hsClaim"),note=$("hsNote");btn.hidden=true;note.textContent="";
     if(this.tab==="week"&&list&&this._rows){
@@ -20622,7 +21222,7 @@ var HS={
   },
   init:function(){
     var st=document.createElement("style");
-    st.textContent=".hs-bestline{font-weight:900;font-size:12.5px;color:#ffe98a;margin:8px 0 2px}.hs-rankbtn{display:block;margin:4px auto 2px;background:linear-gradient(180deg,#3a2470,#241248);color:#ffe98a;border:1.5px solid rgba(255,217,122,.65);border-radius:999px;font-weight:900;font-size:13px;padding:8px 18px;cursor:pointer}.hs-modal{position:fixed;inset:0;z-index:300;background:rgba(8,3,20,.72);display:flex;align-items:center;justify-content:center;padding:14px}.hs-modal[hidden]{display:none}.hs-sheet{background:linear-gradient(180deg,#2a1454,#170a30);border:1.5px solid rgba(255,217,122,.6);border-radius:18px;max-width:430px;width:100%;max-height:86dvh;overflow:auto;padding:16px;color:#fff}.hs-head{display:flex;justify-content:space-between;align-items:center;font-size:16px}.hs-head button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}.hs-tabs{display:flex;gap:8px;margin:10px 0}.hs-tabs button{flex:1;padding:8px;border-radius:999px;border:1.5px solid rgba(255,217,122,.5);background:transparent;color:#ffe98a;font-weight:900;cursor:pointer}.hs-tabs button.on{background:#ffd23f;color:#3a2403}.hs-mybest{font-size:12.5px;font-weight:800;color:#e9dcff;margin-bottom:8px}.hs-list{list-style:none;margin:0;padding:0}.hs-list li{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:5px;font-weight:800;font-size:13.5px}.hs-list li.me{background:rgba(255,210,63,.22);outline:1.5px solid #ffd23f}.hs-list li.hs-off{display:block;font-size:12.5px;line-height:1.7;color:#e9dcff}.hs-rk{color:#ffd23f;font-weight:900;min-width:38px}.hs-nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hs-vl{font-weight:900;color:#ffe98a}.hs-rew{margin-top:10px;font-size:13px;line-height:1.8;background:rgba(255,210,63,.10);border:1px dashed rgba(255,217,122,.5);border-radius:12px;padding:9px 11px}.hs-sm{font-size:11.5px;color:#cfc0f5}.hs-note{font-size:12.5px;font-weight:800;color:#ffe98a;min-height:1.4em}.hs-sheet .btn{width:100%;margin-top:8px}#hsClaim[hidden]{display:none}";
+    st.textContent=".hs-bestline{font-weight:900;font-size:12.5px;color:#ffe98a;margin:8px 0 2px}.hs-rankbtn{display:block;margin:4px auto 2px;background:linear-gradient(180deg,#3a2470,#241248);color:#ffe98a;border:1.5px solid rgba(255,217,122,.65);border-radius:999px;font-weight:900;font-size:13px;padding:8px 18px;cursor:pointer}.hs-modal{position:fixed;inset:0;z-index:300;background:rgba(8,3,20,.72);display:flex;align-items:center;justify-content:center;padding:14px}.hs-modal[hidden]{display:none}.hs-sheet{background:linear-gradient(180deg,#2a1454,#170a30);border:1.5px solid rgba(255,217,122,.6);border-radius:18px;max-width:430px;width:100%;max-height:86dvh;overflow:auto;padding:16px;color:#fff}.hs-head{display:flex;justify-content:space-between;align-items:center;font-size:16px}.hs-head button{background:none;border:none;color:#fff;font-size:18px;cursor:pointer}.hs-tabs{display:flex;gap:8px;margin:10px 0}.hs-tabs button{flex:1;padding:8px;border-radius:999px;border:1.5px solid rgba(255,217,122,.5);background:transparent;color:#ffe98a;font-weight:900;cursor:pointer}.hs-tabs button.on{background:#ffd23f;color:#3a2403}.hs-mybest{font-size:12.5px;font-weight:800;color:#e9dcff;margin-bottom:8px}.hs-list{list-style:none;margin:0;padding:0}.hs-list li{display:flex;gap:8px;align-items:center;padding:7px 9px;border-radius:10px;background:rgba(255,255,255,.06);margin-bottom:5px;font-weight:800;font-size:13.5px}.hs-list li.me{background:rgba(255,210,63,.22);outline:1.5px solid #ffd23f}.hs-list li.hs-off{display:block;font-size:12.5px;line-height:1.7;color:#e9dcff}.hs-rk{color:#ffd23f;font-weight:900;min-width:38px}.hs-nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hs-vl{font-weight:900;color:#ffe98a}.hs-rew{margin-top:10px;font-size:13px;line-height:1.8;background:rgba(255,210,63,.10);border:1px dashed rgba(255,217,122,.5);border-radius:12px;padding:9px 11px}.hs-sm{font-size:11.5px;color:#cfc0f5}.hs-note{font-size:12.5px;font-weight:800;color:#ffe98a;min-height:1.4em}.hs-retry{margin-top:9px;background:rgba(255,210,63,.16);border:1.5px solid rgba(255,217,122,.65);color:#ffe98a;border-radius:999px;font-weight:900;font-size:12.5px;padding:8px 18px;cursor:pointer;min-height:40px}.hs-sheet .btn{width:100%;margin-top:8px}#hsClaim[hidden]{display:none}";
     document.head.appendChild(st);
     var mo=document.createElement("div");
     mo.className="hs-modal";mo.id="hsModal";mo.hidden=true;
@@ -21261,6 +21861,36 @@ body.gfs #rnStage{background:
 body.gfs #rnStage .vpad{position:relative;left:auto;right:auto;bottom:auto;
   flex:none;width:100%;margin-top:14px;padding:0 18px}
 #rnStage .rn-side{top:56px;right:max(6px,calc(50% - 206px))}
+</style>
+<style>
+/* ============================================================
+   v180 — rensa: the board takes the largest size that fits
+   (6x12 ratio untouched), NEXT parked in the side space next
+   to the board, and the dead space under the board trimmed.
+   ============================================================ */
+#rnStage{--rnbw:min(calc(100vw - 100px),calc((100dvh - 238px)*.5217),336px)}
+#rnStage canvas{width:var(--rnbw);height:auto;align-self:flex-start;margin:8px 0 0 calc(50% - var(--rnbw)/2 - 38px)}
+#rnStage .rn-side{top:52px;right:auto;left:calc(50% + var(--rnbw)/2 - 38px + 10px)}
+</style>
+<style>
+/* ============================================================
+   v182 — one obvious way back to the arcade, in the same place
+   in every game: a fat gold-rimmed pill at the top-left of the
+   page view, and a bigger labelled "✕ 終了" pill at the
+   top-right of every fullscreen stage. The per-game slimming
+   overrides are all lifted to the same size.
+   ============================================================ */
+.mg-back,
+#mgSuika .mg-back,#mgMatch3 .mg-back,#mgRensa .mg-back,#mgChinchiro .mg-back,
+#mgIndian .mg-back,#mgHighLow .mg-back,#mgCount101 .mg-back,#mgFortune .mg-back,
+#mgFantasy .mg-back,#mgQuest .mg-back,#mgCandy .mg-back{
+  display:inline-flex;align-items:center;
+  background:linear-gradient(180deg,rgba(96,54,150,.92),rgba(52,26,92,.92));
+  border:1.5px solid rgba(255,217,122,.7);color:#ffe9a8;
+  font-size:13.5px;font-weight:900;letter-spacing:.02em;
+  padding:9px 15px;min-height:42px;border-radius:99px;
+  margin:2px 0 6px;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
+.rt-exit{min-height:42px;padding:9px 16px;font-size:13px;background:rgba(10,3,20,.78);border:1.5px solid rgba(255,255,255,.65);box-shadow:0 3px 10px rgba(0,0,0,.4)}
 </style>
 <style>
 /* ============================================================
@@ -23562,7 +24192,7 @@ window.__fzReset=function(){
   var ov=$("fzOverlay");
   if(ov){
     ov.querySelector(".rt-ov-ttl").textContent="ファンタジースカイ";
-    ov.querySelector(".rt-ov-tx").innerHTML="翼で空を左右自由に飛び回り、レーダーを頼りに基地を全部壊そう！<br>敵を倒してコインを集め、気球ショップでパワーアップ ― 基地を全滅させるとボスが現れる！";
+    ov.querySelector(".rt-ov-tx").innerHTML="翼で空を左右自由に飛び回り、レーダーを頼りに基地を全部壊そう！<br>ショットは一番近い敵へ自動で狙う（オート照準）から、上下の敵も狙える！<br>敵を倒してコインを集め、気球ショップでパワーアップ ― 基地を全滅させるとボスが現れる！";
     ov.hidden=false;
   }
   var sb=$("fzStartBtn");if(sb)sb.textContent="▶ スタート";
@@ -23933,20 +24563,44 @@ function fzUpdate(){
     return;
   }
   if(FZ.state!=="play")return;
-  /* firing : hold A, auto-repeat, direction = facing */
+  /* firing : hold A, auto-repeat, AUTO-AIM (v168, Hashi's request —
+     shots used to fly only along the facing, so enemies above/below
+     were nearly impossible to hit). Each volley picks the nearest
+     ON-SCREEN target — enemy, base or boss — and fires straight at
+     it in any direction (up / down / diagonal included). With no
+     target on screen it falls back to the old facing shot. The shop
+     spread levels fan out AROUND the aimed direction : Lv2 twin =
+     two parallel barrels across the aim line, Lv3 / Lv4 = angle
+     fans with the same spread the horizontal versions had. */
   if(FZ.fireT>0)FZ.fireT--;
   if(kx.a&&FZ.fireT<=0){
     FZ.fireT=[9,8,8,10][FZ.shot-1];
-    var nx=FZ.x+FZ.face*32,ny=FZ.y-4,bs=7.2;
+    var bs=7.2,aimA=null,bestD=Infinity,aimX=0;
+    var consider=function(px,py){
+      if(px<FZ.cam-24||px>FZ.cam+VW+24||py<24||py>GY+10)return;
+      var ddx=px-FZ.x,ddy=py-FZ.y,dd=ddx*ddx+ddy*ddy;
+      if(dd<bestD){bestD=dd;aimX=px;aimA=Math.atan2(ddy,ddx);}
+    };
+    FZ.enemies.forEach(function(e){if(!e.dead)consider(e.x,e.y);});
+    FZ.bases.forEach(function(bt){if(!bt.dead)consider(bt.x,GY-62);});
+    if(FZ.boss&&FZ.phase==="boss")consider(FZ.boss.x,FZ.boss.y);
+    if(aimA===null)aimA=FZ.face>=0?0:Math.PI;
+    else if(Math.abs(aimX-FZ.x)>12)FZ.face=aimX>FZ.x?1:-1;
+    var ca=Math.cos(aimA),sa=Math.sin(aimA);
+    var nx=FZ.x+ca*32,ny=FZ.y+sa*32;
+    var shoot=function(off,ox,oy,r){
+      var a2=aimA+off;
+      FZ.bullets.push({x:nx+ox,y:ny+oy,vx:Math.cos(a2)*bs,vy:Math.sin(a2)*bs,r:r,life:0,dead:false});
+    };
     if(FZ.shot===1){
-      FZ.bullets.push({x:nx,y:ny,vx:FZ.face*bs,vy:0,r:4,life:0,dead:false});
+      shoot(0,0,0,4);
     }else if(FZ.shot===2){
-      FZ.bullets.push({x:nx,y:ny-8,vx:FZ.face*bs,vy:0,r:4,life:0,dead:false});
-      FZ.bullets.push({x:nx,y:ny+7,vx:FZ.face*bs,vy:0,r:4,life:0,dead:false});
+      shoot(0,-sa*8,ca*8,4);
+      shoot(0,sa*8,-ca*8,4);
     }else if(FZ.shot===3){
-      [-1.05,0,1.05].forEach(function(vy){FZ.bullets.push({x:nx,y:ny,vx:FZ.face*bs,vy:vy,r:4,life:0,dead:false});});
+      [-0.145,0,0.145].forEach(function(off){shoot(off,0,0,4);});
     }else{
-      [-1.9,-0.95,0,0.95,1.9].forEach(function(vy){FZ.bullets.push({x:nx,y:ny,vx:FZ.face*bs,vy:vy,r:5,life:0,dead:false});});
+      [-0.26,-0.13,0,0.13,0.26].forEach(function(off){shoot(off,0,0,5);});
     }
   }
   FZ.bullets.forEach(function(b){b.x+=b.vx;b.y+=b.vy;b.life++;});
@@ -25577,6 +26231,38 @@ pqHud();
 .cd-stg small{display:block;font-size:9.5px;color:#ffd23f;letter-spacing:.08em;min-height:12px}
 .cd-stg.sel{border-color:#ffd23f;background:linear-gradient(180deg,#a03d78,#5c1d54);box-shadow:0 0 0 2px rgba(255,210,63,.5)}
 .cd-stg.lock{opacity:.42;cursor:default}
+/* v178: candy stage map + special-candy intro */
+#cdOverlay .kv-img{display:none}
+.cd-map{position:relative;width:100%;max-width:330px;height:224px;margin:2px auto;background:radial-gradient(120% 90% at 50% 0%,rgba(150,80,200,.4),rgba(30,10,50,0) 70%),linear-gradient(180deg,rgba(56,22,90,.92),rgba(28,11,54,.94));border:1.5px solid rgba(255,217,122,.35);border-radius:16px;overflow:hidden}
+.cd-map-svg{position:absolute;inset:0;width:100%;height:100%}
+.cd-map-svg polyline{fill:none;stroke:rgba(255,233,168,.55);stroke-width:6;stroke-dasharray:1 11;stroke-linecap:round}
+.cd-node{position:absolute;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:linear-gradient(180deg,#5a2a72,#341650);color:#ffe9f6;font-family:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05;padding:0;z-index:2}
+.cd-node b{font-size:15px}
+.cd-node small{font-size:7.5px;color:#ffd76e;letter-spacing:-1px}
+.cd-node.done{background:linear-gradient(180deg,#ffca3a,#e08a00);color:#4a2400;border-color:#ffe9a8}
+.cd-node.done small{color:#7a4a00}
+.cd-node.cur{animation:cdPulse 1.1s ease-in-out infinite;border-color:#ffd23f}
+.cd-node.sel{box-shadow:0 0 0 3px #fff,0 0 14px rgba(255,210,63,.85)}
+.cd-node.lock{opacity:.45;cursor:default;font-size:14px}
+.cd-new{position:absolute;top:-7px;right:-11px;background:#ff4d6d;color:#fff;font-size:8px;font-weight:900;font-style:normal;padding:2px 5px;border-radius:8px;transform:rotate(10deg)}
+@keyframes cdPulse{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.14)}}
+.cd-intro-ttl{font-size:20px}
+.cd-intro-demo{display:flex;flex-direction:column;gap:9px;align-items:center}
+.cd-demo-row{display:flex;align-items:center;gap:5px}
+.cd-demo-arrow{font-size:19px;color:#ffd76e;font-weight:900}
+.cd-dc{position:relative;width:38px;height:38px;display:inline-block;flex:none}
+.cd-dc img{width:100%;height:100%;display:block}
+.cd-dc.sm{width:25px;height:25px}
+.cd-dc-stripes{position:absolute;inset:0;background:repeating-linear-gradient(180deg,transparent 0 8px,rgba(255,255,255,.92) 8px 13px,transparent 13px 21px);border-radius:8px;pointer-events:none}
+.cd-dc-wl,.cd-dc-wr{position:absolute;top:50%;width:0;height:0;border-top:7px solid transparent;border-bottom:7px solid transparent;pointer-events:none}
+.cd-dc-wl{left:-6px;transform:translateY(-50%);border-right:9px solid #fff}
+.cd-dc-wr{right:-6px;transform:translateY(-50%);border-left:9px solid #fff}
+.cd-fx{display:flex;gap:3px;padding:6px;border-radius:10px;background:rgba(255,210,63,.13);border:1.5px dashed rgba(255,210,63,.6);align-items:center;justify-content:center}
+.cd-fx.grid{display:grid;grid-template-columns:repeat(3,25px)}
+.cd-fx.grid4{display:grid;grid-template-columns:repeat(4,25px)}
+.cd-fx .lit{filter:brightness(1.55) drop-shadow(0 0 5px #ffd23f)}
+.cd-fx .dim{opacity:.18}
+.cd-fx-cap{font-size:12.5px;font-weight:900;color:#ffe9a8}
 .cd-stg:active:not(.lock){transform:scale(.96)}
 .cd-endov[hidden]{display:none}
 .cd-endov .rt-ov-in{justify-content:center;gap:8px}
@@ -25616,7 +26302,7 @@ function cdBangShow(txt){
 }
 
 /* ---------------- persistent progress ---------------- */
-function cdDefaultSave(){return {unlocked:1,stars:{},sel:1};}
+function cdDefaultSave(){return {unlocked:1,stars:{},sel:1,seen:{}};}
 if(typeof SAVE_FIELDS!=="undefined"&&SAVE_FIELDS.indexOf("cdSave")<0)SAVE_FIELDS.push("cdSave");
 if(!S.cdSave||typeof S.cdSave!=="object")S.cdSave=cdDefaultSave();
 try{
@@ -25800,7 +26486,10 @@ function cdAnalyze(runs){
   var cellRuns={},i,j;
   runs.forEach(function(run,idx){run.cells.forEach(function(cl){var k=cl.r+","+cl.c;if(!cellRuns[k])cellRuns[k]={};cellRuns[k][run.dir]=idx;});});
   var usedRun={},creations=[],creationKeys={};
-  Object.keys(cellRuns).forEach(function(k){
+  /* v178: specials unlock progressively — stripe from stage 3,
+     wrap from stage 5, color bomb from stage 7. Before that,
+     long runs just clear (or fall back to a stripe). */
+  if(CD.stage>=5)Object.keys(cellRuns).forEach(function(k){
     var e=cellRuns[k];
     if(e.h!=null&&e.v!=null){
       var p=k.split(","),r=+p[0],c=+p[1];
@@ -25811,9 +26500,10 @@ function cdAnalyze(runs){
   runs.forEach(function(run,idx){
     if(usedRun[idx])return;
     if(run.len<4)return;
+    if(CD.stage<3)return;
     var cell=cdPickCell(run),k=cell.r+","+cell.c;
     if(creationKeys[k])return;
-    creations.push({r:cell.r,c:cell.c,kind:run.len>=5?"bomb":(run.dir==="h"?"sh":"sv"),tile:CD.G[cell.r][cell.c]});
+    creations.push({r:cell.r,c:cell.c,kind:(run.len>=5&&CD.stage>=7)?"bomb":(run.dir==="h"?"sh":"sv"),tile:CD.G[cell.r][cell.c]});
     creationKeys[k]=1;
   });
   var set={};
@@ -26008,19 +26698,29 @@ function cdTrySwap(r1,c1,r2,c2){
 }
 
 /* ---------------- stage flow ---------------- */
+/* v178: stage select is a winding map — gold = cleared, pulsing =
+   current, grey = locked; stars ride under each number. */
+var CD_DEBUT={3:"stripe",5:"wrap",7:"bomb"};
+function cdNodePos(i){return {x:50+34*Math.sin(i*1.02),y:90-i*8.9};}
 function cdRenderStages(){
   var host=$("cdStages"); if(!host)return;
-  host.innerHTML="";
+  var old=host.querySelectorAll(".cd-node"); for(var q=0;q<old.length;q++)old[q].remove();
+  var pts=[],i;
+  for(i=0;i<10;i++){var p=cdNodePos(i);pts.push((p.x*3)+","+(p.y*4));}
+  var pl=$("cdMapPath"); if(pl)pl.setAttribute("points",pts.join(" "));
   for(var n=1;n<=10;n++){
     (function(n){
+      var i=n-1,p=cdNodePos(i);
       var b=document.createElement("button");
       b.type="button";
-      var locked=n>SV.unlocked;
-      b.className="cd-stg"+(n===SV.sel?" sel":"")+(locked?" lock":"");
+      var locked=n>SV.unlocked,cleared=(SV.stars[n]||0)>0||n<SV.unlocked,current=n===SV.unlocked&&!cleared;
+      b.className="cd-node"+(cleared?" done":current?" cur":"")+(n===SV.sel?" sel":"")+(locked?" lock":"");
+      b.style.left=p.x+"%"; b.style.top=p.y+"%";
       var st=SV.stars[n]||0,ss="";
-      for(var i=0;i<3;i++)ss+=i<st?"★":"☆";
-      b.innerHTML=(locked?"🔒":n)+"<small>"+(locked?"":ss)+"</small>";
-      b.setAttribute("aria-label","ステージ"+n+(locked?"（未開放）":""));
+      for(var j=0;j<3;j++)ss+=j<st?"★":"☆";
+      var isNew=CD_DEBUT[n]&&!(SV.seen&&SV.seen[CD_DEBUT[n]])&&!locked;
+      b.innerHTML=(locked?"🔒":"<b>"+n+"</b>")+(locked?"":"<small>"+ss+"</small>")+(isNew?'<i class="cd-new">NEW</i>':"");
+      b.setAttribute("aria-label","ステージ"+n+(locked?"（未開放）":cleared?"（クリア済み）":""));
       if(!locked)b.addEventListener("click",function(){SV.sel=n;cdSaveSave();cdShowSelect();});
       host.appendChild(b);
     })(n);
@@ -26028,7 +26728,70 @@ function cdRenderStages(){
   var tx=$("cdOvTx"),st=CD_STAGES[SV.sel-1],g=st.goal,parts=[];
   if(g.score)parts.push("スコア "+g.score.toLocaleString()+"点");
   if(g.jelly)parts.push("ゼリー "+g.jelly+"個 全消し");
-  if(tx)tx.textContent="ステージ"+SV.sel+" ― "+st.moves+"手以内に "+parts.join(" ＆ ")+" を目指そう！ 4つそろえで縞々、L字・T字で包み、5つそろえでカラーボムが出るよ。";
+  var spTx=SV.sel>=7?"特殊キャンディ： ストライプ・包み・カラーボムが作れる":SV.sel>=5?"特殊キャンディ： ストライプ・包みが作れる":SV.sel>=3?"特殊キャンディ： ストライプが作れる（4つそろえ）":"この面は基本キャンディだけ。3つそろえて消そう";
+  if(CD_DEBUT[SV.sel]&&!(SV.seen&&SV.seen[CD_DEBUT[SV.sel]]))spTx="✨ 新しい特殊キャンディが登場する面だよ！";
+  if(tx)tx.textContent="ステージ"+SV.sel+" ― "+st.moves+"手以内に "+parts.join(" ＆ ")+" を目指そう！ "+spTx+"。";
+}
+/* v178: first-time intro for each special candy — picture-first:
+   how to make it (candies -> arrow -> special) and what it does. */
+function cdDemoCandy(t,mod,sm){
+  var s='<span class="cd-dc'+(sm?" sm":"")+'"><img src="assets/cd_c'+t+'.webp" alt="">';
+  if(mod==="sh")s+='<i class="cd-dc-stripes"></i>';
+  if(mod==="wrap")s+='<i class="cd-dc-wl"></i><i class="cd-dc-wr"></i>';
+  return s+"</span>";
+}
+function cdDemoHTML(kind){
+  var h="",i;
+  if(kind==="stripe"){
+    h+='<div class="cd-demo-row">';
+    for(i=0;i<4;i++)h+=cdDemoCandy(1);
+    h+='<span class="cd-demo-arrow">➜</span>'+cdDemoCandy(1,"sh")+'</div>';
+    h+='<div class="cd-fx">';
+    var row=[2,4,1,3,5,0,2,4];
+    for(i=0;i<8;i++)h+='<span class="lit" style="display:inline-block">'+cdDemoCandy(row[i],i===2?"sh":"",1)+'</span>';
+    h+='</div><p class="cd-fx-cap">マッチすると その列が まるごと消える！</p>';
+  }else if(kind==="wrap"){
+    h+='<div class="cd-demo-row"><div class="cd-fx grid">';
+    var L=[1,0,0,1,0,0,1,1,1];
+    for(i=0;i<9;i++)h+=L[i]?cdDemoCandy(3,"",1):'<span class="cd-dc sm dim"></span>';
+    h+='</div><span class="cd-demo-arrow">➜</span>'+cdDemoCandy(3,"wrap")+'</div>';
+    h+='<div class="cd-fx grid">';
+    for(i=0;i<9;i++)h+='<span class="lit" style="display:inline-block">'+cdDemoCandy((i*2+1)%6,"",1)+'</span>';
+    h+='</div><p class="cd-fx-cap">マッチすると まわりの 3×3 が消える！</p>';
+  }else{
+    h+='<div class="cd-demo-row">';
+    for(i=0;i<5;i++)h+=cdDemoCandy(4);
+    h+='<span class="cd-demo-arrow">➜</span><span class="cd-dc"><img src="assets/cd_bomb.webp" alt=""></span></div>';
+    h+='<div class="cd-fx grid4">';
+    var mix=[1,4,2,1,3,1,5,2,1,0,4,1,2,1,3,5];
+    for(i=0;i<16;i++)h+='<span class="'+(mix[i]===1?"lit":"")+'" style="display:inline-block">'+cdDemoCandy(mix[i],"",1)+'</span>';
+    h+='</div><p class="cd-fx-cap">となりのキャンディと入れ替えると 同じ色が全部消える！</p>';
+  }
+  return h;
+}
+var CD_INTRO_TX={
+  stripe:{ttl:"✨ NEW！ ストライプキャンディ",tx:"同じ色を4つそろえるとストライプに変身！ マッチすると、タテ or ヨコ 1列をまとめて消すよ。ゼリー消しに大活躍。"},
+  wrap:{ttl:"✨ NEW！ 包みキャンディ",tx:"L字・T字に5つそろえると包みキャンディに！ マッチすると、まわりの3×3をまとめて消すよ。"},
+  bomb:{ttl:"✨ NEW！ カラーボム",tx:"まっすぐ5つそろえるとカラーボムに！ となりのキャンディと入れ替えると、その色を全部消す最強アイテム。"}
+};
+var cdPendingStage=0;
+function cdShowIntro(kind){
+  var d=CD_INTRO_TX[kind]; if(!d)return;
+  $("cdIntroTtl").textContent=d.ttl;
+  $("cdIntroDemo").innerHTML=cdDemoHTML(kind);
+  $("cdIntroTx").textContent=d.tx;
+  var ov=$("cdIntro"); if(ov)ov.style.display="";
+}
+function cdTryStart(n){
+  var kind=CD_DEBUT[n];
+  if(kind&&!(SV.seen&&SV.seen[kind])){
+    if(!SV.seen)SV.seen={};
+    SV.seen[kind]=1; SV.sel=n; cdSaveSave();
+    cdPendingStage=n;
+    cdShowIntro(kind);
+    return;
+  }
+  cdStart(n);
 }
 function cdShowSelect(){
   CD.playing=false; CD.over=false;
@@ -26262,8 +27025,9 @@ function cdStop(){
 })();
 
 /* ---------------- buttons / navigation / rankings ---------------- */
-window.__on("cdStartBtn",function(){cdStart(SV.sel);});
-window.__on("cdNextBtn",function(){if(CD.stage<10)cdStart(CD.stage+1);});
+window.__on("cdStartBtn",function(){cdTryStart(SV.sel);});
+window.__on("cdNextBtn",function(){if(CD.stage<10)cdTryStart(CD.stage+1);});
+window.__on("cdIntroBtn",function(){var ov=$("cdIntro");if(ov)ov.style.display="none";cdStart(cdPendingStage||SV.sel);});
 window.__on("cdRetryBtn",function(){cdStart(CD.stage);});
 window.__on("cdSelectBtn",function(){cdShowSelect();});
 window.__on("cdBack",function(){cdStop();mgShow("hub");});
