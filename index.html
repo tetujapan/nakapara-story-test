@@ -1866,6 +1866,47 @@ footer{color:#8d76b8}
 #bfBanner .ue-stack{position:relative;inset:auto;height:132px;justify-content:flex-start;padding-top:6px}
 #bfBanner .ue-num{font-size:34px}
 #bfBanner .ue-num.total{font-size:42px}
+/* ---------- v182 — clear celebrations rebuilt (Hashi round 2) :
+   the 「面クリア！」 text-don is abolished in the store battle and
+   Angel Wing, and every clear in this batch (solitaire / store
+   battle / Angel Wing / sky shooting / fantasy sky) now stages
+   the same way : a centred clear panel whose centrepiece is the
+   photographed クリア！ image lettering (assets/bang_clear.webp),
+   the bonus stacking UNDER it in its own in-flow space, and the
+   next-stage line appearing only after the total has landed —
+   no two texts ever share one spot again. Sky confetti is
+   confined below the HUD and (in code) to the side bands, so it
+   can never rain over the HUD or the clear lettering. */
+.bf-banner .bf-bang{text-align:center;width:100%;font-size:min(52px,11.5vw)}
+.clr-panel{display:flex;flex-direction:column;align-items:center;gap:7px;width:100%;padding:0 16px}
+.clr-bang-img{width:min(74%,320px);height:auto;animation:hintSlam .45s cubic-bezier(.2,2,.4,1) both;filter:drop-shadow(0 10px 22px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(255,180,40,.45))}
+.clr-bang-img[hidden]{display:none}
+.clr-wave{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:19px;color:#fff;text-shadow:0 2px 0 rgba(60,10,90,.9),0 0 14px rgba(160,90,255,.8);letter-spacing:.06em;text-align:center}
+#rtBanner .ue-stack,#fzBanner .ue-stack{position:relative;inset:auto;height:118px;justify-content:flex-start;padding-top:4px}
+#rtBanner .ue-num,#fzBanner .ue-num{font-size:32px}
+#rtBanner .ue-num.total,#fzBanner .ue-num.total{font-size:40px}
+#tbStage .mg-confetti,#fzStage .mg-confetti{top:52px}
+#tbBangTx.mini,#fzBangTx.mini{font-size:23px}
+#fzBanner{justify-content:flex-start;padding-top:11%}
+#fzStage .rt-hud span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+body.gfs #fzStage .rt-hud{padding-right:118px}
+#fzHudInfo{flex:1;text-align:center}
+/* solitaire clear panel : every figure lives inside the panel,
+   never over a card; the record slams in one line at a time */
+.so-winov{gap:12px;background:rgba(10,3,22,.84)}
+.so-win-bang{width:min(82%,330px);height:auto;animation:hintSlam .5s cubic-bezier(.2,2,.4,1) both;filter:drop-shadow(0 12px 24px rgba(0,0,0,.6)) drop-shadow(0 0 34px rgba(255,180,40,.5))}
+.so-panel{width:min(86%,320px);background:linear-gradient(180deg,rgba(38,20,70,.96),rgba(16,7,34,.97));border:1.5px solid rgba(255,217,122,.75);border-radius:14px;padding:12px 18px 13px;box-shadow:0 14px 30px rgba(0,0,0,.55)}
+.so-row{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:3px 0;font-weight:900;font-size:15px;color:#e9defc;opacity:0}
+.so-row.show{opacity:1;animation:ueSlam .34s cubic-bezier(.2,2.1,.4,1) both}
+.so-row b{font-family:"M PLUS Rounded 1c",sans-serif;font-size:19px;color:#fff;white-space:nowrap}
+.so-row.total{border-top:1.5px solid rgba(255,217,122,.55);margin-top:5px;padding-top:8px;color:#ffe9a8}
+.so-row.total b{font-size:27px;color:#ffd23f;text-shadow:0 2px 0 rgba(140,60,0,.7)}
+.so-best{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:16px;color:#50350a;background:linear-gradient(180deg,#ffe98a,#f0a90c);border-radius:99px;padding:4px 16px 5px;box-shadow:0 0 18px rgba(255,200,60,.75);animation:hintSlam .45s cubic-bezier(.2,2,.4,1) both}
+.so-best[hidden]{display:none}
+/* plate button : the photographed plate (plain centre, ornament
+   only on the rim — the house rule) carries the label */
+.plate-btn{border:none;background:url("assets/btn_plate_main.webp") 50% 50%/100% 100% no-repeat;color:#ffe9a8;font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:16.5px;letter-spacing:.05em;min-width:236px;min-height:62px;padding:16px 42px;cursor:pointer;text-shadow:0 2px 4px rgba(0,0,0,.65);box-shadow:0 10px 20px rgba(0,0,0,.45)}
+.plate-btn:active{transform:scale(.96)}
 /* v179 — sky-shooting stage wipe (Hashi : 面の切り替わりが分か
    りにくい) : a dark shutter sweeps the whole stage between the
    CLEAR banner and the next STAGE announcement, so the sky swap
@@ -3550,7 +3591,7 @@ img{-webkit-user-drag:none}
       <div class="rt-stage" id="rtStage">
         <div class="rt-hud"><span id="rtHudScore">SCORE 0</span><span id="rtHudWave">WAVE 1</span><span id="rtHudCoin">🪙 0</span><span id="rtHudLife">❤️❤️❤️</span></div>
         <canvas id="rtCanvas" width="480" height="920"></canvas>
-        <div class="bf-banner" id="rtBanner" hidden><div class="bf-bang">面クリア！</div><div class="bf-sub" id="rtBannerSub"></div><div id="rtUe" hidden></div></div>
+        <div class="bf-banner" id="rtBanner" hidden><div class="clr-panel"><img class="clr-bang-img" src="assets/bang_clear.webp" alt="クリア！"><div class="clr-wave" id="rtWaveTx"></div><div id="rtUe" hidden></div><div class="bf-sub" id="rtBannerSub"></div></div></div>
         <div class="rt-overlay" id="rtOverlay">
           <div class="rt-ov-in">
             <img loading="lazy" decoding="async" class="kv-img" src="assets/kv_battle_instore.webp" alt="Lit店内バトル ― 迷惑客をひっくり返す主人公" style="object-position:50% 60%">
@@ -3596,7 +3637,7 @@ img{-webkit-user-drag:none}
         <div class="rt-hud"><span id="tbHudScore">SCORE 0</span><span id="tbHudPow">SHOT Lv.1</span><span id="tbHudLife">❤️❤️❤️</span></div>
         <canvas id="tbCanvas" width="360" height="690"></canvas>
         <div class="mg-confetti" id="tbConfetti"></div>
-        <div class="bf-banner" id="tbBanner" hidden><div class="bf-bang" id="tbBangTx">STAGE 1</div><div class="bf-sub" id="tbBangSub"></div></div>
+        <div class="bf-banner" id="tbBanner" hidden><div class="clr-panel"><img class="clr-bang-img" id="tbBangImg" src="assets/bang_clear.webp" alt="クリア！" hidden><div class="bf-bang" id="tbBangTx">STAGE 1</div><div class="bf-sub" id="tbBangSub"></div></div></div>
         <div class="tb-wipe" id="tbWipe"></div>
         <div class="rt-overlay" id="tbOverlay">
           <div class="rt-ov-in">
@@ -3629,7 +3670,7 @@ img{-webkit-user-drag:none}
       <div class="rt-stage" id="fzStage">
         <div class="rt-hud"><span id="fzHudScore">SCORE 0</span><span id="fzHudInfo">STAGE 1</span><span id="fzHudGold">🪙 0 G</span><span id="fzHudLife">❤️❤️❤️</span></div>
         <canvas id="fzCanvas" width="360" height="640"></canvas>
-        <div class="bf-banner" id="fzBanner" hidden><div class="bf-bang" id="fzBangTx">STAGE 1</div><div class="bf-sub" id="fzBangSub"></div><div id="fzUe2" hidden></div></div>
+        <div class="bf-banner" id="fzBanner" hidden><div class="clr-panel"><img class="clr-bang-img" id="fzBangImg" src="assets/bang_clear.webp" alt="クリア！" hidden><div class="bf-bang" id="fzBangTx">STAGE 1</div><div class="bf-sub" id="fzBangSub"></div><div id="fzUe2" hidden></div></div></div>
         <div class="mg-confetti" id="fzConfetti"></div>
         <div class="rt-overlay" id="fzOverlay">
           <div class="rt-ov-in">
@@ -3778,7 +3819,7 @@ img{-webkit-user-drag:none}
       <div class="rt-stage" id="bfStage">
         <div class="rt-hud"><span id="bfHudScore">SCORE 0</span><span id="bfHudWave">WAVE 1</span><span id="bfHudLife">🪽🪽 ❤️❤️❤️</span></div>
         <canvas id="bfCanvas" width="480" height="920"></canvas>
-        <div class="bf-banner" id="bfBanner" hidden><div class="bf-bang" id="bfBangTx">面クリア！</div><div class="bf-sub" id="bfBangSub"></div><div id="bfUe" hidden></div></div>
+        <div class="bf-banner" id="bfBanner" hidden><div class="clr-panel"><img class="clr-bang-img" src="assets/bang_clear.webp" alt="クリア！"><div class="clr-wave" id="bfBangTx"></div><div id="bfUe" hidden></div><div class="bf-sub" id="bfBangSub"></div></div></div>
         <div class="rt-overlay" id="bfOverlay">
           <div class="rt-ov-in">
             <img loading="lazy" decoding="async" class="kv-img" src="assets/kv_wing.webp" alt="エンジェルウィング ― 白い羽でカラスに挑む主人公" style="object-position:50% 38%">
@@ -3885,11 +3926,12 @@ img{-webkit-user-drag:none}
         <div id="soFly"></div>
         <div class="mg-confetti" id="soConfetti"></div>
         <div class="so-winov" id="soWin" hidden>
-          <p class="so-win-ttl">🎉 クリア！</p>
-          <p class="so-win-tx" id="soWinTx"></p>
+          <img class="so-win-bang" src="assets/bang_clear.webp" alt="クリア！">
+          <div class="so-best" id="soBest" hidden>🏆 ベスト更新！</div>
+          <div class="so-panel" id="soPanel"></div>
           <div id="soUe" hidden></div>
           <div class="btnrow" style="justify-content:center">
-            <button type="button" class="btn gold" id="soAgain">もう一局</button>
+            <button type="button" class="plate-btn" id="soAgain">もう一局</button>
             <button type="button" class="btn ghost" id="soToHub">ゲーセン一覧へ</button>
           </div>
         </div>
@@ -8314,7 +8356,7 @@ function drawDrunk(g,x,y,u,opt){
 var SDIMG={},ENIMG={},CLIMBIMG={};
 (function(){
   for(var i=0;i<SDCHARS.length;i++){(function(c){var im=new Image();im.src="assets/sd_"+c.id+".webp";SDIMG[c.id]=im;})(SDCHARS[i]);}
-  ["drunk","phone","papa","drone","crow","press"].forEach(function(k){var im=new Image();im.src="assets/en_"+k+".webp";ENIMG[k]=im;});
+  ["drunk","phone","papa","drone","crow","press","camwing","flash"].forEach(function(k){var im=new Image();im.src="assets/en_"+k+".webp";ENIMG[k]=im;});
   /* climber : Paradise from behind, gripping the wall — frame 1 has
      the left hand up, frame 2 the right hand up */
   ["climb1","climb2"].forEach(function(k){var im=new Image();im.src="assets/sd_"+k+".webp";CLIMBIMG[k]=im;});
@@ -9866,16 +9908,23 @@ function rtBonk(plat,bx){
        timer is topped up so it cannot recover mid-flight. */
     var away=ecx>=plat.bounceX?1:-1;
     if(e.state==="flipped"){
-      e.vy=-(2.4+4.0*pw);
-      e.vx=away*(1.2+3.0*pw);
+      /* v182 — launch tamed (Hashi : 飛びすぎ) : the v179/v170
+         numbers threw enemies clean off the stage (apex ~57px
+         and ~150px of travel). The shove is now about half :
+         apex ~30px, travel ~70px at the very closest hit, so a
+         bonked enemy stays in the bar and the fight continues.
+         Direction-from-hit-point and stunned-enemies-move are
+         unchanged. */
+      e.vy=-(1.9+2.8*pw);
+      e.vx=away*(0.9+2.0*pw);
       e.ground=false;e.plat=null;
       e.flipT=Math.max(e.flipT,110);
       return;
     }
     e.bvx=e.vx;e.bdir=away;
     e.state="bounced";
-    e.vy=-(2.6+4.6*pw);
-    e.vx=away*(1.4+3.4*pw);
+    e.vy=-(2.0+3.2*pw);
+    e.vx=away*(0.9+2.2*pw);
     e.ground=false;e.plat=null;
     e.flipLand=pw>=0.42;
     e.spin=0;
@@ -10154,13 +10203,20 @@ function rtUpdate(){
   var rtRemaining=RT.enemies.some(function(e){return e.state==="walk"||e.state==="flipped"||e.state==="kicked"||e.state==="bounced";});
   if(RT.spawned>=rtWaveCount()&&!rtRemaining){
     /* same house staging as Angel Wing : charge, slam, stack */
-    RT.state="clear";RT.clearT=215;
-    $("rtBannerSub").textContent="WAVE "+RT.wave+" クリア ― 次は WAVE "+(RT.wave+1)+"（敵が増えて速くなる）";
+    RT.state="clear";RT.clearT=305;
+    /* v182 — the 面クリア！ text-don is gone : the clear panel
+       (photographed クリア！ lettering + WAVE line) slams in,
+       the bonus stacks UNDER it in its own space, and the
+       next-WAVE line appears only after the total has landed */
+    $("rtWaveTx").textContent="WAVE "+RT.wave+" クリア！";
+    $("rtBannerSub").textContent="";
     var rst=$("rtStage");rst.classList.remove("charge");void rst.offsetWidth;rst.classList.add("charge");
     setTimeout(function(){
       if(RT.state!=="clear")return;
       $("rtBanner").hidden=false;
-      ueStack($("rtUe"),[12,18],{onChunk:function(a){S.coin+=a;renderStats();}});
+      ueStack($("rtUe"),[12,18],{onChunk:function(a){S.coin+=a;renderStats();},done:function(){
+        if(RT.state==="clear")$("rtBannerSub").textContent="次は WAVE "+(RT.wave+1)+" ― 敵が増えて速くなる";
+      }});
     },470);
     rtHud();
   }
@@ -10372,10 +10428,16 @@ function tbHud(){
    flashes, a three-way flash fan, and (stage 2+) calling in a
    pair of escort drones. Score stays cumulative across stages,
    exactly as the ranking expects. */
+/* v182 — five skies, each a different SCENE, not a tint
+   (Hashi : 背景もたいして変わらない) : night city, a bright
+   daytime studio sky, sunset, pink dawn and a deep starfield,
+   drawn differently in tbDraw via the deco field */
 var TB_THEMES=[
-  {name:"よるの街",top:"#0d1030",bot:"#241243",city:"#120826",big:0.14},
-  {name:"ゆうやけスカイ",top:"#33104a",bot:"#7a2a4d",city:"#260e33",big:0.18},
-  {name:"あかつき決戦",top:"#160a33",bot:"#57163f",city:"#1a0826",big:0.22}
+  {name:"よるの街",top:"#0d1030",bot:"#241243",city:"#120826",big:0.14,deco:"stars",win:"#ffd23f"},
+  {name:"あおぞら撮影所",top:"#1f6fd0",bot:"#8fd0f5",city:"#5b93c4",big:0.12,deco:"day",win:"#33506e"},
+  {name:"ゆうやけスカイ",top:"#33104a",bot:"#c65a3a",city:"#260e33",big:0.18,deco:"sunset",win:"#ffd23f"},
+  {name:"あかつき決戦",top:"#3a1030",bot:"#a03a5e",city:"#1a0826",big:0.22,deco:"dawn",win:"#ffd9a8"},
+  {name:"ほしぞら決戦",top:"#070418",bot:"#341a6e",city:"#0d0620",big:0.26,deco:"stars",win:"#ffe98a"}
 ];
 var TB_BOSSNAMES=["巨大カメラドローン","重装パパラッチ機","超巨大カメラドローン改"];
 function tbTheme(){return TB_THEMES[(TB.stage-1)%TB_THEMES.length];}
@@ -10389,32 +10451,76 @@ function tbBanner(big,sub,t){TB.banner={big:big,sub:sub||"",t:t||150,max:t||150}
    all change BEHIND it) -> 「STAGE ○」announces the new sky by
    name as the shutter opens. The canvas banner remains for the
    mid-stage boss WARNING, which is a notice, not a changeover. */
-function tbDomBanner(big,sub,ms){
+function tbDomBanner(big,sub,ms,isClear){
   var b=$("tbBanner");if(!b)return;
   $("tbBangTx").textContent=big;
   $("tbBangSub").textContent=sub||"";
+  var bim=$("tbBangImg");if(bim)bim.hidden=!isClear;
+  $("tbBangTx").classList.toggle("mini",!!isClear);
   b.hidden=false;
   clearTimeout(b._t);
   b._t=setTimeout(function(){b.hidden=true;},ms||1600);
+}
+/* confetti that keeps the middle of the sky clear : pieces fall
+   only in the two side bands, never over the HUD (the host is
+   already offset below it in CSS) or the clear lettering */
+function confettiSides(host,n,colors){
+  mgConfetti(host,n,colors);
+  if(!host)return;
+  var kids=host.children;
+  for(var i=0;i<kids.length;i++)kids[i].style.left=(i%2?79+Math.random()*19:Math.random()*19)+"%";
 }
 function tbWipeGo(){
   var w=$("tbWipe");if(!w)return;
   w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
 }
 function tbStageStart(n){
-  TB.stage=n;TB.phase="wave";TB.stageKills=0;TB.stageNeed=10+n*2;
+  /* v182 — a real 道中 before every boss (Hashi : 2面以降が
+     すぐボスでつまらない) : the kill quota grows with the
+     stage (15 / 18 / 21 / 24…), so no stage after the first
+     can rush to its boss either */
+  TB.stage=n;TB.phase="wave";TB.stageKills=0;TB.stageNeed=12+n*3;
   TB.boss=null;TB.bossWarn=0;TB.spawnT=50;
   TB.enemies=[];TB.ebullets=[];
   tbDomBanner("STAGE "+n,tbTheme().name+" ― あと "+TB.stageNeed+" 機でボス出現！",1750);
   tbHud();
 }
-function tbMkEnemy(x,y,big,fast){
+/* v182 — the enemy cast, rebuilt for the game's own world
+   (Hashi : テーマに合わせたキャラに作り直せ). Sky Shooting is
+   a winged idol vs the paparazzi air force, so every enemy is
+   flying photo gear come to life, drawn from dedicated image
+   sprites : the camera drone, the smartphone pest, the NEW
+   winged lens-eye camera (en_camwing), the scoop crow, the
+   press cameraman, the big paparazzi — and from stage 5 the
+   NEW flash balloon (en_flash), a slow flying tank. Kinds
+   unlock stage by stage, so the sky keeps introducing new
+   faces instead of recolouring the same drone. */
+var TB_KINDS={
+  drone:{w:30,h:24,hp:1,score:100,spd:1.0,big:false},
+  phone:{w:28,h:26,hp:1,score:100,spd:1.25,big:false},
+  camwing:{w:38,h:30,hp:2,score:200,spd:0.8,big:false},
+  crow:{w:32,h:26,hp:1,score:150,spd:1.5,big:false},
+  press:{w:34,h:30,hp:2,score:200,spd:0.95,big:false},
+  papa:{w:40,h:30,hp:3,score:300,spd:0.9,big:true},
+  flash:{w:44,h:40,hp:5,score:500,spd:0.55,big:true}
+};
+function tbKindForStage(st){
+  var pool=["drone","drone","drone"];
+  if(st>=2)pool.push("phone","phone","camwing");
+  if(st>=3)pool.push("crow","crow","press");
+  if(st>=4)pool.push("papa","camwing");
+  if(st>=5)pool.push("flash","press");
+  return pool[Math.floor(Math.random()*pool.length)];
+}
+function tbMkEnemy(x,y,big,fast,kind){
   var st=TB.stage;
-  return {x:x,y:y,w:big?40:30,h:big?30:24,
-    hp:big?3:(st>=4&&Math.random()<0.25?2:1),
+  if(!kind)kind=(big&&st>=4)?"papa":tbKindForStage(st);
+  var kd=TB_KINDS[kind]||TB_KINDS.drone;
+  return {x:x,y:y,kind:kind,w:kd.w,h:kd.h,
+    hp:kd.hp+(st>=4&&kind==="drone"&&Math.random()<0.25?1:0),
     ph:Math.random()*6.28,
-    sp:fast?1.9:(1+Math.random()*0.7+TB.frame/9000+(st-1)*0.06),
-    shootT:(fast?50:70)+Math.random()*80,big:big,flash:0};
+    sp:(fast?1.9:(1+Math.random()*0.7+TB.frame/9000+(st-1)*0.06))*kd.spd,
+    shootT:(fast?50:70)+Math.random()*80,big:kd.big,flash:0,scoreV:kd.score};
 }
 function tbBossSpawn(){
   var st=TB.stage,loop=Math.floor((st-1)/3);
@@ -10441,8 +10547,8 @@ function tbBossShoot(kind){
     });
   }else{
     /* escort call-in : a drone off each wingtip */
-    TB.enemies.push(tbMkEnemy(Math.max(26,bo.x-84),bo.y+8,false,false));
-    TB.enemies.push(tbMkEnemy(Math.min(334,bo.x+84),bo.y+8,false,false));
+    TB.enemies.push(tbMkEnemy(Math.max(26,bo.x-84),bo.y+8,false,false,"drone"));
+    TB.enemies.push(tbMkEnemy(Math.min(334,bo.x+84),bo.y+8,false,false,"drone"));
     tbPop(bo.x,bo.y+52,"増援を呼んだ！","#ffb3c2");
   }
 }
@@ -10465,17 +10571,19 @@ function tbBossDown(){
   var bo=TB.boss;if(!bo)return;
   var gain=1500+TB.stage*500;
   TB.score+=gain;
-  tbKillFx({x:bo.x,y:bo.y,big:true});
+  tbKillFx({x:bo.x,y:bo.y,big:true,scoreV:gain});
   tbBurst(bo.x,bo.y,"#ffb300",26,true);
   tbBurst(bo.x,bo.y,"#7ce7ff",16,true);
-  tbPop(bo.x,bo.y,"ボス撃破！ +"+gain,"#ffd23f");
-  TB.items.push({x:bo.x-34,y:bo.y,vy:1.4,ph:1.1,kind:"heart"});
-  TB.items.push({x:bo.x+34,y:bo.y,vy:1.4,ph:2.2,kind:"mic"});
-  TB.items.push({x:bo.x,y:bo.y+12,vy:1.4,ph:3.3,kind:"star"});
+  /* v182 — the clear screen stays clean (Hashi : 浮き文字と
+     音符・アイテムが上部でごちゃつく) : the boss-down score
+     pops and the item shower are wiped the moment the clear
+     panel takes the stage, so the only figure on screen is
+     the panel's own bonus line, centred, over nobody */
+  TB.fx.length=0;
   TB.boss=null;TB.ebullets=[];
   TB.phase="clear";TB.state="clear";TB.clearT=230;
-  tbDomBanner("STAGE "+TB.stage+" CLEAR！","ボス撃破ボーナス +"+gain+" ― 次の空へ！",2500);
-  mgConfetti($("tbConfetti"),44,["#ffd23f","#ff5d8f","#7ce7ff","#ffffff"]);
+  tbDomBanner("STAGE "+TB.stage,"ボス撃破ボーナス +"+gain+" ― 次の空へ！",2500,true);
+  confettiSides($("tbConfetti"),44,["#ffd23f","#ff5d8f","#7ce7ff","#ffffff"]);
   tbHud();
 }
 /* ---- defeat & pickup effects : flash, shock ring, debris
@@ -10492,7 +10600,7 @@ function tbKillFx(e){
   TB.fx.push({type:"ring",x:cx,y:cy,r:big?10:6,vr:big?3.4:2.6,life:15,max:15,col:big?"#ffd23f":"#ffb3c2"});
   tbBurst(cx,cy,big?"#ffb300":"#ff8a5c",big?22:11,big);
   if(big)tbBurst(cx,cy,"#7ce7ff",8,true);
-  TB.fx.push({type:"pop",x:cx,y:cy-14,life:42,txt:"+"+(big?300:100),col:big?"#ffd23f":"#ffffff"});
+  TB.fx.push({type:"pop",x:cx,y:cy-14,life:42,txt:"+"+(e.scoreV||(big?300:100)),col:big?"#ffd23f":"#ffffff"});
 }
 function tbPop(x,y,txt,col){TB.fx.push({type:"pop",x:x,y:y,life:46,txt:txt,col:col});}
 /* taking a real hit shakes the joined hands apart (a barrier
@@ -10593,6 +10701,9 @@ function tbUpdate(){
   /* stage-clear celebration : she keeps flying while the sky
      settles, then the next stage opens */
   if(TB.state==="clear"){
+    /* she drifts to centre stage under the clear panel, so the
+       celebration never plays over an empty lower sky */
+    TB.tx+=(180-TB.tx)*0.03;TB.ty+=(372-TB.ty)*0.03;
     /* the shutter starts 22 steps before the swap so the stage
        change lands inside its fully-covered window */
     if(TB.clearT===22)tbWipeGo();
@@ -10750,7 +10861,7 @@ function tbUpdate(){
       if(e.dead||b.dead)return;
       if(Math.abs(b.x-e.x)<e.w/2+(b.u?7:3)&&Math.abs(b.y-e.y)<e.h/2+(b.u?9:6)){
         b.dead=true;e.hp-=(b.dmg||1);
-        if(e.hp<=0){e.dead=true;TB.score+=e.big?300:100;if(TB.phase==="wave")TB.stageKills++;tbKillFx(e);tbDrop(e);tbHud();}
+        if(e.hp<=0){e.dead=true;TB.score+=(e.scoreV||100);if(TB.phase==="wave")TB.stageKills++;tbKillFx(e);tbDrop(e);tbHud();}
         else{e.flash=5;tbBurst(b.x,b.y-4,"#ffd23f",3,false);}
       }
     });
@@ -10825,13 +10936,27 @@ function tbDraw(){
   var thD=tbTheme();
   var grad=g.createLinearGradient(0,0,0,690);grad.addColorStop(0,thD.top);grad.addColorStop(1,thD.bot);
   g.fillStyle=grad;g.fillRect(0,0,360,690);
-  g.fillStyle="#ffffff";
-  TB.stars.forEach(function(s){g.globalAlpha=0.35+s.s*0.3;g.beginPath();g.arc(s.x,s.y,(s.s+0.6)/2,0,7);g.fill();});
-  g.globalAlpha=1;
+  /* v182 — the sky itself is a different scene per stage :
+     a bright daytime sky gets a sun and drifting cloud banks
+     (no stars), sunset a low fat sun, dawn a pale moon */
+  var decoD=thD.deco||"stars";
+  if(decoD==="day"){
+    g.fillStyle="rgba(255,246,191,.35)";g.beginPath();g.arc(302,74,42,0,7);g.fill();
+    g.fillStyle="#fff6bf";g.beginPath();g.arc(302,74,26,0,7);g.fill();
+    g.fillStyle="rgba(255,255,255,.92)";
+    for(var ci2=0;ci2<5;ci2++){var ccx=((ci2*173-TB.frame*0.35)%460+460)%460-50,ccy=52+ci2*118;
+      g.beginPath();g.ellipse(ccx,ccy,42,13,0,0,7);g.ellipse(ccx+26,ccy+4,30,10,0,0,7);g.ellipse(ccx-28,ccy+5,26,9,0,0,7);g.fill();}
+  }else{
+    g.fillStyle="#ffffff";
+    TB.stars.forEach(function(s){g.globalAlpha=0.35+s.s*0.3;g.beginPath();g.arc(s.x,s.y,(s.s+0.6)/2,0,7);g.fill();});
+    g.globalAlpha=1;
+    if(decoD==="sunset"){g.fillStyle="rgba(255,180,90,.3)";g.beginPath();g.arc(70,150,48,0,7);g.fill();g.fillStyle="#ffdf8a";g.beginPath();g.arc(70,150,30,0,7);g.fill();}
+    if(decoD==="dawn"){g.fillStyle="#ffe9f2";g.beginPath();g.arc(288,120,17,0,7);g.fill();}
+  }
   /* scrolling city silhouette, tinted per stage sky */
   g.fillStyle=thD.city;
   var off=(TB.frame*1.2)%60;
-  for(var i=-1;i<7;i++){var bx=i*60+off%60-30;g.fillRect(bx-30,648,54,42);g.fillStyle="#ffd23f";for(var wnd=0;wnd<3;wnd++)if((i*7+wnd*3+Math.floor(TB.frame/40))%4!==0)g.fillRect(bx-20+wnd*14,656+((i+wnd)%2)*10,5,6);g.fillStyle=thD.city;}
+  for(var i=-1;i<7;i++){var bx=i*60+off%60-30;g.fillRect(bx-30,648,54,42);g.fillStyle=thD.win||"#ffd23f";for(var wnd=0;wnd<3;wnd++)if((i*7+wnd*3+Math.floor(TB.frame/40))%4!==0)g.fillRect(bx-20+wnd*14,656+((i+wnd)%2)*10,5,6);g.fillStyle=thD.city;}
   /* items : one sprite per kind, each on a pulsing halo in its
      own colour, so what it does reads before it is caught —
      mic = shot power / penlight = rapid fire / heart = life /
@@ -10854,8 +10979,8 @@ function tbDraw(){
   /* enemies : camera-drone sprites (big ones are the paparazzi).
      A fresh hit flashes the hull white for a few frames. */
   TB.enemies.forEach(function(e){
-    var im=e.big?ENIMG.papa:ENIMG.drone;
-    var bw=e.big?68:e.w+28,bh=e.big?60:e.h+24;
+    var im=ENIMG[e.kind||"drone"]||ENIMG.drone;
+    var bw=e.big?72:e.w+30,bh=e.big?64:e.h+26;
     if(drawChara(g,im,e.x-bw/2,e.y-bh/2,bw,bh,{})){
       if(e.flash>0){g.save();g.globalAlpha=0.5*(e.flash/5);g.fillStyle="#ffffff";g.beginPath();g.arc(e.x,e.y,bw*0.36,0,7);g.fill();g.restore();}
       return;
@@ -11720,9 +11845,9 @@ function bfUpdate(){
     /* the house staging : FORESHADOW — the stage charges with
        light for a beat; CLIMAX — the banner slams in; SETTLE —
        the clear bonus lands as stacking numbers, chunk by chunk */
-    BF.state="clear";BF.clearT=265;
-    $("bfBangTx").textContent="面クリア！";
-    var bsub="WAVE "+BF.wave+" クリア ― 次は WAVE "+(BF.wave+1)+"（敵が増えて速くなる）";
+    BF.state="clear";BF.clearT=335;
+    $("bfBangTx").textContent="WAVE "+BF.wave+" クリア！";
+    var bsub="次は WAVE "+(BF.wave+1)+" ― 敵が増えて速くなる";
     $("bfBangSub").textContent="";
     var bst=$("bfStage");bst.classList.remove("charge");void bst.offsetWidth;bst.classList.add("charge");
     /* v179 — the clear display, rebuilt (Hashi : 面クリアの表現
@@ -12625,7 +12750,13 @@ renderCharSel();
    pile stacks and rolls naturally. Same-tier contact merges into
    the next tier; two Paradise balls annihilate for a big bonus. */
 var SK={on:false,raf:0,_lt:0,_acc:0,state:"ready",balls:[],fx:[],score:0,best:0,cur:0,next:0,dropX:210,cool:0,over:0,chain:0,chainT:0,paid:false};
-var SK_W=420,SK_H=640,SK_LINE=118,SK_WALL=14,SK_FLOOR=626;
+/* v182 — SK_WALL 14 → 4 : the wall frame itself was the dead
+   band Hashi circled (枠と壁の間の帯). The wall, the ball
+   clamps and the DEAD LINE all read this one constant, so the
+   field's playable width grows to nearly the whole box and
+   the visible frame is a hairline. Ball sizes, the evolution
+   order and the DEAD LINE rule are untouched */
+var SK_W=420,SK_H=640,SK_LINE=118,SK_WALL=4,SK_FLOOR=626;
 var SK_TIERS=[
  {r:15,name:"ショット",img:"assets/sk_drink_shot.webp",col:"#59c2ff"},
  {r:21,name:"レモンサワー",img:"assets/sk_drink_lemon.webp",col:"#ffd23f"},
@@ -13153,18 +13284,54 @@ function soNew(){
   while(k<52)SO.stock.push(deck[k++]);
   var w=$("soWin");if(w)w.hidden=true;
   var ue=$("soUe");if(ue){ue.hidden=true;ue.innerHTML="";}
+  var au2=$("soAuto");if(au2)au2.style.display="";
+  var pn2=$("soPanel");if(pn2)pn2.innerHTML="";
   var cf=$("soConfetti");if(cf)cf.innerHTML="";
   soStopFly();
   soRender();
 }
 function soWin(){
-  SO.won=true;HS.record("so",SO.sec);SO.sel=null;soRender();
+  SO.won=true;SO.sel=null;
+  var prevBest=(window.HS&&HS.best)?HS.best("so"):null;
+  HS.record("so",SO.sec);
+  var isBest=prevBest==null||SO.sec<prevBest;
+  soRender();
+  /* the auto-send button has no job on a finished board */
+  var auto=$("soAuto");if(auto)auto.style.display="none";
   var bonus=Math.max(0,240-SO.sec),reward=300+bonus;
-  $("soWinTx").innerHTML="手数 "+SO.moves+" ・ タイム "+soTime()+"<br>クリア報酬 300パラコイン"+(bonus>0?" ＋ タイムボーナス "+bonus:"")+"！";
-  $("soWin").hidden=false;
-  mgConfetti($("soConfetti"),90,["#ff5c9e","#ffd23f","#7ce7ff","#b49aff","#ffffff"]);
-  soCelebrate();
-  setTimeout(function(){ueStack($("soUe"),ueChunks(reward),{onChunk:function(a){S.coin+=a;renderStats();}});},600);
+  /* v182 — the clear show, rebuilt in beats (Hashi : 達成感が
+     出るように). 1) FORESHADOW : the last card rests on the
+     completed foundation for a held beat. 2) CLIMAX : the
+     foundation cards burst and dance (the soCelebrate
+     fountain) under the photographed クリア！ lettering and a
+     confetti rain. 3) SETTLE : the record — time, moves,
+     reward, time bonus — slams into its own panel one line at
+     a time, the total last and biggest, with a ベスト更新！
+     badge when the time is a record. No clear figure ever
+     prints over a card again : everything lives in the panel. */
+  setTimeout(function(){
+    if(!SO.won)return;
+    $("soWin").hidden=false;
+    var bst=$("soBest");if(bst)bst.hidden=!isBest;
+    mgConfetti($("soConfetti"),110,["#ff5c9e","#ffd23f","#7ce7ff","#b49aff","#ffffff"]);
+    soCelebrate();
+    var panel=$("soPanel");if(!panel)return;
+    var rows=[
+      ["クリアタイム","<b>"+soTime()+"</b>"],
+      ["手数","<b>"+SO.moves+" 手</b>"],
+      ["クリア報酬","<b>+300</b>"],
+      ["タイムボーナス","<b>+"+bonus+"</b>"],
+      ["合計パラコイン","<b>+"+reward+"</b>"]
+    ];
+    panel.innerHTML=rows.map(function(r,i){return '<div class="so-row'+(i===rows.length-1?" total":"")+'"><span>'+r[0]+"</span>"+r[1]+"</div>";}).join("");
+    var rs=panel.children;
+    for(var i=0;i<rs.length;i++)(function(el,idx){
+      setTimeout(function(){
+        el.classList.add("show");
+        if(idx===rs.length-1){S.coin+=reward;renderStats();}
+      },380+idx*430);
+    })(rs[i],i);
+  },650);
 }
 function soSpawnFly(c,M){
   var layer=$("soFly");if(!layer)return;
@@ -13738,7 +13905,12 @@ body.vn-playing #vnEnd .btn{min-height:40px;padding:7px 14px;font-size:12.5px}
    back link + heading + in-stage HUD + evolution strip + margins,
    with headroom. On tall screens 100% width wins and the field
    is unchanged. */
-#mgSuika .sk-stage{width:min(100%,calc((100dvh - 272px)*0.65625));margin-left:auto;margin-right:auto}
+/* v182 — the stage takes the full width of its column again
+   (Hashi : こういう無駄なスペースは必要なの？) : the v179
+   height-fit formula shrank the box to ~261px inside a 358px
+   column, leaving the dead bands on both sides that Hashi
+   circled in red on the real device */
+#mgSuika .sk-stage{width:100%;margin-left:0;margin-right:0}
 
 /* short screens (<=720px tall — the real device's ~670px) : the
    home stage only gets ~200px once the rows below it take their
@@ -14794,7 +14966,8 @@ function rtApplyState(st){
   if(st.state!==RT.state){
     RT.state=st.state;
     if(st.state==="clear"){
-      $("rtBannerSub").textContent="WAVE "+st.wave+" クリア ― 次は WAVE "+(st.wave+1);
+      $("rtWaveTx").textContent="WAVE "+st.wave+" クリア！";
+      $("rtBannerSub").textContent="次は WAVE "+(st.wave+1);
       $("rtBanner").hidden=false;
     }else if(st.state==="play"){
       $("rtBanner").hidden=true;
@@ -17335,14 +17508,28 @@ function cnPhysStep(now){
       continue;
     }
     if(d.mode==="settle"){
-      /* the last act : the die stays where it stopped — only the
-         tumble eases back to whole turns, so the rolled face lands
-         on top without the die gliding across the porcelain */
+      /* v182 — the last act, rebuilt (Hashi : 出目が決まる瞬間に
+         カクッと急に動きが変になる). The old settle re-anchored
+         the tumble to whole turns over a fixed 0.38s ease-out,
+         so its opening spin speed was whatever the distance to
+         the target implied — unrelated to how the die was
+         actually rolling — which read as a snap. The settle is
+         now a cubic Hermite glide per axis : it starts AT the
+         angular velocity the die was rolling with when it
+         stopped travelling, and eases to exactly zero at the
+         target, so the tumble decelerates continuously into
+         the stop. The die still stays where it stopped, and
+         the face/judgement logic is untouched */
       d.setT+=dt;
-      var sk=Math.min(1,d.setT/0.38), se=1-Math.pow(1-sk,3);
+      var dk2=function(s0,t0,v0,dur){
+        if(dur<=0)return t0;
+        var u=Math.min(1,d.setT/dur);
+        var h00=2*u*u*u-3*u*u+1,h10=u*u*u-2*u*u+u,h01=-2*u*u*u+3*u*u;
+        return h00*s0+h10*dur*v0+h01*t0;
+      };
       cnPlaceCube(d.el,d.u,d.v,0.9+0.2*((d.v+1)/2),0);
-      cnSpin(i,d.frx+(d.trx-d.frx)*se,d.fry+(d.try_-d.fry)*se,d.frz+(d.trz-d.frz)*se);
-      if(sk>=1){d.mode="done";cnSpin(i,d.trx,d.try_,d.trz);}
+      cnSpin(i,dk2(d.frx,d.trx,d.vrx,d.sdx),dk2(d.fry,d.try_,d.vry,d.sdy),dk2(d.frz,d.trz,d.vrz,d.sdz));
+      if(d.setT>=d.sdMax){d.mode="done";cnSpin(i,d.trx,d.try_,d.trz);}
       continue;
     }
     /* v181: free rolling — no spring, no rails, no fixed rest
@@ -17427,6 +17614,22 @@ function cnPhysStep(now){
       d.trx=Math.round(d.rx/360)*360;
       d.try_=Math.round(d.ry/90)*90;
       d.trz=Math.round(d.rz/360)*360;
+      /* v182 — capture the die's real angular velocity at this
+         instant (the roll integrates rx from -vy and rz from
+         vx at the same 265 factor, ry from vx*30) and size
+         each axis's glide from it, so the settle continues the
+         motion the die already has instead of starting a new
+         one. Floors keep a nearly-stopped die from creeping
+         forever; the clamp keeps a wild die from gliding long */
+      d.vrx=-d.vy*265;d.vry=d.vx*30;d.vrz=d.vx*265;
+      var sdur=function(delta,vel,fl){
+        var v=Math.max(fl,Math.abs(vel));
+        return Math.abs(delta)>1?Math.max(0.28,Math.min(1.15,Math.abs(delta)/(0.5*v))):0.3;
+      };
+      d.sdx=sdur(d.trx-d.frx,d.vrx,80);
+      d.sdy=sdur(d.try_-d.fry,d.vry,170);
+      d.sdz=sdur(d.trz-d.frz,d.vrz,80);
+      d.sdMax=Math.max(d.sdx,d.sdy,d.sdz);
     }
   }
   if(!allDone){CN.raf=requestAnimationFrame(cnPhysStep);return;}
@@ -24287,16 +24490,21 @@ function fzBuildStage(){
   FZ.x=150;FZ.y=290;FZ.vx=0;FZ.vy=0;FZ.face=1;FZ.cam=0;FZ.invuln=90;
 }
 function fzBasesLeft(){var n=0;for(var i=0;i<FZ.bases.length;i++)if(!FZ.bases[i].dead)n++;return n;}
-function fzBanner(big,sub,t){
+function fzBanner(big,sub,t,isClear){
   $("fzBangTx").textContent=big;
   $("fzBangSub").innerHTML=sub||"";
+  var fim=$("fzBangImg");if(fim)fim.hidden=!isClear;
+  $("fzBangTx").classList.toggle("mini",!!isClear);
   $("fzBanner").hidden=false;
   FZ.bannerT=t||120;
 }
 function fzConfetti(){
   var host=$("fzConfetti");if(!host)return;
   var cols=["#ff5c9e","#ffd23f","#54d8f0","#7ee787","#c39bff","#ffffff"],h="";
-  for(var i=0;i<28;i++)h+='<i style="left:'+(Math.random()*100)+'%;background:'+cols[i%cols.length]+';animation-delay:'+(Math.random()*0.4)+'s"></i>';
+  /* v182 — confetti falls only in the side bands : the middle
+     of the sky belongs to the clear lettering, which the
+     confetti used to rain straight over */
+  for(var i=0;i<28;i++)h+='<i style="left:'+(i%2?79+Math.random()*19:Math.random()*19)+'%;background:'+cols[i%cols.length]+';animation-delay:'+(Math.random()*0.4)+'s"></i>';
   host.innerHTML=h;
   setTimeout(function(){if(host)host.innerHTML="";},3000);
 }
@@ -24523,11 +24731,21 @@ function fzDamageBoss(dmg){
   fzCoin(b.x,b.y,50,true);
   FZ.boss=null;
   FZ.enemies=[];FZ.ebullets=[];
-  FZ.phase="clear";FZ.state="clear";FZ.clearT=250;
+  FZ.phase="clear";FZ.state="clear";FZ.clearT=260;
   var bonus=80+FZ.stage*20;
-  fzBanner("🎉 STAGE "+FZ.stage+" CLEAR！",fzTheme().name+" 制覇 ― クリアボーナス +"+bonus+"パラコイン",220);
+  /* v182 — the clear show rebuilt to the shared standard
+     (Hashi : 達成感がない・演出増やせ) : the photographed
+     クリア！ lettering slams in centred at the TOP of the sky
+     (the banner hugs the top now — no more empty upper half),
+     the stage line sits under it as a caption, and the reward
+     stacks in below in its own flowed space, one figure at a
+     time, the total once. The next-stage line lands only
+     when the stack is done */
+  fzBanner("STAGE "+FZ.stage,fzTheme().name+" 制覇！",260,true);
   fzConfetti();
-  setTimeout(function(){ueStack($("fzUe2"),ueChunks(bonus),{onChunk:function(a){S.coin+=a;renderStats();}});},470);
+  setTimeout(function(){ueStack($("fzUe2"),ueChunks(bonus),{onChunk:function(a){S.coin+=a;renderStats();},done:function(){
+    if(FZ.state==="clear")$("fzBangSub").textContent="次は "+FZ_THEMES[FZ.stage%FZ_THEMES.length].name+" へ";
+  }});},470);
   fzHud();
 }
 function fzHitPlayer(){
@@ -25104,7 +25322,11 @@ function fzDrawPlayer(g){
   if(fzFlip())g.scale(-1,1);
   g.rotate(Math.max(-0.16,Math.min(0.16,FZ.vx*FZ.face*0.02)));
   if(im&&im.complete&&im.naturalWidth){
-    var s=Math.min(104/im.naturalWidth,74/im.naturalHeight);
+    /* v182 — she was a third of the field wide (Hashi : 自分の
+       キャラがデカすぎる) : the sprite now fits a ~74x53 box,
+       roughly 70% of the old size, for every selectable
+       character (they all draw through this one path) */
+    var s=Math.min(74/im.naturalWidth,53/im.naturalHeight);
     g.drawImage(im,-im.naturalWidth*s/2,-im.naturalHeight*s/2,im.naturalWidth*s,im.naturalHeight*s);
     drawn=true;
   }
@@ -25114,11 +25336,11 @@ function fzDrawPlayer(g){
     g.translate(px,py);
     if(fzFlip())g.scale(-1,1);
     g.save();
-    g.translate(-4,-16);
+    g.translate(-3,-12);
     g.rotate(Math.sin(FZ.frame/5)*0.35-0.15);
-    if(typeof drawWingFly==="function")drawWingFly(g,46);
+    if(typeof drawWingFly==="function")drawWingFly(g,34);
     g.restore();
-    if(typeof drawChara==="function")drawChara(g,SDIMG[RTCHAR],-24,-44,48,58,{});
+    if(typeof drawChara==="function")drawChara(g,SDIMG[RTCHAR],-18,-33,36,44,{});
     g.restore();
   }
   if(FZ.shield){
