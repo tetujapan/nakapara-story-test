@@ -191,6 +191,17 @@ body{background:#180a24;margin:0}
 .np-splash-track{margin-top:30px;width:min(240px,64vw);height:8px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
 .np-splash-track i{display:block;height:100%;width:0%;border-radius:99px;background:linear-gradient(90deg,#ff5c9e,#ffb300);transition:width .18s ease}
 .np-splash-pct{margin-top:10px;font-size:12px;font-weight:700;color:#f3d9ec}
+.np-splash-phase{margin-top:4px;font-size:11px;color:#c9a6dd;min-height:15px}
+.np-splash-start{margin-top:28px;min-width:min(260px,72vw);min-height:56px;padding:14px 28px;border:none;border-radius:99px;background:linear-gradient(180deg,#ffc93f,#ff9d00);color:#3a1503;font-family:inherit;font-size:19px;font-weight:900;letter-spacing:.12em;box-shadow:0 10px 26px rgba(255,157,0,.4),inset 0 2px 0 rgba(255,255,255,.65);cursor:pointer}
+.np-splash-start:active{transform:scale(.97)}
+.np-splash-start[hidden]{display:none}
+.np-splash-err{margin-top:24px;max-width:min(320px,84vw);background:rgba(60,8,24,.72);border:1px solid rgba(255,120,150,.55);border-radius:14px;padding:14px 16px;text-align:center}
+.np-splash-err[hidden]{display:none}
+.np-splash-err p{margin:0 0 6px;font-size:13px;font-weight:700;line-height:1.6;color:#ffd9e2}
+.np-splash-err .np-err-list{margin:0 0 10px;font-size:11px;color:#e8a9bc;line-height:1.5;word-break:break-all}
+.np-splash-retry{min-height:48px;padding:10px 26px;border:none;border-radius:99px;background:linear-gradient(180deg,#ff7aa8,#e91e7a);color:#fff;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:.08em;cursor:pointer}
+.np-splash-retry:active{transform:scale(.97)}
+.np-splash-skip{display:block;margin:12px auto 0;min-height:44px;padding:6px 10px;background:none;border:none;color:#d9b8e6;font-family:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer}
 @media (prefers-reduced-motion: reduce){#npSplash{transition:none}}
 </style>
 
@@ -205,28 +216,113 @@ body{background:#180a24;margin:0}
   <div class="np-splash-logo">PARA <b>NOVEL</b></div>
   <div class="np-splash-sub">MULTI-ENDING STORY GAME ・ 試作版</div>
   <div class="np-splash-track"><i id="npSplashBar"></i></div>
-  <div class="np-splash-pct"><span id="npSplashPct">0%</span>　読み込み中…</div>
+  <div class="np-splash-pct"><span id="npSplashPct">0%</span>　<span id="npSplashMsg">読み込み中…</span></div>
+  <div class="np-splash-phase" id="npSplashPhase">トップページを読み込んでいます</div>
+  <button type="button" class="np-splash-start" id="npSplashStart" hidden>▶ スタート</button>
+  <div class="np-splash-err" id="npSplashErr" hidden>
+    <p>一部の素材を読み込めませんでした。<br>通信環境を確認して、もう一度お試しください。</p>
+    <p class="np-err-list" id="npSplashErrList"></p>
+    <button type="button" class="np-splash-retry" id="npSplashRetry">↻ 再読み込み</button>
+    <button type="button" class="np-splash-skip" id="npSplashSkip">読み込めなかった素材を除いて始める</button>
+  </div>
 </div>
 <script>
 (function(){
-  var bar=document.getElementById("npSplashBar"),pct=document.getElementById("npSplashPct"),p=0;
-  var t=setInterval(function(){
-    p=Math.min(92,p+Math.max(1,(92-p)*0.09));
+  var HOME=["app-icon.webp","stage_bg.webp","char_akari.webp","char_aoi.webp","char_camera.webp","char_kaede.webp","char_kenji.webp","char_kotori.webp","char_misa.webp","char_momona.webp","char_nana.webp","char_paradise.webp","char_saki.webp","char_staff.webp","char_yuna.webp","char_yura.webp","full_akari.webp","full_aoi.webp","full_camera.webp","full_kaede.webp","full_kenji.webp","full_kotori.webp","full_misa.webp","full_momona.webp","full_nana.webp","full_paradise.webp","full_saki.webp","full_staff.webp","full_yuna.webp","full_yura.webp"];
+  var ALL=["app-icon.webp","bang_10ren.webp","bang_clear.webp","bang_jackpot.webp","bang_sr.webp","bang_ur.webp","battle_studio.webp","bg_loc_greenroom.webp","bg_loc_hospital.webp","bg_loc_office.webp","bg_loc_street.webp","bk_bottle.webp","bk_decanter.webp","bk_glass0.webp","bk_glass1.webp","bk_glass2.webp","bk_shaker.webp","book_pages_b.webp","book_pages_r.webp","bt_start.webp","btn_plate_main.webp","capsule_big_gold.webp","capsule_big_normal.webp","card_akari_ltd.webp","card_akari_r0.webp","card_akari_r1.webp","card_akari_r2.webp","card_akari_r3.webp","card_akari_r4.webp","card_akari_r5.webp","card_akari_r6.webp","card_akari_r7.webp","card_akari_sr0.webp","card_akari_sr1.webp","card_akari_sr2.webp","card_akari_sr3.webp","card_akari_sr4.webp","card_akari_sr5.webp","card_akari_ur0.webp","card_akari_ur1.webp","card_akari_ur2.webp","card_aoi_r0.webp","card_aoi_r1.webp","card_aoi_r2.webp","card_aoi_sr0.webp","card_aoi_sr1.webp","card_aoi_ur0.webp","card_camera_r0.webp","card_camera_r1.webp","card_camera_sr0.webp","card_kaede_ltd.webp","card_kaede_r0.webp","card_kaede_r1.webp","card_kaede_r2.webp","card_kaede_r3.webp","card_kaede_r4.webp","card_kaede_r5.webp","card_kaede_r6.webp","card_kaede_r7.webp","card_kaede_sr0.webp","card_kaede_sr1.webp","card_kaede_sr2.webp","card_kaede_sr3.webp","card_kaede_sr4.webp","card_kaede_sr5.webp","card_kaede_ur0.webp","card_kaede_ur1.webp","card_kaede_ur2.webp","card_kenji_r0.webp","card_kenji_r1.webp","card_kenji_sr0.webp","card_kotori_r0.webp","card_kotori_r1.webp","card_kotori_r2.webp","card_kotori_sr0.webp","card_kotori_sr1.webp","card_kotori_ur0.webp","card_misa_ltd.webp","card_misa_r0.webp","card_misa_r1.webp","card_misa_r2.webp","card_misa_r3.webp","card_misa_r4.webp","card_misa_r5.webp","card_misa_r6.webp","card_misa_r7.webp","card_misa_sr0.webp","card_misa_sr1.webp","card_misa_sr2.webp","card_misa_sr3.webp","card_misa_sr4.webp","card_misa_sr5.webp","card_misa_ur0.webp","card_misa_ur1.webp","card_misa_ur2.webp","card_momona_ltd.webp","card_momona_r0.webp","card_momona_r1.webp","card_momona_r2.webp","card_momona_r3.webp","card_momona_r4.webp","card_momona_r5.webp","card_momona_r6.webp","card_momona_r7.webp","card_momona_sr0.webp","card_momona_sr1.webp","card_momona_sr2.webp","card_momona_sr3.webp","card_momona_sr4.webp","card_momona_sr5.webp","card_momona_ur0.webp","card_momona_ur1.webp","card_momona_ur2.webp","card_nana_ltd.webp","card_nana_r0.webp","card_nana_r1.webp","card_nana_r2.webp","card_nana_r3.webp","card_nana_r4.webp","card_nana_r5.webp","card_nana_r6.webp","card_nana_r7.webp","card_nana_sr0.webp","card_nana_sr1.webp","card_nana_sr2.webp","card_nana_sr3.webp","card_nana_sr4.webp","card_nana_sr5.webp","card_nana_ur0.webp","card_nana_ur1.webp","card_nana_ur2.webp","card_paradise_r0.webp","card_paradise_r1.webp","card_paradise_r2.webp","card_paradise_sr0.webp","card_paradise_sr1.webp","card_paradise_ur0.webp","card_saki_r0.webp","card_saki_r1.webp","card_saki_sr0.webp","card_staff_r0.webp","card_staff_r1.webp","card_staff_sr0.webp","card_yuna_r0.webp","card_yuna_r1.webp","card_yuna_sr0.webp","card_yura_r0.webp","card_yura_r1.webp","card_yura_r2.webp","card_yura_sr0.webp","card_yura_sr1.webp","card_yura_ur0.webp","cd_bomb.webp","char_akari.webp","char_aoi.webp","char_camera.webp","char_kaede.webp","char_kenji.webp","char_kotori.webp","char_misa.webp","char_momona.webp","char_nana.webp","char_paradise.webp","char_saki.webp","char_staff.webp","char_yuna.webp","char_yura.webp","cn_bowl.webp","cn_dice1.webp","cn_dice2.webp","cn_dice3.webp","cn_dice4.webp","cn_dice5.webp","cn_dice6.webp","cn_fine.webp","cn_scene.webp","cost_akari_ltd.webp","cost_akari_r0.webp","cost_akari_r1.webp","cost_akari_r2.webp","cost_akari_r3.webp","cost_akari_r4.webp","cost_akari_r5.webp","cost_akari_r6.webp","cost_akari_r7.webp","cost_akari_sr0.webp","cost_akari_sr1.webp","cost_akari_sr2.webp","cost_akari_sr3.webp","cost_akari_sr4.webp","cost_akari_sr5.webp","cost_akari_ur0.webp","cost_akari_ur1.webp","cost_akari_ur2.webp","cost_aoi_r0.webp","cost_aoi_r1.webp","cost_aoi_r2.webp","cost_aoi_sr0.webp","cost_aoi_sr1.webp","cost_aoi_ur0.webp","cost_camera_r0.webp","cost_camera_r1.webp","cost_camera_sr0.webp","cost_kaede_ltd.webp","cost_kaede_r0.webp","cost_kaede_r1.webp","cost_kaede_r2.webp","cost_kaede_r3.webp","cost_kaede_r4.webp","cost_kaede_r5.webp","cost_kaede_r6.webp","cost_kaede_r7.webp","cost_kaede_sr0.webp","cost_kaede_sr1.webp","cost_kaede_sr2.webp","cost_kaede_sr3.webp","cost_kaede_sr4.webp","cost_kaede_sr5.webp","cost_kaede_ur0.webp","cost_kaede_ur1.webp","cost_kaede_ur2.webp","cost_kenji_r0.webp","cost_kenji_r1.webp","cost_kenji_sr0.webp","cost_kotori_r0.webp","cost_kotori_r1.webp","cost_kotori_r2.webp","cost_kotori_sr0.webp","cost_kotori_sr1.webp","cost_kotori_ur0.webp","cost_misa_ltd.webp","cost_misa_r0.webp","cost_misa_r1.webp","cost_misa_r2.webp","cost_misa_r3.webp","cost_misa_r4.webp","cost_misa_r5.webp","cost_misa_r6.webp","cost_misa_r7.webp","cost_misa_sr0.webp","cost_misa_sr1.webp","cost_misa_sr2.webp","cost_misa_sr3.webp","cost_misa_sr4.webp","cost_misa_sr5.webp","cost_misa_ur0.webp","cost_misa_ur1.webp","cost_misa_ur2.webp","cost_momona_ltd.webp","cost_momona_r0.webp","cost_momona_r1.webp","cost_momona_r2.webp","cost_momona_r3.webp","cost_momona_r4.webp","cost_momona_r5.webp","cost_momona_r6.webp","cost_momona_r7.webp","cost_momona_sr0.webp","cost_momona_sr1.webp","cost_momona_sr2.webp","cost_momona_sr3.webp","cost_momona_sr4.webp","cost_momona_sr5.webp","cost_momona_ur0.webp","cost_momona_ur1.webp","cost_momona_ur2.webp","cost_nana_ltd.webp","cost_nana_r0.webp","cost_nana_r1.webp","cost_nana_r2.webp","cost_nana_r3.webp","cost_nana_r4.webp","cost_nana_r5.webp","cost_nana_r6.webp","cost_nana_r7.webp","cost_nana_sr0.webp","cost_nana_sr1.webp","cost_nana_sr2.webp","cost_nana_sr3.webp","cost_nana_sr4.webp","cost_nana_sr5.webp","cost_nana_ur0.webp","cost_nana_ur1.webp","cost_nana_ur2.webp","cost_paradise_r0.webp","cost_paradise_r1.webp","cost_paradise_r2.webp","cost_paradise_sr0.webp","cost_paradise_sr1.webp","cost_paradise_ur0.webp","cost_saki_r0.webp","cost_saki_r1.webp","cost_saki_sr0.webp","cost_staff_r0.webp","cost_staff_r1.webp","cost_staff_sr0.webp","cost_yuna_r0.webp","cost_yuna_r1.webp","cost_yuna_sr0.webp","cost_yura_r0.webp","cost_yura_r1.webp","cost_yura_r2.webp","cost_yura_sr0.webp","cost_yura_sr1.webp","cost_yura_ur0.webp","cover_akari.webp","cover_kaede.webp","cover_misa.webp","cover_momona.webp","cover_nana.webp","cut_akari.webp","cut_aoi.webp","cut_camera.webp","cut_kaede.webp","cut_kenji.webp","cut_kotori.webp","cut_misa.webp","cut_momona.webp","cut_nana.webp","cut_paradise.webp","cut_saki.webp","cut_staff.webp","cut_sup_camera.webp","cut_sup_fanf.webp","cut_sup_fanm.webp","cut_sup_staff.webp","cut_sup_yuna.webp","cut_yuna.webp","cut_yura.webp","deta_bang.webp","en_camwing.webp","en_crow.webp","en_drone.webp","en_drunk.webp","en_flash.webp","en_papa.webp","en_phone.webp","en_press.webp","full_akari.webp","full_aoi.webp","full_camera.webp","full_kaede.webp","full_kenji.webp","full_kotori.webp","full_misa.webp","full_momona.webp","full_nana.webp","full_paradise.webp","full_saki.webp","full_staff.webp","full_yuna.webp","full_yura.webp","fz_base.webp","fz_boss.webp","fz_fly_akari.webp","fz_fly_kaede.webp","fz_fly_misa.webp","fz_fly_momona.webp","fz_fly_nana.webp","fz_fly_paradise.webp","fz_shop.webp","gacha_collage.webp","gacha_crank.webp","gacha_crank_deluxe.webp","gacha_crank_momona.webp","gacha_machine_akari.webp","gacha_machine_aoi.webp","gacha_machine_camera.webp","gacha_machine_deluxe.webp","gacha_machine_kaede.webp","gacha_machine_kenji.webp","gacha_machine_kotori.webp","gacha_machine_misa.webp","gacha_machine_momona.webp","gacha_machine_nana.webp","gacha_machine_paradise.webp","gacha_machine_saki.webp","gacha_machine_staff.webp","gacha_machine_v2.webp","gacha_machine_yuna.webp","gacha_machine_yura.webp","gm_dragon.webp","gm_ghost_blue.webp","gm_ghost_cyan.webp","gm_ghost_orange.webp","gm_ghost_pink.webp","gm_ghost_red.webp","gm_ghost_white.webp","gm_mole.webp","gm_my_art.webp","gm_my_bag.webp","gm_my_bg.webp","gm_my_bottle.webp","gm_my_cat0.webp","gm_my_cat1.webp","gm_my_cat2.webp","gm_my_cat3.webp","gm_my_crown.webp","gm_my_door.webp","gm_my_gem.webp","gm_my_lamp.webp","gm_my_mouse.webp","gm_my_plant.webp","gm_my_radio.webp","gm_my_safe.webp","gm_my_shelf.webp","gm_my_sofa.webp","gm_my_tramp.webp","gm_my_tv.webp","gm_my_watch.webp","gm_rock.webp","gm_soil.webp","gm_wallpaper.webp","gm_walltile.webp","gm_wood.webp","hl_btn_high.webp","hl_btn_low.webp","kv_battle_instore.webp","kv_bomber.webp","kv_climb.webp","kv_online.webp","kv_sky.webp","kv_versus.webp","kv_wing.webp","m3_p0.webp","m3_p1.webp","m3_p2.webp","m3_p3.webp","m3_p4.webp","m3_p5.webp","mg_balloon.webp","mg_battle.webp","mg_bomber.webp","mg_break.webp","mg_candy.webp","mg_chinchiro.webp","mg_climb.webp","mg_count101.webp","mg_digdug.webp","mg_fantasy.webp","mg_highlow.webp","mg_indian.webp","mg_mappy.webp","mg_match3.webp","mg_pacman.webp","mg_poker.webp","mg_rensa.webp","mg_retro.webp","mg_shutter.webp","mg_slot.webp","mg_solitaire.webp","mg_suika.webp","mg_twin.webp","mg_uranai.webp","pq_boss.webp","pq_key.webp","pq_logo.webp","pq_mon_bat.webp","pq_mon_dragon.webp","pq_mon_ghost.webp","pq_mon_golem.webp","pq_mon_knight.webp","pq_mon_pink.webp","pq_mon_slime.webp","pq_tile_cavewall.webp","pq_tile_sign.webp","pq_tiles_cave.webp","pq_tiles_out.webp","sd_akari.webp","sd_climb1.webp","sd_climb2.webp","sd_kaede.webp","sd_misa.webp","sd_momona.webp","sd_nana.webp","sd_paradise.webp","sk_drink_beer.webp","sk_drink_champagne.webp","sk_drink_lemon.webp","sk_drink_shot.webp","sk_drink_wine.webp","sk_face_akari.webp","sk_face_kaede.webp","sk_face_misa.webp","sk_face_momona.webp","sk_face_nana.webp","sk_face_paradise.webp","sl_bonus.webp","sl_cabinet.webp","sl_emblem.webp","sl_face_akari.webp","sl_face_kaede.webp","sl_face_misa.webp","sl_face_momona.webp","sl_face_nana.webp","sl_lever.webp","sl_panel.webp","sl_push.webp","sl_stop_btn.webp","sl_sym_bar.webp","sl_sym_bell.webp","sl_sym_cherry.webp","sl_sym_gem.webp","sl_sym_melon.webp","sl_sym_replay.webp","sl_sym_seven_b.webp","sl_sym_seven_r.webp","stage_bg.webp","story_map.webp","tarot_00.webp","tarot_01.webp","tarot_02.webp","tarot_03.webp","tarot_04.webp","tarot_05.webp","tarot_06.webp","tarot_07.webp","tarot_08.webp","tarot_09.webp","tarot_10.webp","tarot_11.webp","tarot_12.webp","tarot_13.webp","tarot_14.webp","tarot_15.webp","tarot_16.webp","tarot_17.webp","tarot_18.webp","tarot_19.webp","tarot_20.webp","tarot_21.webp","tarot_back.webp","wing_fly.webp","wing_fly_black.webp"];
+  var bar=document.getElementById("npSplashBar"),pct=document.getElementById("npSplashPct"),
+      msg=document.getElementById("npSplashMsg"),phase=document.getElementById("npSplashPhase"),
+      startBtn=document.getElementById("npSplashStart"),errBox=document.getElementById("npSplashErr"),
+      errList=document.getElementById("npSplashErrList"),retryBtn=document.getElementById("npSplashRetry"),
+      skipBtn=document.getElementById("npSplashSkip"),splash=document.getElementById("npSplash");
+  var seen={},queue=[];
+  for(var i=0;i<HOME.length;i++){if(!seen[HOME[i]]){seen[HOME[i]]=1;queue.push(HOME[i]);}}
+  var homeCount=queue.length;
+  for(var j=0;j<ALL.length;j++){if(!seen[ALL[j]]){seen[ALL[j]]=1;queue.push(ALL[j]);}}
+  var total=queue.length,done=0,failed=[],idx=0,active=0,assetsDone=false,appReady=false,entered=false;
+  var CONC=6,TIMEOUT=30000;
+  function render(){
+    var p=total?Math.floor(done/total*100):100;
     if(bar)bar.style.width=p+"%";
-    if(pct)pct.textContent=Math.floor(p)+"%";
-    if(p>=92)clearInterval(t);
-  },90);
-  window.__npSplashDone=function(){
-    clearInterval(t);
-    if(bar)bar.style.width="100%";
-    if(pct)pct.textContent="100%";
-  };
-
-  setTimeout(function(){
-    var s=document.getElementById("npSplash");
-    if(s&&window.__npHideSplash)window.__npHideSplash();
-    else if(s)s.style.display="none";
-  },8000);
+    if(pct)pct.textContent=p+"%";
+    if(phase){
+      if(assetsDone)phase.textContent="";
+      else if(done<homeCount)phase.textContent="\u30c8\u30c3\u30d7\u30da\u30fc\u30b8\u3092\u8aad\u307f\u8fbc\u3093\u3067\u3044\u307e\u3059\uff08"+done+" / "+total+"\uff09";
+      else phase.textContent="\u30b9\u30c8\u30fc\u30ea\u30fc\u30fb\u30df\u30cb\u30b2\u30fc\u30e0\u306e\u7d20\u6750\u3092\u8aad\u307f\u8fbc\u3093\u3067\u3044\u307e\u3059\uff08"+done+" / "+total+"\uff09";
+    }
+  }
+  function maybeReady(){
+    if(entered)return;
+    if(assetsDone&&appReady){
+      if(msg)msg.textContent="\u8aad\u307f\u8fbc\u307f\u5b8c\u4e86\uff01";
+      if(phase)phase.textContent="";
+      if(startBtn)startBtn.hidden=false;
+    }
+  }
+  window.__npBootReady=function(){appReady=true;maybeReady();};
+  window.addEventListener("load",function(){appReady=true;maybeReady();});
+  window.__npSplashDone=function(){if(bar)bar.style.width="100%";if(pct)pct.textContent="100%";};
+  function loadOne(name,cb){
+    var img=new Image(),settled=false;
+    var to=setTimeout(function(){if(!settled){settled=true;cb(false);}},TIMEOUT);
+    img.onload=function(){if(!settled){settled=true;clearTimeout(to);cb(true);}};
+    img.onerror=function(){if(!settled){settled=true;clearTimeout(to);cb(false);}};
+    img.src="assets/"+name;
+  }
+  function loadWithRetry(name,cb){
+    var tries=0;
+    (function attempt(){
+      tries++;
+      loadOne(name,function(ok){
+        if(ok||tries>=3)cb(ok);
+        else setTimeout(attempt,600*tries);
+      });
+    })();
+  }
+  function pump(){
+    while(active<CONC&&idx<queue.length){
+      (function(name){
+        active++;
+        loadWithRetry(name,function(ok){
+          active--;done++;
+          if(!ok)failed.push(name);
+          render();pump();checkEnd();
+        });
+      })(queue[idx++]);
+    }
+  }
+  function checkEnd(){
+    if(idx>=queue.length&&active===0){
+      if(failed.length){
+        if(msg)msg.textContent="\u8aad\u307f\u8fbc\u307f\u30a8\u30e9\u30fc";
+        if(errList)errList.textContent="\u672a\u5b8c\u4e86\uff1a"+failed.slice(0,6).join("\u3001")+(failed.length>6?" \u307b\u304b"+(failed.length-6)+"\u70b9":"");
+        if(errBox)errBox.hidden=false;
+      }else{
+        assetsDone=true;
+        if(msg)msg.textContent=appReady?"\u8aad\u307f\u8fbc\u307f\u5b8c\u4e86\uff01":"\u30a2\u30d7\u30ea\u3092\u6e96\u5099\u3057\u3066\u3044\u307e\u3059\u2026";
+        render();maybeReady();
+      }
+    }
+  }
+  if(retryBtn)retryBtn.addEventListener("click",function(){
+    var retry=failed;failed=[];
+    done=total-retry.length;idx=0;queue=retry;active=0;
+    if(errBox)errBox.hidden=true;
+    if(msg)msg.textContent="\u8aad\u307f\u8fbc\u307f\u4e2d\u2026";
+    render();pump();
+  });
+  if(skipBtn)skipBtn.addEventListener("click",function(){
+    failed=[];assetsDone=true;
+    if(errBox)errBox.hidden=true;
+    if(msg)msg.textContent=appReady?"\u8aad\u307f\u8fbc\u307f\u5b8c\u4e86\uff01":"\u30a2\u30d7\u30ea\u3092\u6e96\u5099\u3057\u3066\u3044\u307e\u3059\u2026";
+    render();maybeReady();
+  });
+  if(startBtn)startBtn.addEventListener("click",function(){
+    entered=true;
+    if(window.__npHideSplash)window.__npHideSplash();
+    else if(splash){splash.classList.add("np-out");setTimeout(function(){if(splash.parentNode)splash.parentNode.removeChild(splash);},480);}
+  });
+  render();pump();
 })();
 </script>
 <style>
@@ -18924,8 +19020,7 @@ window.mgStopAll=function(){
     }
   }
   window.__npHideSplash=hideSplash;
-  requestAnimationFrame(function(){requestAnimationFrame(hideSplash);});
-  setTimeout(hideSplash,4000);
+  if(window.__npBootReady)window.__npBootReady();
 
   var kicked=false;
   window.__npKickOnline=function(){
