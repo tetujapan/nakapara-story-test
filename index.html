@@ -1857,6 +1857,23 @@ footer{color:#8d76b8}
 .bf-banner[hidden]{display:none}
 .bf-banner .bf-bang{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:900;font-size:52px;letter-spacing:.04em;color:#ffe98a;text-shadow:0 3px 0 #b35c00,0 6px 0 rgba(120,40,0,.55),0 0 34px rgba(255,190,40,.85),0 10px 24px rgba(0,0,0,.7);animation:hintSlam .45s cubic-bezier(.2,2,.4,1) both}
 .bf-banner .bf-sub{font-weight:900;font-size:15.5px;color:#fff;text-shadow:0 2px 0 rgba(60,10,90,.9),0 0 14px rgba(160,90,255,.8);margin-top:8px;text-align:center;padding:0 12px}
+/* v179 — inside the angel-wing clear banner ONLY, the shared
+   ueStack gives up its inset-0 absolute seat and becomes a
+   normal in-flow row of the banner's column (fixed height so
+   the column never jumps), stacked top-down UNDER the bang —
+   the bonus numbers can never print over the 面クリア！ text
+   or the WAVE line again. Other games keep the overlay form. */
+#bfBanner .ue-stack{position:relative;inset:auto;height:132px;justify-content:flex-start;padding-top:6px}
+#bfBanner .ue-num{font-size:34px}
+#bfBanner .ue-num.total{font-size:42px}
+/* v179 — sky-shooting stage wipe (Hashi : 面の切り替わりが分か
+   りにくい) : a dark shutter sweeps the whole stage between the
+   CLEAR banner and the next STAGE announcement, so the sky swap
+   never happens in plain sight */
+.tb-wipe{position:absolute;inset:0;z-index:7;background:linear-gradient(100deg,#0a0618 55%,#241047);transform:translateX(-102%);pointer-events:none}
+.tb-wipe.go{animation:tbWipeA .72s cubic-bezier(.6,0,.3,1) both}
+@keyframes tbWipeA{0%{transform:translateX(-102%)}42%,58%{transform:translateX(0)}100%{transform:translateX(102%)}}
+@media (prefers-reduced-motion: reduce){.tb-wipe.go{animation-duration:.01s}}
 .dmenu{display:flex;flex-direction:column;gap:7px;margin-top:10px}
 .dmenu-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:linear-gradient(180deg,rgba(38,20,70,.9),rgba(16,7,34,.95));border:1.5px solid rgba(255,217,122,.35);border-radius:12px;padding:9px 12px;min-height:52px;cursor:pointer;color:var(--ink)}
 .dmenu-row .dm-ic{font-size:20px;flex:none;line-height:1}
@@ -1962,6 +1979,17 @@ body.gfs .rt-stage.playing .vpad{display:flex}
 .vp-b{background:rgba(120,180,255,.08)}
 .vp-a.on,.vp-b.on{background:rgba(255,255,255,.26);border-color:rgba(255,255,255,.55);color:#fff;transform:scale(1.1)}
 .vp-lab{font-size:9px;font-weight:900;color:rgba(255,255,255,.55);text-shadow:0 1px 2px rgba(0,0,0,.5);letter-spacing:.02em;white-space:nowrap;width:68px;max-width:68px;overflow:hidden;text-align:center}
+/* v179 — PQ / climber cross keys (Hashi : 十字キーの反応が悪いし
+   位置がダメ, both games) : a bigger cross (52px cells instead of
+   44), a wider invisible apron around it (22px instead of 14) so a
+   thumb landing off-centre still reads, glyphs a step brighter,
+   and the whole pad lifted clear of the phone's bottom bar with
+   the house safe-area formula — the A/B labels never sit on the
+   screen edge again. */
+#pqStage .vp-dpad,#ccStage .vp-dpad{grid-template-columns:repeat(3,52px);grid-template-rows:repeat(3,52px)}
+#pqStage .vp-dpad::after,#ccStage .vp-dpad::after{inset:-22px}
+#pqStage .vp-dir,#ccStage .vp-dir{font-size:18px;color:rgba(255,255,255,.62)}
+#pqStage .vpad,#ccStage .vpad{padding-bottom:max(env(safe-area-inset-bottom,0px),26px)}
 @media (prefers-reduced-motion: reduce){.vp-btn{transition:none}}
 /* ---------- card battle ---------- */
 .bt-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:10px}
@@ -3567,6 +3595,9 @@ img{-webkit-user-drag:none}
       <div class="rt-stage" id="tbStage">
         <div class="rt-hud"><span id="tbHudScore">SCORE 0</span><span id="tbHudPow">SHOT Lv.1</span><span id="tbHudLife">❤️❤️❤️</span></div>
         <canvas id="tbCanvas" width="360" height="690"></canvas>
+        <div class="mg-confetti" id="tbConfetti"></div>
+        <div class="bf-banner" id="tbBanner" hidden><div class="bf-bang" id="tbBangTx">STAGE 1</div><div class="bf-sub" id="tbBangSub"></div></div>
+        <div class="tb-wipe" id="tbWipe"></div>
         <div class="rt-overlay" id="tbOverlay">
           <div class="rt-ov-in">
             <img loading="lazy" decoding="async" class="kv-img" src="assets/kv_sky.webp" alt="スカイシューティング ― 音符ショットでドローンを迎撃する主人公" style="object-position:50% 42%">
@@ -3880,6 +3911,7 @@ img{-webkit-user-drag:none}
       <div class="m3-stage" id="m3Stage">
         <div class="rt-hud"><span id="m3HudScore">SCORE 0</span><span id="m3HudFever">FEVERゲージ</span><span id="m3HudTime">WAVE 1</span></div>
         <div class="m3-battle">
+          <img class="m3-enemy-bg" id="m3EnemyBg" src="assets/bg_loc_street.webp" alt="">
           <div class="m3-enemy">
             <div class="m3-enemy-spr" id="m3EnemySpr"><img id="m3EnemyImg" src="assets/en_papa.webp" alt="敵：パパラッチ"></div>
             <div class="m3-enemy-info">
@@ -3930,6 +3962,7 @@ img{-webkit-user-drag:none}
             <img loading="lazy" decoding="async" class="kv-img" src="assets/mg_candy.webp" alt="パラダイスキャンディ ― ピンクの盤面に並ぶカラフルなキャンディ" style="object-position:50% 50%">
             <p class="rt-ov-ttl">パラダイスキャンディ</p>
             <p class="rt-ov-tx" id="cdOvTx">ステージを選んでスタート！</p>
+            <canvas id="cdShapePrev" width="117" height="117" aria-hidden="true"></canvas>
             <div class="cd-map" id="cdStages"><svg class="cd-map-svg" viewBox="0 0 300 400" preserveAspectRatio="none" aria-hidden="true"><polyline id="cdMapPath" points=""/></svg></div>
             <div id="cdUe" hidden></div>
             <button type="button" class="btn gold rt-start" id="cdStartBtn">▶ スタート</button>
@@ -9815,19 +9848,40 @@ function rtBonk(plat,bx){
      (~100px) the bump never arrives and it walks on, untouched. */
   var R=100;
   RT.enemies.forEach(function(e){
-    if(e.state!=="walk"||e.plat!==plat||!e.ground)return;
+    if(e.plat!==plat||!e.ground)return;
+    if(e.state!=="walk"&&e.state!=="flipped")return;
     var ecx=e.x+e.w/2,d=Math.abs(ecx-plat.bounceX);
     if(d>=R)return;
     var pw=1-d/R;
-    e.bvx=e.vx;e.bdir=e.vx<0?-1:1;
+    /* v179 — WHERE you hit decides WHERE they fly (Hashi : 頭突き
+       した位置で敵が飛ぶ方向が変わらない). The v170 launch was
+       purely vertical (vx zeroed), so every enemy popped straight
+       up and landed on the same spot — the hit point only changed
+       the spin. Now the shockwave shoves the enemy AWAY from the
+       hit point horizontally as well : punch the floor to the
+       LEFT of an enemy and it is knocked RIGHT, punch right of it
+       and it flies LEFT, harder the closer it stood. A stunned
+       (flipped) enemy is launched too (Hashi : 気絶してても動く
+       はず) — it sails, lands still on its back, and its stun
+       timer is topped up so it cannot recover mid-flight. */
+    var away=ecx>=plat.bounceX?1:-1;
+    if(e.state==="flipped"){
+      e.vy=-(2.4+4.0*pw);
+      e.vx=away*(1.2+3.0*pw);
+      e.ground=false;e.plat=null;
+      e.flipT=Math.max(e.flipT,110);
+      return;
+    }
+    e.bvx=e.vx;e.bdir=away;
     e.state="bounced";
     e.vy=-(2.6+4.6*pw);
-    e.vx=0;e.ground=false;e.plat=null;
+    e.vx=away*(1.4+3.4*pw);
+    e.ground=false;e.plat=null;
     e.flipLand=pw>=0.42;
     e.spin=0;
     /* tumble away from the hit point, exactly one half-turn by
        touchdown : spin speed from the ballistic air time */
-    e.spinV=e.flipLand?(Math.PI/(2*Math.abs(e.vy)/0.45))*(ecx>=plat.bounceX?1:-1):0;
+    e.spinV=e.flipLand?(Math.PI/(2*Math.abs(e.vy)/0.45))*away:0;
   });
 }
 function rtKillPlayer(){
@@ -10326,11 +10380,32 @@ var TB_THEMES=[
 var TB_BOSSNAMES=["巨大カメラドローン","重装パパラッチ機","超巨大カメラドローン改"];
 function tbTheme(){return TB_THEMES[(TB.stage-1)%TB_THEMES.length];}
 function tbBanner(big,sub,t){TB.banner={big:big,sub:sub||"",t:t||150,max:t||150};}
+/* v179 — stage changes get the full house staging (Hashi : 面の
+   切り替わりが分かりにくい・演出も弱い). The old canvas banner
+   was a 30px line of text fading over the action — easy to miss
+   entirely. Now : boss down -> the DOM 面クリア級 banner slams
+   in at 52px with confetti (CLIMAX) -> a dark shutter wipes the
+   whole stage (the sky, the enemy mix and the HUD stage number
+   all change BEHIND it) -> 「STAGE ○」announces the new sky by
+   name as the shutter opens. The canvas banner remains for the
+   mid-stage boss WARNING, which is a notice, not a changeover. */
+function tbDomBanner(big,sub,ms){
+  var b=$("tbBanner");if(!b)return;
+  $("tbBangTx").textContent=big;
+  $("tbBangSub").textContent=sub||"";
+  b.hidden=false;
+  clearTimeout(b._t);
+  b._t=setTimeout(function(){b.hidden=true;},ms||1600);
+}
+function tbWipeGo(){
+  var w=$("tbWipe");if(!w)return;
+  w.classList.remove("go");void w.offsetWidth;w.classList.add("go");
+}
 function tbStageStart(n){
   TB.stage=n;TB.phase="wave";TB.stageKills=0;TB.stageNeed=10+n*2;
   TB.boss=null;TB.bossWarn=0;TB.spawnT=50;
   TB.enemies=[];TB.ebullets=[];
-  tbBanner("STAGE "+n,tbTheme().name+" ― あと "+TB.stageNeed+" 機でボス出現！",160);
+  tbDomBanner("STAGE "+n,tbTheme().name+" ― あと "+TB.stageNeed+" 機でボス出現！",1750);
   tbHud();
 }
 function tbMkEnemy(x,y,big,fast){
@@ -10399,7 +10474,8 @@ function tbBossDown(){
   TB.items.push({x:bo.x,y:bo.y+12,vy:1.4,ph:3.3,kind:"star"});
   TB.boss=null;TB.ebullets=[];
   TB.phase="clear";TB.state="clear";TB.clearT=230;
-  tbBanner("🎉 STAGE "+TB.stage+" CLEAR！","ボス撃破ボーナス +"+gain+" ― 次の空へ！",220);
+  tbDomBanner("STAGE "+TB.stage+" CLEAR！","ボス撃破ボーナス +"+gain+" ― 次の空へ！",2500);
+  mgConfetti($("tbConfetti"),44,["#ffd23f","#ff5d8f","#7ce7ff","#ffffff"]);
   tbHud();
 }
 /* ---- defeat & pickup effects : flash, shock ring, debris
@@ -10516,7 +10592,12 @@ function tbUpdate(){
   if(TB.banner&&TB.banner.t>0)TB.banner.t--;
   /* stage-clear celebration : she keeps flying while the sky
      settles, then the next stage opens */
-  if(TB.state==="clear"&&--TB.clearT<=0){TB.state="play";tbStageStart(TB.stage+1);}
+  if(TB.state==="clear"){
+    /* the shutter starts 22 steps before the swap so the stage
+       change lands inside its fully-covered window */
+    if(TB.clearT===22)tbWipeGo();
+    if(--TB.clearT<=0){TB.state="play";tbStageStart(TB.stage+1);}
+  }
   if(TB.state!=="play"&&TB.state!=="clear")return;
   var inClear=TB.state==="clear";
   /* free 4-direction movement (diagonals included) : the pad is
@@ -10994,6 +11075,7 @@ window.__tbStop=function(){TB.on=false;TB._lt=0;TB._acc=0;if(TB.raf)cancelAnimat
 window.__tbReset=function(){
   TB.state="ready";TB.score=0;TB.bells=0;TB.lives=3;TB.pow=1;TB.rate=1;TB.barrier=0;TB.invuln=0;TB.net=null;TB.p2=null;TB.p1char=null;TB.remoteIn=null;TB.union=false;TB.unionCD=0;TB.unionFireT=0;TB.relSeq=0;TB._relSeen=0;
   TB.stage=1;TB.phase="wave";TB.stageKills=0;TB.boss=null;TB.bossWarn=0;TB.banner=null;
+  var tbn=$("tbBanner");if(tbn){tbn.hidden=true;clearTimeout(tbn._t);}
   TB.bullets=[];TB.enemies=[];TB.ebullets=[];TB.items=[];TB.fx=[];TB.trail=[];TB.px=180;TB.tx=180;TB.py=520;TB.ty=520;
   if(TB.keys){TB.keys.l=false;TB.keys.r=false;TB.keys.u=false;TB.keys.d=false;}
   var ov=$("tbOverlay");
@@ -11638,15 +11720,32 @@ function bfUpdate(){
     /* the house staging : FORESHADOW — the stage charges with
        light for a beat; CLIMAX — the banner slams in; SETTLE —
        the clear bonus lands as stacking numbers, chunk by chunk */
-    BF.state="clear";BF.clearT=215;
+    BF.state="clear";BF.clearT=265;
     $("bfBangTx").textContent="面クリア！";
-    $("bfBangSub").textContent="WAVE "+BF.wave+" クリア ― 次は WAVE "+(BF.wave+1)+"（敵が増えて速くなる）";
+    var bsub="WAVE "+BF.wave+" クリア ― 次は WAVE "+(BF.wave+1)+"（敵が増えて速くなる）";
+    $("bfBangSub").textContent="";
     var bst=$("bfStage");bst.classList.remove("charge");void bst.offsetWidth;bst.classList.add("charge");
+    /* v179 — the clear display, rebuilt (Hashi : 面クリアの表現
+       がダサい). Everything used to land at once, and the shared
+       ueStack is an inset-0 absolute overlay, so its +12 / +18 /
+       合計 numbers printed exactly ON TOP of the 面クリア！ bang
+       and the WAVE line — three texts in one spot, none readable.
+       Now the beats land one at a time, each in its own space :
+       1) 面クリア！ slams in ALONE, 2) the bonus breakdown
+       stacks UNDER it chunk by chunk, then the 合計 (the stack
+       is re-seated in-flow for this banner — see the v179 CSS),
+       3) only then does the WAVE クリア line appear. */
     setTimeout(function(){
       if(BF.state!=="clear")return;
+      $("bfUe").hidden=true;
       $("bfBanner").hidden=false;
-      ueStack($("bfUe"),[12,18],{onChunk:function(a){S.coin+=a;renderStats();}});
     },470);
+    setTimeout(function(){
+      if(BF.state!=="clear")return;
+      ueStack($("bfUe"),[12,18],{onChunk:function(a){S.coin+=a;renderStats();},done:function(){
+        if(BF.state==="clear")$("bfBangSub").textContent=bsub;
+      }});
+    },1250);
     bfHud();
   }
 }
@@ -12075,6 +12174,13 @@ function bmCpuThink(p){
     if(!p.path)p.path=bmNavBFS(cc.cx,cc.cy,function(x,y){return !flames[x+","+y];},danger,flames,true);
     return;
   }
+  /* 1.5) just planted a bomb and reached safety : WAIT there
+        until it goes off (v179 — Hashi : 敵がバカすぎて何もし
+        てないのに勝ってしまう). The hunt logic below used to
+        send a CPU straight back toward its own ticking bomb
+        whenever a block or foe lay that way, and the per-step
+        follower walked it into the blast it had just escaped. */
+  if(p.fleeT>0){p.path=null;return;}
   /* 2) attack : bomb a soft block or a lined-up foe — but ONLY when
         a confirmed escape route exists inside the fuse time */
   var myBombs=0;BM.bombs.forEach(function(b){if(b.owner===p)myBombs++;});
@@ -12084,23 +12190,29 @@ function bmCpuThink(p){
       var nx=cc.cx+d[0],ny=cc.cy+d[1];
       if(nx>=0&&ny>=0&&nx<BM_COLS&&ny<BM_ROWS&&BM.grid[ny][nx]===2)adjSoft=true;
     });
-    var foeLine=false;
+    var foeLine=false,foeAdj=false;
     BM.players.forEach(function(o){
-      if(o===p||!o.alive||foeLine)return;
+      if(o===p||!o.alive)return;
       var oc=bmCenterCell(o);
+      var mdist=Math.abs(oc.cx-cc.cx)+Math.abs(oc.cy-cc.cy);
+      if(mdist===1)foeAdj=true;
+      if(foeLine)return;
       if(oc.cx!==cc.cx&&oc.cy!==cc.cy)return;
-      var dist=Math.abs(oc.cx-cc.cx)+Math.abs(oc.cy-cc.cy);
+      var dist=mdist;
       if(dist===0||dist>p.fire+1)return;
       var dx=Math.sign(oc.cx-cc.cx),dy=Math.sign(oc.cy-cc.cy),clear=true;
       for(var s2=1;s2<dist;s2++){if(BM.grid[cc.cy+dy*s2][cc.cx+dx*s2]!==0)clear=false;}
       if(clear)foeLine=true;
     });
-    if(adjSoft||foeLine){
+    /* standing right NEXT to a foe is an attack position too :
+       the blast covers their cell if they linger */
+    if(adjSoft||foeLine||foeAdj){
       var nd={};for(var k in danger)nd[k]=1;
       bmBlastCells(cc.cx,cc.cy,p.fire).forEach(function(c){nd[c.cx+","+c.cy]=1;});
       var esc=bmEscapeBFS(cc.cx,cc.cy,nd,flames);
       if(esc&&esc.length<=4){
         bmPlaceBomb(p);
+        p.fleeT=130;
         p.path=bmEscapeBFS(cc.cx,cc.cy,bmDanger(),flames)||esc;
         return;
       }
@@ -12123,9 +12235,20 @@ function bmCpuThink(p){
     return near;
   },danger,flames,false);
   if(!hunt){
+    /* close in on the NEAREST foe — and when the human player is
+       about as close, go for the human (v179) : a CPU that only
+       ever chased slot order let an idle player watch the CPUs
+       fight each other in a corner */
     var foes=BM.players.filter(function(o){return o!==p&&o.alive;});
     if(foes.length){
-      var oc2=bmCenterCell(foes[0]);
+      var meP=BM.players[BM.mySlot||0],best=null,bestD=1e9,meD=1e9;
+      foes.forEach(function(o){
+        var oc3=bmCenterCell(o),dd=Math.abs(oc3.cx-cc.cx)+Math.abs(oc3.cy-cc.cy);
+        if(dd<bestD){bestD=dd;best=o;}
+        if(o===meP)meD=dd;
+      });
+      var prey=(meP&&meP.alive&&meD<=bestD+2)?meP:best;
+      var oc2=bmCenterCell(prey);
       hunt=bmNavBFS(cc.cx,cc.cy,function(x,y){return Math.abs(x-oc2.cx)+Math.abs(y-oc2.cy)<=1&&!danger[x+","+y];},danger,flames,true);
     }
   }
@@ -12167,12 +12290,23 @@ function bmUpdate(){
     });
   });
   /* cpu */
+  var bmDangerNow=bmDanger();
   BM.players.forEach(function(p){
     if(!p.alive||!p.cpu)return;
-    if(--p.thinkT<=0){p.thinkT=8;bmCpuThink(p);}
+    if(p.fleeT>0)p.fleeT--;
+    var myCell=bmCenterCell(p),myDanger=!!bmDangerNow[myCell.cx+","+myCell.cy];
+    /* v179 — survival is re-judged EVERY step, not on the 8-step
+       think tick : a bomb planted (or a chain explosion) since
+       the last think re-routes a CPU standing in a blast line
+       immediately, and a CPU standing SAFE never steps INTO a
+       blast line on a stale route — it stops and re-thinks
+       instead of strolling into the fire */
+    if(myDanger)p.thinkT=0;
+    if(--p.thinkT<=0){p.thinkT=8;bmCpuThink(p);bmDangerNow=bmDanger();myDanger=!!bmDangerNow[myCell.cx+","+myCell.cy];}
     if(p.path&&p.path.length){
       var tgt=p.path[0],tx=tgt.x*BM_CELL+4,ty=tgt.y*BM_CELL+2;
-      if(bmCellFlaming(tgt.x,tgt.y)){p.thinkT=0;}
+      if(!myDanger&&bmDangerNow[tgt.x+","+tgt.y]){p.path=null;p.thinkT=0;}
+      else if(bmCellFlaming(tgt.x,tgt.y)){p.thinkT=0;}
       else{
       var ddx=Math.abs(tx-p.x)<3?0:(tx>p.x?1:-1),ddy=Math.abs(ty-p.y)<3?0:(ty>p.y?1:-1);
       if(ddx)bmMove(p,ddx,0);else if(ddy)bmMove(p,0,ddy);
@@ -12234,9 +12368,23 @@ function bmUpdate(){
     bmHud();
   }
 }
+/* v179 — the arena is drawn BM_TOP px lower than the canvas
+   top (Hashi : 1番上にいると顔が見切れる). A fighter sprite is
+   42px tall drawn 16px ABOVE its cell, so on the top row the
+   head reached y=-14 — off the canvas, under the HUD bar. The
+   whole arena (floor, walls, bombs, flames, fighters) now draws
+   inside a translated band : the top strip becomes a dark
+   header apron with a gold trim line, the top row's heads sit
+   fully inside the canvas, and the floor apron at the bottom
+   simply runs 20px shorter. Draw-only — every position, blast
+   and collision still works in cell space. */
+var BM_TOP=20;
 function bmDraw(){
   var cv=$("bmCanvas");if(!cv)return;var g=cv.getContext("2d");mgDPR(g,cv);
   g.fillStyle="#1d5c33";g.fillRect(0,0,364,700);
+  g.fillStyle="#12291a";g.fillRect(0,0,364,BM_TOP);
+  g.fillStyle="#c9971c";g.fillRect(0,BM_TOP-3,364,3);
+  g.save();g.translate(0,BM_TOP);
   g.fillStyle="#256e3e";
   for(var y=0;y<BM_ROWS;y++)for(var x=0;x<BM_COLS;x++)if((x+y)%2===0)g.fillRect(x*BM_CELL,y*BM_CELL,BM_CELL,BM_CELL);
   /* arena floor below the maze : a dark apron with a gold trim
@@ -12274,6 +12422,7 @@ function bmDraw(){
     if(pi===(BM.mySlot||0)){g.fillStyle="#ffd23f";g.beginPath();g.moveTo(p.x+8,p.y-9);g.lineTo(p.x+14,p.y-9);g.lineTo(p.x+11,p.y-4);g.fill();}
     else if(p.remote){g.fillStyle="#7ce7ff";g.beginPath();g.moveTo(p.x+8,p.y-9);g.lineTo(p.x+14,p.y-9);g.lineTo(p.x+11,p.y-4);g.fill();}
   });
+  g.restore();
 }
 window.__bmStop=function(){BM.on=false;BM._lt=0;BM._acc=0;if(BM.raf)cancelAnimationFrame(BM.raf);if(BM.netRaf){cancelAnimationFrame(BM.netRaf);BM.netRaf=0;}};
 /* back to a clean start screen after a mid-game exit (see __rtReset) :
@@ -12791,7 +12940,7 @@ var SO_RANKS=["A","2","3","4","5","6","7","8","9","10","J","Q","K"];
 var SO={stock:[],waste:[],found:[[],[],[],[]],tab:[[],[],[],[],[],[],[]],sel:null,moves:0,sec:0,started:false,won:false,dealt:false,_tick:0,_flyT:0,_flyRaf:0,_tapKey:"",_tapT:0,_m:null,_shk:null,_shkT:0};
 function soTime(){var m=Math.floor(SO.sec/60),s=SO.sec%60;return m+":"+(s<10?"0":"")+s;}
 function soFoundN(){var n=0;for(var i=0;i<4;i++)n+=SO.found[i].length;return n;}
-function soStats(){var el=$("soStats");if(el)el.textContent="手数 "+SO.moves+" ・ "+soTime()+" ・ 組札 "+soFoundN()+"/52";}
+function soStats(){var el=$("soStats");if(el)el.textContent="手数 "+SO.moves+" ・ "+soTime()+" ・ 組札 "+soFoundN()+"/52 ・ 3枚めくり";}
 function soMetrics(){
   var board=$("soBoard"),bw=board?board.clientWidth:0;
   if(bw<120)bw=Math.min(window.innerWidth||360,430);
@@ -12802,7 +12951,7 @@ function soCardHTML(c,o){
   o=o||{};
   var sel=!!o.sel;
   var z=10+(o.idx||0)+(sel?40:0);
-  var st='style="top:'+(o.top||0)+'px;z-index:'+z+'"';
+  var st='style="top:'+(o.top||0)+'px;'+(o.left?'left:'+o.left+'px;':'')+'z-index:'+z+'"';
   var at=' data-loc="'+(o.loc||"")+'"';
   if(o.col!=null)at+=' data-col="'+o.col+'"';
   if(o.idx!=null)at+=' data-idx="'+o.idx+'"';
@@ -12821,8 +12970,17 @@ function soRender(){
   else s+='<div class="so-slot" data-loc="stock" style="font-size:20px">↻</div>';
   s+='</div><div class="so-cell">';
   if(SO.waste.length){
-    var wc=SO.waste[SO.waste.length-1];
-    s+=soCardHTML(wc,{loc:"waste",sel:SO.sel&&SO.sel.type==="waste",shk:SO._shk&&SO._shk.type==="waste"});
+    /* v179 — the waste shows as a 3-card FAN : the last three
+       turned cards peek out left-to-right, but only the top
+       (rightmost) one carries loc="waste" — the two beneath are
+       display-only ("wastefan") so taps and drags can never
+       reach past the top card, the Klondike rule */
+    var w0=Math.max(0,SO.waste.length-3),fan=SO.waste.length-w0;
+    for(var wi=0;wi<fan;wi++){
+      var isTop=wi===fan-1;
+      s+=soCardHTML(SO.waste[w0+wi],{loc:isTop?"waste":"wastefan",left:Math.round(wi*M.cw*0.26),idx:wi,
+        sel:isTop&&SO.sel&&SO.sel.type==="waste",shk:isTop&&SO._shk&&SO._shk.type==="waste"});
+    }
   }else s+='<div class="so-slot"></div>';
   s+='</div><div class="so-cell"></div>';
   for(var f=0;f<4;f++){
@@ -12928,8 +13086,16 @@ function soDbl(key){
   var n=Date.now(),hit=SO._tapKey===key&&(n-SO._tapT)<340;
   SO._tapKey=key;SO._tapT=n;return hit;
 }
+/* v179 — 3枚めくり (Hashi's request, the real Klondike shape) :
+   every draw turns THREE cards onto the waste (fewer at the
+   stock's tail) and only the top of the three can be played.
+   The recycle keeps the waste order, so the same 3-card groups
+   come round in the same sequence on every pass. */
 function soDrawStock(){
-  if(SO.stock.length){var dc=SO.stock.pop();dc.up=true;SO.waste.push(dc);}
+  if(SO.stock.length){
+    var dn=Math.min(3,SO.stock.length);
+    for(var di=0;di<dn;di++){var dc=SO.stock.pop();dc.up=true;SO.waste.push(dc);}
+  }
   else if(SO.waste.length){SO.stock=SO.waste.reverse();SO.stock.forEach(function(c){c.up=false;});SO.waste=[];}
   SO.moves++;
 }
@@ -15709,8 +15875,19 @@ try{renderFormation();}catch(e){}
    whole stage still fits one screen on short phones. */
 #mgMatch3>section{margin-left:-10px;margin-right:-10px}
 .m3-stage{width:min(100%,calc(100dvh - 384px))}
-.m3-battle{padding:8px 12px 9px;background:radial-gradient(120% 130% at 50% 0%,rgba(122,44,191,.30),rgba(0,0,0,.25));border-bottom:1px solid rgba(255,217,122,.22)}
-.m3-enemy{display:flex;gap:10px;align-items:center}
+.m3-battle{position:relative;overflow:hidden;padding:8px 12px 9px;background:radial-gradient(120% 130% at 50% 0%,rgba(122,44,191,.30),rgba(0,0,0,.25));border-bottom:1px solid rgba(255,217,122,.22)}
+/* v179 — the enemy gets a PLACE to stand (Hashi : 敵キャラの
+   背景欲しい). The battle block was a flat purple gradient with
+   the enemy floating on it ; now a scene photograph fills the
+   block behind the fighters — a street for the paparazzo, the
+   studio for the drone, the office for the press — and it
+   changes with every WAVE's enemy. A purple-dark scrim over the
+   photo keeps the HP bars and numbers readable and ties the
+   photo into the game's palette. */
+.m3-enemy-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%;z-index:0;transition:opacity .3s}
+.m3-battle::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(24,6,44,.42),rgba(24,6,44,.66));pointer-events:none}
+.m3-enemy{position:relative;z-index:2;display:flex;gap:10px;align-items:center}
+.m3-party{position:relative;z-index:2}
 .m3-enemy-spr{position:relative;width:84px;height:84px;flex:0 0 auto}
 .m3-enemy-spr img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.5))}
 .m3-enemy-spr.hit img{animation:m3HitA .3s ease}
@@ -16092,13 +16269,17 @@ function m3Hud(){
    little, and the enemy strikes back on its own timer. Party
    HP reaching zero is the game over the 90-second clock used
    to deliver. */
+/* v179 — each enemy brings its own backdrop scene (the story's
+   location art) : the paparazzo haunts the street, the drone the
+   studio, the crow the stage sky, the drunk guest the bar, the
+   press the office, the phone shooter the greenroom */
 var M3_ENEMIES=[
-  {name:"パパラッチ",img:"assets/en_papa.webp"},
-  {name:"カメラドローン",img:"assets/en_drone.webp"},
-  {name:"カメラカラス",img:"assets/en_crow.webp"},
-  {name:"酔っぱらい客",img:"assets/en_drunk.webp"},
-  {name:"週刊誌の記者",img:"assets/en_press.webp"},
-  {name:"スマホ撮影マン",img:"assets/en_phone.webp"}
+  {name:"パパラッチ",img:"assets/en_papa.webp",bg:"assets/bg_loc_street.webp"},
+  {name:"カメラドローン",img:"assets/en_drone.webp",bg:"assets/battle_studio.webp"},
+  {name:"カメラカラス",img:"assets/en_crow.webp",bg:"assets/stage_bg.webp"},
+  {name:"酔っぱらい客",img:"assets/en_drunk.webp",bg:"assets/cn_scene.webp"},
+  {name:"週刊誌の記者",img:"assets/en_press.webp",bg:"assets/bg_loc_office.webp"},
+  {name:"スマホ撮影マン",img:"assets/en_phone.webp",bg:"assets/bg_loc_greenroom.webp"}
 ];
 function m3DmgPop(host,txt,cls){
   if(!host)return;
@@ -16114,6 +16295,7 @@ function m3SetEnemy(wave){
   M3.atkT=Math.max(4,6.5-wave*0.2);
   var img=$("m3EnemyImg"),spr=$("m3EnemySpr"),e=M3_ENEMIES[M3.enemy];
   if(img){img.src=e.img;img.alt="敵："+e.name;}
+  var ebg=$("m3EnemyBg");if(ebg&&e.bg)ebg.src=e.bg;
   if(spr){spr.classList.remove("spawn");void spr.offsetWidth;spr.classList.add("spawn");}
   m3Hud();
 }
@@ -21891,6 +22073,14 @@ body.gfs #rnStage .vpad{position:relative;left:auto;right:auto;bottom:auto;
   padding:9px 15px;min-height:42px;border-radius:99px;
   margin:2px 0 6px;box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer}
 .rt-exit{min-height:42px;padding:9px 16px;font-size:13px;background:rgba(10,3,20,.78);border:1.5px solid rgba(255,255,255,.65);box-shadow:0 3px 10px rgba(0,0,0,.4)}
+/* gfs contract restored : the ID rules above (1,1,0) outrank
+   body.gfs .mg-back (0,2,1), so in the fullscreen games this
+   list touches (rensa / fantasy / quest) the back pill stayed
+   visible and shoved the 100dvh stage down by its own height —
+   the stage's bottom controls (PQ's セーブ／タイトルへ row)
+   slid under the fold. In gfs the pill stays hidden, as the
+   base rule intends : the stage's own ✕ 終了 is the way out. */
+body.gfs #mgRensa .mg-back,body.gfs #mgFantasy .mg-back,body.gfs #mgQuest .mg-back{display:none}
 </style>
 <style>
 /* ============================================================
@@ -24585,7 +24775,23 @@ function fzUpdate(){
     FZ.bases.forEach(function(bt){if(!bt.dead)consider(bt.x,GY-62);});
     if(FZ.boss&&FZ.phase==="boss")consider(FZ.boss.x,FZ.boss.y);
     if(aimA===null)aimA=FZ.face>=0?0:Math.PI;
-    else if(Math.abs(aimX-FZ.x)>12)FZ.face=aimX>FZ.x?1:-1;
+    else{
+      /* v179 — shots leave from the FRONT, always (Hashi : ケツ
+         から弾が出てる). The v168 auto-aim also REWROTE the
+         facing to point at the target and happily fired in any
+         direction, so a target behind the character produced
+         bullets streaming out of its backside while the portrait
+         faced the other way. Facing is the pilot's now — set by
+         movement input only — and the aim is CLAMPED into the
+         front hemisphere (±72°) of that facing : targets ahead,
+         above-ahead and below-ahead are still tracked exactly,
+         but a target behind can no longer bend the muzzle
+         through the body ; the volley leaves from the face side
+         at the clamp angle instead. */
+      var fc=FZ.face>=0?0:Math.PI;
+      var rel=Math.atan2(Math.sin(aimA-fc),Math.cos(aimA-fc));
+      if(rel>1.25)aimA=fc+1.25;else if(rel<-1.25)aimA=fc-1.25;
+    }
     var ca=Math.cos(aimA),sa=Math.sin(aimA);
     var nx=FZ.x+ca*32,ny=FZ.y+sa*32;
     var shoot=function(off,ox,oy,r){
@@ -24870,6 +25076,17 @@ function fzDrawBoss(g,b){
     if(w)fzDrawImg(g,w,b.x-80,b.y-72+bobY,160,146,false,Math.min(0.8,b.hitT/5));
   }
 }
+/* v179 — which way each flying portrait NATIVELY faces in its
+   artwork (Hashi : パラダイスが進行方向に飛んでない). The five
+   idols' art faces RIGHT, but Paradise's portrait faces LEFT —
+   head at the left of the cutout, feet trailing right. The old
+   draw mirrored every character on the one rule (face<0 ->
+   flip), which was exactly backwards for him : he flew
+   tail-first in BOTH directions. The draw now mirrors only when
+   the travel facing differs from the portrait's native facing,
+   so every character's head leads the way they move. */
+var FZ_NATIVE={paradise:-1,momona:1,akari:1,kaede:1,nana:1,misa:1};
+function fzFlip(){return FZ.face!==(FZ_NATIVE[RTCHAR]||1);}
 function fzDrawPlayer(g){
   FZ.trail.forEach(function(t){
     g.globalAlpha=Math.max(0,t.life/t.max)*0.8;
@@ -24884,7 +25101,7 @@ function fzDrawPlayer(g){
   g.translate(px,py);
   if(blink)g.globalAlpha=0.35;
   g.rotate(Math.max(-0.22,Math.min(0.22,FZ.vy*0.028)));
-  if(FZ.face<0)g.scale(-1,1);
+  if(fzFlip())g.scale(-1,1);
   g.rotate(Math.max(-0.16,Math.min(0.16,FZ.vx*FZ.face*0.02)));
   if(im&&im.complete&&im.naturalWidth){
     var s=Math.min(104/im.naturalWidth,74/im.naturalHeight);
@@ -24895,7 +25112,7 @@ function fzDrawPlayer(g){
   if(!drawn){
     g.save();
     g.translate(px,py);
-    if(FZ.face<0)g.scale(-1,1);
+    if(fzFlip())g.scale(-1,1);
     g.save();
     g.translate(-4,-16);
     g.rotate(Math.sin(FZ.frame/5)*0.35-0.15);
@@ -25259,6 +25476,18 @@ window.__fzGo=function(x,y){
 .pq-save-note{font-size:11.5px;color:#ffe98a;font-weight:800;margin:0;min-height:1.2em}
 #pqStage .vpad{display:none}
 #pqStage.playing .vpad{display:flex}
+/* v179 — PQ joins the fullscreen (gfs) family (Hashi : 画面レイア
+   ウトが見にくい). In the old page flow the stage ran long :
+   HUD + map + message + buttons stacked past the fold of a
+   390x670 phone and the cross key floated mid-page. In gfs the
+   stage is a 100dvh column — HUD, message window and buttons
+   keep their natural height and the FIELD takes whatever room
+   is left, the map letterboxed inside it, so the whole game
+   (map, pad, message, commands) is on one screen, no scroll. */
+body.gfs #pqStage .pq-field{flex:1 1 auto;min-height:0}
+body.gfs #pqStage .pq-field canvas{width:100%;height:100%;object-fit:contain;object-position:50% 50%}
+body.gfs #pqStage .pq-msg{flex:none}
+body.gfs #pqStage .pq-under{flex:none}
 .pq-msg{position:relative;margin:8px;background:#0b0b14;border:3px solid #f5f2ea;border-radius:10px;color:#fff;padding:10px 13px 12px;min-height:64px;box-shadow:inset 0 0 0 2px #0b0b14,inset 0 0 0 4px rgba(245,242,234,.35)}
 .pq-msg p{margin:0;font-size:14px;line-height:1.65;font-weight:700;white-space:pre-line}
 .pq-msg-cur{position:absolute;right:10px;bottom:4px;color:#ffd23f;font-size:12px;animation:pqBlink 0.8s steps(2) infinite}
@@ -25309,12 +25538,51 @@ function pqHash(x,y){var n=(x*374761393+y*668265263)^(x*1274126177);n=(n^(n>>13)
 function pqDefaultSave(){return {char:"momona",lv:1,exp:0,gold:120,hp:20,mp:6,weapon:0,armor:0,herb:2,mpotion:0,map:"town",x:10,y:11,dir:"d",cleared:false,rewarded:false,treasure:false,timeSec:0,started:false};}
 if(typeof SAVE_FIELDS!=="undefined"&&SAVE_FIELDS.indexOf("pqSave")<0)SAVE_FIELDS.push("pqSave");
 if(!S.pqSave||typeof S.pqSave!=="object")S.pqSave=pqDefaultSave();
-try{ /* loadGame() ran before SAVE_FIELDS knew pqSave — read it back directly */
-  var raw=localStorage.getItem("paranovel_save_v1");
-  if(raw){var d=JSON.parse(raw);if(d&&d.S&&d.S.pqSave&&typeof d.S.pqSave==="object"){var def=pqDefaultSave();for(var k in def)if(d.S.pqSave[k]===undefined)d.S.pqSave[k]=def[k];S.pqSave=d.S.pqSave;}}
+/* v179 — 「つづきから」が機能してない (Hashi report) : the quest
+   progress used to live ONLY inside the main save blob, but that
+   blob is rewritten by script blocks that run BEFORE this one
+   registers "pqSave" in SAVE_FIELDS (the player-name heal at
+   v148 calls saveGame() during page load, for one) — every such
+   early write dropped pqSave from the blob, so by the time this
+   block read it back the adventure was already gone and
+   つづきから had nothing to restore. Same cure as the v157
+   player-name record : the quest keeps its OWN key, written on
+   every pqSave() and read back FIRST here; the main blob stays
+   as the fallback for saves made by older builds. The restored
+   record is also sanitised (known map, in-bounds position, HP
+   within the level's max) so a half-written record can never
+   strand the hero inside a wall or at 0 HP. */
+var PQ_SAVE_KEY="paranovel_pq_v1";
+try{
+  var pqCand=null;
+  var pqRawD=localStorage.getItem(PQ_SAVE_KEY);
+  if(pqRawD){var pqDd=JSON.parse(pqRawD);if(pqDd&&typeof pqDd==="object")pqCand=pqDd;}
+  if(!pqCand){
+    var raw=localStorage.getItem("paranovel_save_v1");
+    if(raw){var d=JSON.parse(raw);if(d&&d.S&&d.S.pqSave&&typeof d.S.pqSave==="object")pqCand=d.S.pqSave;}
+  }
+  if(pqCand){
+    var def=pqDefaultSave();
+    for(var k in def)if(pqCand[k]===undefined)pqCand[k]=def[k];
+    S.pqSave=pqCand;
+  }
 }catch(e){}
 var P=S.pqSave;
-function pqSave(){try{if(typeof saveGame==="function")saveGame();}catch(e){}}
+(function(){
+  var MM={town:[18,14],field:[26,20],cave:[16,12]};
+  if(!MM[P.map]){P.map="town";P.x=10;P.y=11;}
+  var lim=MM[P.map];
+  P.x=Math.max(0,Math.min(lim[0]-1,P.x|0));P.y=Math.max(0,Math.min(lim[1]-1,P.y|0));
+  P.lv=Math.max(1,Math.min(11,P.lv|0||1));
+  var mh=20+(P.lv-1)*10,mm=6+(P.lv-1)*4;
+  P.hp=Math.max(1,Math.min(mh,P.hp|0));P.mp=Math.max(0,Math.min(mm,P.mp|0));
+  P.weapon=Math.max(0,Math.min(4,P.weapon|0));P.armor=Math.max(0,Math.min(4,P.armor|0));
+  if(["u","d","l","r"].indexOf(P.dir)<0)P.dir="d";
+})();
+function pqSave(){
+  try{localStorage.setItem(PQ_SAVE_KEY,JSON.stringify(P));}catch(e){}
+  try{if(typeof saveGame==="function")saveGame();}catch(e){}
+}
 function pqReset(){var d=pqDefaultSave();for(var k in d)P[k]=d[k];}
 
 /* ---------------- static data ---------------- */
@@ -25629,7 +25897,7 @@ if(PQ.shake>0)PQ.shake--;
 for(var i=PQ.pops.length-1;i>=0;i--){PQ.pops[i].life--;PQ.pops[i].y-=0.55;if(PQ.pops[i].life<=0)PQ.pops.splice(i,1);}
 if(PQ.battle)PQ.battle.list.forEach(function(en){if(en.flash>0)en.flash--;if(en.deadT>0)en.deadT--;});
 if(PQ.moving){
-var gx=PQ.tx*TILE+15, gy=PQ.ty*TILE+15, sp=150*dt;
+var gx=PQ.tx*TILE+15, gy=PQ.ty*TILE+15, sp=185*dt;
 var dx=gx-PQ.px, dy=gy-PQ.py, dist=Math.sqrt(dx*dx+dy*dy);
 if(dist<=sp){PQ.px=gx;PQ.py=gy;PQ.moving=false;P.x=PQ.tx;P.y=PQ.ty;pqOnStep();
 if(PQ.nextDir&&PQ.mode==="map"&&!PQ.talk&&!PQ.panelOpen){var nd=PQ.nextDir;PQ.nextDir=null;pqStepDir(nd);}else PQ.nextDir=null;}
@@ -26106,26 +26374,33 @@ function pqStop(){
 window.__pqStop=pqStop;window.__pqReset=pqEnter;
 
 /* ---------------- input wiring ---------------- */
-function pqPadDir(){
-  var s=$("pqStage");if(!s)return;
-  var pad=s.querySelector(".vp-dpad");if(!pad)return;
-  var btns={};["u","d","l","r"].forEach(function(k){btns[k]=pad.querySelector('[data-vp="'+k+'"]');});
-  var pid=null;
-  function apply(k,on){PQ.keys[k]=on;if(btns[k])btns[k].classList.toggle("on",on);}
-  function update(e){
-    var r=pad.getBoundingClientRect();
-    var dx=e.clientX-(r.left+r.width/2),dy=e.clientY-(r.top+r.height/2);
-    apply("l",dx<-11);apply("r",dx>11);apply("u",dy<-11);apply("d",dy>11);
-  }
-  function clearAll(){["u","d","l","r"].forEach(function(k){apply(k,false);});}
-  pad.addEventListener("pointerdown",function(e){if(pid!==null)return;pid=e.pointerId;if(e.cancelable)e.preventDefault();try{pad.setPointerCapture(pid);}catch(err){}update(e);});
-  pad.addEventListener("pointermove",function(e){if(e.pointerId===pid)update(e);});
-  function end(e){if(e.pointerId!==pid)return;pid=null;clearAll();}
-  pad.addEventListener("pointerup",end);pad.addEventListener("pointercancel",end);
-  pad.addEventListener("lostpointercapture",function(){if(pid!==null){pid=null;clearAll();}});
-  pad.addEventListener("contextmenu",function(e){e.preventDefault();});
+/* v179 — the cross key (Hashi : 反応が悪いし位置がダメ). The old
+   bespoke handler read the thumb position per-axis with an 11px
+   dead zone and only polled the held keys once per finished
+   step, so a quick tap inside one step window vanished and a
+   slide-turn lagged a full tile behind the thumb. The quest now
+   uses the shared slide-tracking padDir (one dominant direction,
+   read fresh on every pointer move, 8px engage) — and a press
+   STEPS AT ONCE, the same contract the keyboard handler already
+   had : on touch-down the hero starts the tile immediately, a
+   press caught mid-step is buffered into PQ.nextDir so it lands
+   the moment the current tile does, and holding walks on
+   continuously through PQ.keys. The pad itself moved with the
+   gfs layout : it floats over the bottom of the FIELD only —
+   never over the message window — and is bigger (see the v179
+   vpad CSS). */
+function pqPadStep(dir){
+  if(!PQ.playing||PQ.mode!=="map"||PQ.talk||PQ.panelOpen)return;
+  if(PQ.moving)PQ.nextDir=dir;else pqStepDir(dir);
 }
-pqPadDir();
+if(typeof padDir==="function"){
+  padDir("pqStage",{
+    u:function(on){PQ.keys.u=on;if(on)pqPadStep("u");},
+    d:function(on){PQ.keys.d=on;if(on)pqPadStep("d");},
+    l:function(on){PQ.keys.l=on;if(on)pqPadStep("l");},
+    r:function(on){PQ.keys.r=on;if(on)pqPadStep("r");}
+  });
+}
 function pqActionA(){
   if(!PQ.playing)return;
   if(PQ.talk){pqAdvanceTalk();return;}
@@ -26189,7 +26464,7 @@ window.mgShow=function(which){
   _pqShow(which);
   var el=$("mgQuest");
   if(el)el.style.display=(which==="quest")?"":"none";
-  if(which==="quest")pqEnter();
+  if(which==="quest"){document.body.classList.add("gfs");pqEnter();}
   else if(PQ.on)pqStop();
 };
 var _pqStopAll=window.mgStopAll;
@@ -26233,6 +26508,10 @@ pqHud();
 .cd-stg.lock{opacity:.42;cursor:default}
 /* v178: candy stage map + special-candy intro */
 #cdOverlay .kv-img{display:none}
+/* v179 — the selected stage's board-shape preview on the
+   select screen : the shape difference is visible BEFORE you
+   commit to a stage, drawn with the real drink tiles */
+#cdShapePrev{display:block;width:104px;height:104px;margin:0 auto 4px;border-radius:12px;background:rgba(20,6,36,.55);border:1px solid rgba(255,217,122,.3)}
 .cd-map{position:relative;width:100%;max-width:330px;height:224px;margin:2px auto;background:radial-gradient(120% 90% at 50% 0%,rgba(150,80,200,.4),rgba(30,10,50,0) 70%),linear-gradient(180deg,rgba(56,22,90,.92),rgba(28,11,54,.94));border:1.5px solid rgba(255,217,122,.35);border-radius:16px;overflow:hidden}
 .cd-map-svg{position:absolute;inset:0;width:100%;height:100%}
 .cd-map-svg polyline{fill:none;stroke:rgba(255,233,168,.55);stroke-width:6;stroke-dasharray:1 11;stroke-linecap:round}
@@ -26280,7 +26559,8 @@ pqHud();
    one colour; bomb x bomb wipes the board). 10 stages with move
    limits and score / jelly goals, 1-3 star ratings. Progress
    lives in S.cdSave; the best stage score goes through HS ("cd").
-   Candy art : assets/cd_c0..c5.webp + cd_bomb.webp, key visual
+   Piece art (v179) : the drink tiles assets/m3_p0..p5.webp
+   (shared with キラキラドリンク) + cd_bomb.webp, key visual
    assets/mg_candy.webp.
    ================================================================ */
 (function(){
@@ -26316,21 +26596,53 @@ if(!(SV.sel>=1&&SV.sel<=10))SV.sel=1;
 function cdSaveSave(){try{if(typeof saveGame==="function")saveGame();}catch(e){}}
 
 /* ---------------- static data ---------------- */
+/* v179 — the boards (Hashi : キャンディクラッシュってこんな
+   ゲームだった？ なんか違う). He was right : the real game's
+   signature is that EVERY STAGE HAS ITS OWN BOARD SHAPE inside
+   the 9x9 ceiling — cut corners, diamonds, donuts, split fields
+   with a bridge. All ten stages here used to be the same flat
+   8x8 rectangle. Each stage now carries a `shape` map (X = a
+   playable cell, . = no cell) and the board, gravity segments,
+   jelly pool and the select-screen preview all derive from it.
+   Moves / goals / star lines are carried over from the old
+   stages (stage 6's smaller cross board gets extra moves for
+   its fewer cells). */
 var CD_STAGES=[
- {moves:18,types:5,rows:8,cols:8,goal:{score:2500},stars:[2500,5000,8500]},
- {moves:20,types:5,rows:8,cols:8,goal:{score:6000},stars:[6000,10000,15500]},
- {moves:24,types:5,rows:8,cols:8,goal:{jelly:14},stars:[5000,9500,15500]},
- {moves:22,types:6,rows:8,cols:8,goal:{score:10000},stars:[10000,16000,24500]},
- {moves:26,types:6,rows:8,cols:8,goal:{jelly:22},stars:[7500,13500,21500]},
- {moves:22,types:6,rows:7,cols:8,goal:{score:15000},stars:[15000,23000,33500]},
- {moves:28,types:6,rows:8,cols:8,goal:{jelly:28,jelly2:true},stars:[10500,17500,27500]},
- {moves:24,types:6,rows:8,cols:8,goal:{score:21000},stars:[21000,31500,44500]},
- {moves:30,types:6,rows:8,cols:8,goal:{jelly:30,jelly2:true},holes:[[0,0],[0,7],[7,0],[7,7]],stars:[13500,21500,33500]},
- {moves:30,types:6,rows:8,cols:8,goal:{score:14000,jelly:16},holes:[[3,3],[3,4],[4,3],[4,4]],stars:[22500,34500,50500]}
+ {moves:18,types:5,goal:{score:2500},stars:[2500,5000,8500],shapeName:"ましかく 8×8",shape:[
+  "XXXXXXXX","XXXXXXXX","XXXXXXXX","XXXXXXXX","XXXXXXXX","XXXXXXXX","XXXXXXXX","XXXXXXXX"]},
+ {moves:20,types:5,goal:{score:6000},stars:[6000,10000,15500],shapeName:"四すみカット",shape:[
+  ".XXXXXX.","XXXXXXXX","XXXXXXXX","XXXXXXXX","XXXXXXXX","XXXXXXXX","XXXXXXXX",".XXXXXX."]},
+ {moves:24,types:5,goal:{jelly:14},stars:[5000,9500,15500],shapeName:"ビッグ 9×9",shape:[
+  "XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX"]},
+ {moves:22,types:6,goal:{score:10000},stars:[10000,16000,24500],shapeName:"ダイヤ型",shape:[
+  "..XXXXX..",".XXXXXXX.","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX",".XXXXXXX.","..XXXXX.."]},
+ {moves:26,types:6,goal:{jelly:22},stars:[7500,13500,21500],shapeName:"ドーナツ",shape:[
+  "XXXXXXXX","XXXXXXXX","XXXXXXXX","XXX..XXX","XXX..XXX","XXXXXXXX","XXXXXXXX","XXXXXXXX"]},
+ {moves:26,types:6,goal:{score:15000},stars:[15000,23000,33500],shapeName:"クロス",shape:[
+  "...XXX...","...XXX...","...XXX...","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","...XXX...","...XXX...","...XXX..."]},
+ {moves:28,types:6,goal:{jelly:28,jelly2:true},stars:[10500,17500,27500],shapeName:"たて割り＋橋",shape:[
+  "XXXX.XXXX","XXXX.XXXX","XXXX.XXXX","XXXX.XXXX","XXXXXXXXX","XXXX.XXXX","XXXX.XXXX","XXXX.XXXX","XXXX.XXXX"]},
+ {moves:24,types:6,goal:{score:21000},stars:[21000,31500,44500],shapeName:"あなぼこ",shape:[
+  "XXXXXXXXX","XXXX.XXXX","XXXXXXXXX","XXXXXXXXX",".XXX.XXX.","XXXXXXXXX","XXXXXXXXX","XXXX.XXXX","XXXXXXXXX"]},
+ {moves:30,types:6,goal:{jelly:30,jelly2:true},stars:[13500,21500,33500],shapeName:"リング",shape:[
+  "XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXX...XXX","XXX.X.XXX","XXX...XXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX"]},
+ {moves:30,types:6,goal:{score:14000,jelly:16},stars:[22500,34500,50500],shapeName:"プラス穴",shape:[
+  "XXXXXXXXX","XXXXXXXXX","XXXXXXXXX","XXXX.XXXX","XXX...XXX","XXXX.XXXX","XXXXXXXXX","XXXXXXXXX","XXXXXXXXX"]}
 ];
-var CD_COLS=["#ff4d6d","#ff9f1e","#ffd23f","#3ddc5a","#38b6ff","#b45cff"];
+/* v179 — the pieces (Hashi : 図柄が嫌だな… + the follow-up :
+   PARA NOVEL has spoken DRINKS everywhere, so the pieces are
+   drinks too, NOT candy and NOT the old generic star / apple /
+   heart / drop icons). The six types are キラキラドリンク's own
+   jewel tiles — martini, highball, wine, beer, champagne,
+   diamond — so both match-3 games share one art family, and
+   the colour bomb is a rainbow cocktail orb in the same frame
+   (the cd_bomb.webp art was regenerated in that style). The
+   stripe / wrap treatments composite over these tiles exactly
+   as before, so the specials read as powered-up drinks. */
+var CD_TILE_SRC=["assets/m3_p0.webp","assets/m3_p1.webp","assets/m3_p2.webp","assets/m3_p3.webp","assets/m3_p4.webp","assets/m3_p5.webp"];
+var CD_COLS=["#2ec4d8","#ffd23f","#e5342d","#ff9f1e","#ff8ac2","#38b6ff"];
 var CD_IMGS=[],CD_BOMB_IMG=new Image();
-(function(){for(var i=0;i<6;i++){var im=new Image();im.src="assets/cd_c"+i+".webp";CD_IMGS.push(im);}CD_BOMB_IMG.src="assets/cd_bomb.webp";})();
+(function(){for(var i=0;i<6;i++){var im=new Image();im.src=CD_TILE_SRC[i];CD_IMGS.push(im);}CD_BOMB_IMG.src="assets/cd_bomb.webp";})();
 var CD_STRIPE_CACHE={};
 function cdStripeImg(t,sp){
   var key=t+sp;
@@ -26372,9 +26684,11 @@ function cdLayout(){CD.cell=480/Math.max(CD.rows,CD.cols);CD.ox=(480-CD.cols*CD.
 
 function cdBuildBoard(n){
   CD.stage=n; CD.stg=CD_STAGES[n-1];
-  CD.rows=CD.stg.rows; CD.cols=CD.stg.cols; cdLayout();
+  /* v179 : board geometry comes from the stage's shape map */
+  CD.rows=CD.stg.shape.length; CD.cols=CD.stg.shape[0].length; cdLayout();
   CD.holes={};
-  if(CD.stg.holes)CD.stg.holes.forEach(function(h){CD.holes[h[0]+","+h[1]]=1;});
+  for(var hr=0;hr<CD.rows;hr++)for(var hc=0;hc<CD.cols;hc++)
+    if(CD.stg.shape[hr].charAt(hc)===".")CD.holes[hr+","+hc]=1;
   var tries=0;
   do{
     CD.G=[];CD.J=[];
@@ -26730,12 +27044,29 @@ function cdRenderStages(){
   if(g.jelly)parts.push("ゼリー "+g.jelly+"個 全消し");
   var spTx=SV.sel>=7?"特殊キャンディ： ストライプ・包み・カラーボムが作れる":SV.sel>=5?"特殊キャンディ： ストライプ・包みが作れる":SV.sel>=3?"特殊キャンディ： ストライプが作れる（4つそろえ）":"この面は基本キャンディだけ。3つそろえて消そう";
   if(CD_DEBUT[SV.sel]&&!(SV.seen&&SV.seen[CD_DEBUT[SV.sel]]))spTx="✨ 新しい特殊キャンディが登場する面だよ！";
-  if(tx)tx.textContent="ステージ"+SV.sel+" ― "+st.moves+"手以内に "+parts.join(" ＆ ")+" を目指そう！ "+spTx+"。";
+  if(tx)tx.textContent="ステージ"+SV.sel+" ― 盤面「"+st.shapeName+"」・ "+st.moves+"手以内に "+parts.join(" ＆ ")+" を目指そう！ "+spTx+"。";
+  cdDrawShapePrev(st);
+}
+/* the shape preview : the stage's silhouette filled with the
+   drink tiles in a checker rhythm, holes left as dark cells */
+function cdDrawShapePrev(st){
+  var cv=$("cdShapePrev");if(!cv||!st)return;
+  var g=cv.getContext("2d");if(!g)return;
+  var rows=st.shape.length,cols=st.shape[0].length,cell=117/Math.max(rows,cols);
+  var ox=(117-cols*cell)/2,oy=(117-rows*cell)/2;
+  g.clearRect(0,0,117,117);
+  for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+    var x=ox+c*cell,y=oy+r*cell;
+    if(st.shape[r].charAt(c)==="."){g.fillStyle="rgba(0,0,0,.45)";g.fillRect(x+1,y+1,cell-2,cell-2);continue;}
+    var img=CD_IMGS[(r*3+c)%6];
+    if(img&&img.complete&&img.naturalWidth)g.drawImage(img,x+0.5,y+0.5,cell-1,cell-1);
+    else{g.fillStyle=CD_COLS[(r*3+c)%6];g.fillRect(x+1,y+1,cell-2,cell-2);}
+  }
 }
 /* v178: first-time intro for each special candy — picture-first:
    how to make it (candies -> arrow -> special) and what it does. */
 function cdDemoCandy(t,mod,sm){
-  var s='<span class="cd-dc'+(sm?" sm":"")+'"><img src="assets/cd_c'+t+'.webp" alt="">';
+  var s='<span class="cd-dc'+(sm?" sm":"")+'"><img src="'+CD_TILE_SRC[t]+'" alt="">';
   if(mod==="sh")s+='<i class="cd-dc-stripes"></i>';
   if(mod==="wrap")s+='<i class="cd-dc-wl"></i><i class="cd-dc-wr"></i>';
   return s+"</span>";
