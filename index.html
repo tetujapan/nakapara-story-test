@@ -37,6 +37,8 @@
 <script defer src="assets-data-32.js"></script>
 <script defer src="assets-data-33.js"></script>
 <script defer src="assets-data-34.js"></script>
+<script defer src="assets-data-35.js"></script>
+<script defer src="assets-data-36.js"></script>
 <script>
 /* __ASSET_PRELUDE__ v2: resolve 'assets/<name>' references to embedded data URIs.
    Covers: img src setter, setAttribute('src'), innerHTML strings (src=/href=/url()),
@@ -4566,7 +4568,7 @@ function pipsHTML(card){
   var s=""; for(var i=0;i<n;i++)s+="◆";
   return '<div class="pips '+card.rar+'">'+s+(card.limited?' <span style="letter-spacing:.06em">限定</span>':"")+'</div>';
 }
-var CUTDIM={momona:[478,1000],akari:[561,1000],kaede:[482,1000],nana:[656,996],misa:[452,996],paradise:[600,1694],kenji:[600,1833],saki:[600,1939],yuna:[600,582],camera:[600,1879],staff:[600,1869],kotori:[600,2182],aoi:[600,1724],yura:[600,963],minase:[600,912],riko:[600,1621]};
+var CUTDIM={momona:[478,1000],akari:[561,1000],kaede:[482,1000],nana:[656,996],misa:[452,996],paradise:[600,1694],kenji:[600,1833],saki:[600,1939],yuna:[600,1992],camera:[600,1879],staff:[600,1869],kotori:[600,2182],aoi:[600,1724],yura:[600,2139],minase:[600,2076],riko:[600,2826]};
 function cutImg(c,cls){
   var d=CUTDIM[c.id]||[600,1600];
   return '<img class="'+cls+'" src="assets/full_'+c.id+'.webp" width="'+d[0]+'" height="'+d[1]+'" alt="'+c.name+'" decoding="async" onload="this.classList.add(\'ld\')" onerror="this.onerror=null;this.src=\'assets/char_'+c.id+'.webp\';this.classList.add(\'ld\')">';
@@ -13913,7 +13915,7 @@ var COSTCUTS={};
 });
 ["R0","R1","R2","SR0","SR1","UR0"].forEach(function(r){COSTCUTS["yuna-"+r]=1;});
 
-var COSTDIM={"akari-LTD":[600,1369],"akari-R0":[600,1393],"akari-R1":[600,1768],"akari-R2":[600,2053],"akari-R3":[600,1264],"akari-R4":[600,2035],"akari-R5":[600,1463],"akari-R6":[600,1778],"akari-R7":[600,2020],"akari-SR0":[600,1440],"akari-SR1":[600,1520],"akari-SR2":[600,2011],"akari-SR3":[600,1438],"akari-SR4":[600,1973],"akari-SR5":[600,1519],"akari-UR0":[600,1495],"akari-UR1":[600,1386],"akari-UR2":[600,1962],"aoi-R0":[600,1724],"kaede-LTD":[600,2220],"kaede-R0":[600,1464],"kaede-R1":[600,2374],"kaede-R2":[600,1993],"kaede-R3":[600,1563],"kaede-R4":[600,1896],"kaede-R5":[600,1767],"kaede-R6":[600,1963],"kaede-R7":[600,2059],"kaede-SR0":[600,1962],"kaede-SR1":[600,2152],"kaede-SR2":[600,1974],"kaede-SR3":[600,1714],"kaede-SR4":[600,2300],"kaede-SR5":[600,2144],"kaede-UR0":[600,1648],"kaede-UR1":[600,1514],"kaede-UR2":[600,2034],"misa-R0":[600,1331],"misa-R1":[600,1673],"misa-R2":[600,2037],"misa-R3":[600,1426],"misa-R4":[600,2043],"misa-R5":[600,1262],"momona-LTD":[600,1197],"momona-R0":[600,1396],"momona-R1":[600,1906],"momona-R2":[600,2029],"momona-R3":[600,1293],"momona-R4":[600,2019],"momona-R5":[600,1300],"momona-R6":[600,1866],"momona-R7":[600,2068],"momona-SR0":[600,1252],"momona-SR1":[600,1389],"momona-SR2":[600,1911],"momona-SR3":[600,1112],"momona-SR4":[600,2063],"momona-SR5":[600,1643],"momona-UR0":[600,1414],"momona-UR1":[600,1245],"momona-UR2":[600,1997],"nana-LTD":[600,1324],"nana-R0":[600,1513],"nana-R1":[600,1617],"nana-R2":[600,2164],"nana-R3":[600,1368],"nana-R4":[600,1994],"nana-R5":[600,1309],"nana-R6":[600,1840],"nana-R7":[600,2139],"nana-SR0":[600,1952],"nana-SR1":[600,1410],"nana-SR2":[600,2018],"nana-SR3":[600,2238],"nana-SR4":[600,1920],"nana-SR5":[600,1956],"nana-UR0":[600,1226],"nana-UR1":[600,1567],"nana-UR2":[600,1998],"aoi-R1":[600,669],"aoi-R2":[600,588],"aoi-SR0":[600,691],"aoi-SR1":[600,661],"aoi-UR0":[600,768],"camera-R0":[600,1860],"camera-R1":[600,1900],"camera-SR0":[600,1885],"kenji-R0":[600,1831],"kenji-R1":[600,1860],"kenji-SR0":[600,1463],"kotori-SR0":[600,700],"kotori-R0":[600,2182],"kotori-R1":[600,656],"kotori-R2":[600,605],"kotori-SR1":[600,627],"kotori-UR0":[600,739],"misa-LTD":[600,1468],"misa-R6":[600,1793],"misa-R7":[600,2166],"misa-SR0":[600,2026],"misa-SR1":[600,1227],"misa-SR2":[600,2025],"misa-SR3":[600,2042],"misa-SR4":[600,2199],"misa-SR5":[600,1602],"misa-UR0":[600,1287],"misa-UR1":[600,1234],"misa-UR2":[600,2002],"paradise-R0":[600,1966],"paradise-R1":[600,2030],"paradise-R2":[600,1993],"paradise-SR0":[600,1962],"paradise-SR1":[600,1968],"paradise-UR0":[600,2007],"saki-R0":[600,1941],"saki-R1":[600,1955],"saki-SR0":[600,2016],"staff-R0":[600,1897],"staff-R1":[600,1936],"staff-SR0":[600,1919],"yuna-R0":[600,582],"yuna-R1":[600,623],"yuna-SR0":[600,615],"yura-R0":[600,716],"yura-R1":[600,695],"yura-R2":[600,610],"yura-SR0":[600,684],"yura-SR1":[600,726],"yura-UR0":[600,768],"minase-R0":[600,590],"minase-R1":[600,593],"minase-R2":[600,591],"minase-SR0":[600,594],"minase-SR1":[600,585],"minase-UR0":[600,622],"riko-R0":[600,698],"riko-R1":[600,710],"riko-R2":[600,584],"riko-SR0":[600,607],"riko-SR1":[600,686],"riko-UR0":[600,855],"yuna-R2":[600,586],"yuna-SR1":[600,598],"yuna-UR0":[600,652]};
+var COSTDIM={"akari-LTD":[600,1369],"akari-R0":[600,1393],"akari-R1":[600,1768],"akari-R2":[600,2053],"akari-R3":[600,1264],"akari-R4":[600,2035],"akari-R5":[600,1463],"akari-R6":[600,1778],"akari-R7":[600,2020],"akari-SR0":[600,1440],"akari-SR1":[600,1520],"akari-SR2":[600,2011],"akari-SR3":[600,1438],"akari-SR4":[600,1973],"akari-SR5":[600,1519],"akari-UR0":[600,1495],"akari-UR1":[600,1386],"akari-UR2":[600,1962],"aoi-R0":[600,1724],"kaede-LTD":[600,2220],"kaede-R0":[600,1464],"kaede-R1":[600,2374],"kaede-R2":[600,1993],"kaede-R3":[600,1563],"kaede-R4":[600,1896],"kaede-R5":[600,1767],"kaede-R6":[600,1963],"kaede-R7":[600,2059],"kaede-SR0":[600,1962],"kaede-SR1":[600,2152],"kaede-SR2":[600,1974],"kaede-SR3":[600,1714],"kaede-SR4":[600,2300],"kaede-SR5":[600,2144],"kaede-UR0":[600,1648],"kaede-UR1":[600,1514],"kaede-UR2":[600,2034],"misa-R0":[600,1331],"misa-R1":[600,1673],"misa-R2":[600,2037],"misa-R3":[600,1426],"misa-R4":[600,2043],"misa-R5":[600,1262],"momona-LTD":[600,1197],"momona-R0":[600,1396],"momona-R1":[600,1906],"momona-R2":[600,2029],"momona-R3":[600,1293],"momona-R4":[600,2019],"momona-R5":[600,1300],"momona-R6":[600,1866],"momona-R7":[600,2068],"momona-SR0":[600,1252],"momona-SR1":[600,1389],"momona-SR2":[600,1911],"momona-SR3":[600,1112],"momona-SR4":[600,2063],"momona-SR5":[600,1643],"momona-UR0":[600,1414],"momona-UR1":[600,1245],"momona-UR2":[600,1997],"nana-LTD":[600,1324],"nana-R0":[600,1513],"nana-R1":[600,1617],"nana-R2":[600,2164],"nana-R3":[600,1368],"nana-R4":[600,1994],"nana-R5":[600,1309],"nana-R6":[600,1840],"nana-R7":[600,2139],"nana-SR0":[600,1952],"nana-SR1":[600,1410],"nana-SR2":[600,2018],"nana-SR3":[600,2238],"nana-SR4":[600,1920],"nana-SR5":[600,1956],"nana-UR0":[600,1226],"nana-UR1":[600,1567],"nana-UR2":[600,1998],"aoi-R1":[600,1474],"aoi-R2":[600,1474],"aoi-SR0":[600,1474],"aoi-SR1":[600,1474],"aoi-UR0":[600,1474],"camera-R0":[600,1860],"camera-R1":[600,1900],"camera-SR0":[600,1885],"kenji-R0":[600,1831],"kenji-R1":[600,1860],"kenji-SR0":[600,1463],"kotori-SR0":[600,1474],"kotori-R0":[600,2182],"kotori-R1":[600,1474],"kotori-R2":[600,1474],"kotori-SR1":[600,1474],"kotori-UR0":[600,1474],"misa-LTD":[600,1468],"misa-R6":[600,1793],"misa-R7":[600,2166],"misa-SR0":[600,2026],"misa-SR1":[600,1227],"misa-SR2":[600,2025],"misa-SR3":[600,2042],"misa-SR4":[600,2199],"misa-SR5":[600,1602],"misa-UR0":[600,1287],"misa-UR1":[600,1234],"misa-UR2":[600,2002],"paradise-R0":[600,1966],"paradise-R1":[600,2030],"paradise-R2":[600,1993],"paradise-SR0":[600,1962],"paradise-SR1":[600,1968],"paradise-UR0":[600,2007],"saki-R0":[600,1941],"saki-R1":[600,1955],"saki-SR0":[600,2016],"staff-R0":[600,1897],"staff-R1":[600,1936],"staff-SR0":[600,1919],"yuna-R0":[600,1992],"yuna-R1":[600,1474],"yuna-SR0":[600,1474],"yura-R0":[600,2139],"yura-R1":[600,1474],"yura-R2":[600,1474],"yura-SR0":[600,1474],"yura-SR1":[600,1474],"yura-UR0":[600,1474],"minase-R0":[600,2076],"minase-R1":[600,1474],"minase-R2":[600,1474],"minase-SR0":[600,1474],"minase-SR1":[600,1474],"minase-UR0":[600,1474],"riko-R0":[600,2826],"riko-R1":[600,1474],"riko-R2":[600,1474],"riko-SR0":[600,1474],"riko-SR1":[600,1474],"riko-UR0":[600,1474],"yuna-R2":[600,1474],"yuna-SR1":[600,1474],"yuna-UR0":[600,1474]};
 function formCostCut(cardId){
   if(!cardId||!COSTCUTS[cardId])return null;
   return "assets/cost_"+cardId.toLowerCase().replace("-","_")+".webp";
@@ -24927,7 +24929,7 @@ img.facefit-main{position:absolute!important;max-width:none!important;height:aut
 /* 実測表：[顔の高さ÷画像幅, 頭頂位置÷画像幅, 顔中心x÷画像幅]
    全キャラ（実写5人・AIアイドル6人・社長・サポート）の切り抜き／基本画像／衣装／カードを
    グリッドで実測した値。衣装バリエーションは同画角のため代表値＋バニー・帽子等の例外値。 */
-var FACE={"full_momona": [0.471, 0.031, 0.55], "full_akari": [0.446, 0.036, 0.52], "full_kaede": [0.498, 0.021, 0.5], "full_nana": [0.41, 0.03, 0.52], "full_misa": [0.683, 0.044, 0.45], "full_paradise": [0.268, 0.198, 0.52], "full_kenji": [0.336, 0.076, 0.5], "full_saki": [0.323, 0.097, 0.62], "full_yuna": [0.407, 0.049, 0.5], "full_camera": [0.36, 0.094, 0.5], "full_staff": [0.343, 0.062, 0.52], "full_kotori": [0.327, 0.055, 0.52], "full_aoi": [0.316, 0.057, 0.48], "full_yura": [0.53, 0.048, 0.52], "full_minase": [0.562, 0.046, 0.54], "full_riko": [0.513, 0.054, 0.58], "char_momona": [0.315, 0.09, 0.52], "char_akari": [0.36, 0.075, 0.52], "char_kaede": [0.345, 0.06, 0.5], "char_nana": [0.39, 0.06, 0.55], "char_misa": [0.435, 0.105, 0.46], "char_paradise": [0.165, 0.195, 0.5], "char_kenji": [0.63, 0.105, 0.52], "char_saki": [0.51, 0.12, 0.62], "char_camera": [0.51, 0.12, 0.52], "char_staff": [0.57, 0.105, 0.54], "char_kotori": [0.51, 0.045, 0.54], "char_aoi": [0.48, 0.075, 0.52], "char_yura": [0.555, 0.06, 0.52], "char_minase": [0.615, 0.06, 0.54], "char_riko": [0.51, 0.06, 0.58], "cost_momona": [0.523, 0.042, 0.55], "cost_akari": [0.464, 0.036, 0.52], "cost_kaede": [0.54, 0.021, 0.5], "cost_nana": [0.455, 0.03, 0.52], "cost_misa": [0.727, 0.066, 0.45], "cost_paradise": [0.279, 0.213, 0.52], "cost_kenji": [0.336, 0.076, 0.5], "cost_saki": [0.324, 0.097, 0.62], "cost_yuna": [0.498, 0.042, 0.5], "cost_camera": [0.356, 0.093, 0.5], "cost_staff": [0.348, 0.063, 0.52], "cost_kotori": [0.503, 0.044, 0.52], "cost_aoi": [0.524, 0.033, 0.54], "cost_yura": [0.568, 0.035, 0.56], "cost_minase": [0.474, 0.04, 0.52], "cost_riko": [0.556, 0.036, 0.56], "card_paradise": [0.195, 0.18, 0.48], "card_kotori": [0.525, 0.05, 0.52], "card_aoi": [0.525, 0.05, 0.54], "card_yura": [0.487, 0.062, 0.58], "card_minase": [0.475, 0.075, 0.5], "card_riko": [0.475, 0.087, 0.52], "card_yuna": [0.475, 0.075, 0.52], "char_yuna": [0.585, 0.07, 0.5], "cost_kotori_r0": [0.327, 0.055, 0.52], "cost_aoi_r0": [0.316, 0.057, 0.48], "cost_kotori_ur0": [0.493, 0.209, 0.54], "cost_aoi_ur0": [0.512, 0.205, 0.54], "cost_yura_ur0": [0.486, 0.243, 0.54], "cost_minase_ur0": [0.415, 0.176, 0.52], "cost_riko_ur0": [0.527, 0.242, 0.54], "cost_yuna_ur0": [0.446, 0.185, 0.5], "cost_kotori_sr1": [0.439, 0.125, 0.52], "cost_yura_sr0": [0.445, 0.125, 0.54], "cost_yura_sr1": [0.484, 0.121, 0.54], "cost_minase_sr0": [0.416, 0.119, 0.52], "cost_riko_sr0": [0.405, 0.121, 0.52], "cost_riko_sr1": [0.446, 0.149, 0.52], "cost_yuna_sr0": [0.451, 0.123, 0.5], "card_kotori_r0": [0.51, 0.045, 0.54], "card_aoi_r0": [0.48, 0.075, 0.52], "card_kotori_ur0": [0.525, 0.21, 0.52], "card_aoi_ur0": [0.525, 0.21, 0.54], "card_yura_ur0": [0.487, 0.21, 0.58], "card_minase_ur0": [0.475, 0.21, 0.5], "card_yuna_ur0": [0.475, 0.21, 0.52], "card_riko_ur0": [0.475, 0.24, 0.52]};
+var FACE={"full_momona": [0.471, 0.031, 0.55], "full_akari": [0.446, 0.036, 0.52], "full_kaede": [0.498, 0.021, 0.5], "full_nana": [0.41, 0.03, 0.52], "full_misa": [0.683, 0.044, 0.45], "full_paradise": [0.268, 0.198, 0.52], "full_kenji": [0.336, 0.076, 0.5], "full_saki": [0.323, 0.097, 0.62], "full_yuna": [0.407, 0.049, 0.5], "full_camera": [0.36, 0.094, 0.5], "full_staff": [0.343, 0.062, 0.52], "full_kotori": [0.327, 0.055, 0.52], "full_aoi": [0.316, 0.057, 0.48], "full_yura": [0.53, 0.048, 0.52], "full_minase": [0.562, 0.046, 0.54], "full_riko": [0.513, 0.054, 0.58], "char_momona": [0.315, 0.09, 0.52], "char_akari": [0.36, 0.075, 0.52], "char_kaede": [0.345, 0.06, 0.5], "char_nana": [0.39, 0.06, 0.55], "char_misa": [0.435, 0.105, 0.46], "char_paradise": [0.165, 0.195, 0.5], "char_kenji": [0.63, 0.105, 0.52], "char_saki": [0.51, 0.12, 0.62], "char_camera": [0.51, 0.12, 0.52], "char_staff": [0.57, 0.105, 0.54], "char_kotori": [0.51, 0.045, 0.54], "char_aoi": [0.48, 0.075, 0.52], "char_yura": [0.555, 0.06, 0.52], "char_minase": [0.615, 0.06, 0.54], "char_riko": [0.51, 0.06, 0.58], "cost_momona": [0.523, 0.042, 0.55], "cost_akari": [0.464, 0.036, 0.52], "cost_kaede": [0.54, 0.021, 0.5], "cost_nana": [0.455, 0.03, 0.52], "cost_misa": [0.727, 0.066, 0.45], "cost_paradise": [0.279, 0.213, 0.52], "cost_kenji": [0.336, 0.076, 0.5], "cost_saki": [0.324, 0.097, 0.62], "cost_yuna": [0.498, 0.042, 0.5], "cost_camera": [0.356, 0.093, 0.5], "cost_staff": [0.348, 0.063, 0.52], "cost_kotori": [0.503, 0.044, 0.52], "cost_aoi": [0.524, 0.033, 0.54], "cost_yura": [0.568, 0.035, 0.56], "cost_minase": [0.474, 0.04, 0.52], "cost_riko": [0.556, 0.036, 0.56], "card_paradise": [0.195, 0.18, 0.48], "card_kotori": [0.525, 0.05, 0.52], "card_aoi": [0.525, 0.05, 0.54], "card_yura": [0.487, 0.062, 0.58], "card_minase": [0.475, 0.075, 0.5], "card_riko": [0.475, 0.087, 0.52], "card_yuna": [0.475, 0.075, 0.52], "char_yuna": [0.585, 0.07, 0.5], "cost_kotori_r0": [0.327, 0.055, 0.52], "cost_aoi_r0": [0.316, 0.057, 0.48], "cost_kotori_ur0": [0.493, 0.209, 0.54], "cost_aoi_ur0": [0.512, 0.205, 0.54], "cost_yura_ur0": [0.486, 0.243, 0.54], "cost_minase_ur0": [0.415, 0.176, 0.52], "cost_riko_ur0": [0.527, 0.242, 0.54], "cost_yuna_ur0": [0.446, 0.185, 0.5], "cost_kotori_sr1": [0.439, 0.125, 0.52], "cost_yura_sr0": [0.445, 0.125, 0.54], "cost_yura_sr1": [0.484, 0.121, 0.54], "cost_minase_sr0": [0.416, 0.119, 0.52], "cost_riko_sr0": [0.405, 0.121, 0.52], "cost_riko_sr1": [0.446, 0.149, 0.52], "cost_yuna_sr0": [0.451, 0.123, 0.5], "card_kotori_r0": [0.51, 0.045, 0.54], "card_aoi_r0": [0.48, 0.075, 0.52], "card_kotori_ur0": [0.525, 0.21, 0.52], "card_aoi_ur0": [0.525, 0.21, 0.54], "card_yura_ur0": [0.487, 0.21, 0.58], "card_minase_ur0": [0.475, 0.21, 0.5], "card_yuna_ur0": [0.475, 0.21, 0.52], "card_riko_ur0": [0.475, 0.24, 0.52], "cost_minase_r1": [0.320, 0.069, 0.5], "cost_minase_r2": [0.320, 0.069, 0.5], "cost_minase_sr0": [0.320, 0.153, 0.5], "cost_minase_sr1": [0.320, 0.093, 0.5], "cost_minase_ur0": [0.320, 0.238, 0.5], "cost_riko_r1": [0.371, 0.069, 0.5], "cost_riko_r2": [0.284, 0.043, 0.5], "cost_riko_sr0": [0.371, 0.153, 0.5], "cost_riko_sr1": [0.371, 0.093, 0.5], "cost_riko_ur0": [0.371, 0.238, 0.5], "cost_yuna_r1": [0.355, 0.069, 0.5], "cost_yuna_r2": [0.312, 0.056, 0.5], "cost_yuna_sr0": [0.355, 0.153, 0.5], "cost_yuna_sr1": [0.355, 0.093, 0.5], "cost_yuna_ur0": [0.355, 0.238, 0.5], "cost_yura_r1": [0.346, 0.069, 0.5], "cost_yura_r2": [0.332, 0.065, 0.5], "cost_yura_sr0": [0.346, 0.153, 0.5], "cost_yura_sr1": [0.346, 0.093, 0.5], "cost_yura_ur0": [0.346, 0.238, 0.5], "cost_kotori_r1": [0.355, 0.025, 0.5], "cost_kotori_r2": [0.312, 0.03, 0.5], "cost_kotori_sr0": [0.355, 0.025, 0.5], "cost_kotori_sr1": [0.297, 0.1, 0.5], "cost_kotori_ur0": [0.308, 0.208, 0.5], "cost_aoi_r1": [0.357, 0.03, 0.5], "cost_aoi_r2": [0.32, 0.033, 0.5], "cost_aoi_sr0": [0.362, 0.03, 0.5], "cost_aoi_sr1": [0.357, 0.03, 0.5], "cost_aoi_ur0": [0.308, 0.25, 0.5]};
 function metric(src){
   if(!src)return null;
   var f=String(src).split("/").pop().replace(/\.webp.*$/,"");
@@ -25094,7 +25096,6 @@ var mo=new MutationObserver(function(muts){
   if(home)fitHome();
 });
 mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
-
 var rzT=null;
 window.addEventListener("resize",function(){
   clearTimeout(rzT);rzT=setTimeout(refitAll,80);
@@ -25159,6 +25160,162 @@ document.addEventListener("keydown",function(e){
 });
 if(zclose)zclose.addEventListener("click",function(e){e.stopPropagation();closeZoom();});
 window.__openCardZoom=openZoom;
+})();
+</script>
+
+<style>
+/* ===== 顔サイズ・トリミング再調整（髪を除く顔で統一） ===== */
+#collage{position:absolute;inset:0}
+.stage-home .cutbtn{position:absolute;width:44%;height:64%;overflow:visible;background:none;border:none;padding:0}
+.stage-home .cutbtn img{position:absolute;max-width:none;height:auto;object-fit:fill;pointer-events:none;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.5));transition:left .35s ease,top .35s ease,width .35s ease}
+.stage-home .cutbtn img.bustfade{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);
+  mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
+.stage-home .cut-name{z-index:20}
+.form-chip,.form-slot{overflow:hidden!important}
+.pcard .art{overflow:hidden!important;position:relative}
+.facebox{flex:none!important;min-height:0!important;overflow:hidden!important;position:relative!important;display:block;width:100%}
+.form-chip .facebox{height:66px!important}
+.form-slot .facebox{height:74px!important}
+.form-slot.fs-center .facebox{height:124px!important}
+.form-slot.form-mini .facebox{height:30px!important}
+.form-cost .facebox,.home-cost .facebox{height:106px!important}
+.grc .facebox{height:148px!important}
+img.facefit-main{position:absolute!important;max-width:none!important;height:auto!important;object-fit:fill!important}
+.modal-sheet .bigart.cardart{background:#17102e}
+.modal-sheet .bigart.cardart .charart{display:block;width:100%;height:auto;max-height:72dvh;object-fit:contain;object-position:50% 50%;margin:0 auto}
+@media (prefers-reduced-motion: reduce){.stage-home .cutbtn img{transition:none}}
+</style>
+<script>
+(function(){
+"use strict";
+/* 実測値 [顔の高さ(額〜顎)÷画像幅, 顔上端÷画像幅, 顔中心x÷画像幅] 髪のボリュームは含めない */
+var F={
+full_momona:[.39,.10,.52],full_akari:[.41,.11,.50],full_kaede:[.37,.10,.50],full_nana:[.29,.12,.52],full_misa:[.34,.25,.47],full_paradise:[.35,.17,.50],
+full_kotori:[.37,.13,.52],full_aoi:[.37,.15,.52],full_yuna:[.315,.125,.50],full_yura:[.333,.15,.52],full_minase:[.37,.15,.52],full_riko:[.555,.26,.50],
+full_kenji:[.37,.15,.50],full_saki:[.33,.17,.55],full_camera:[.37,.18,.52],full_staff:[.37,.15,.55],
+char_momona:[.278,.097,.52],char_akari:[.333,.087,.50],char_kaede:[.305,.085,.50],char_nana:[.25,.11,.53],char_misa:[.305,.205,.47],char_paradise:[.305,.175,.50],
+char_kotori:[.416,.214,.52],char_aoi:[.416,.214,.52],char_yuna:[.37,.167,.50],char_yura:[.37,.167,.50],char_minase:[.37,.167,.50],char_riko:[.393,.17,.50],
+char_kenji:[.555,.315,.48],char_saki:[.444,.306,.58],char_camera:[.50,.31,.52],char_staff:[.50,.34,.55],
+cost_momona:[.37,.11,.55],cost_akari:[.41,.11,.50],cost_kaede:[.37,.11,.50],cost_nana:[.29,.13,.52],cost_misa:[.34,.25,.47],cost_paradise:[.37,.21,.50],
+cost_kotori:[.37,.18,.52],cost_aoi:[.37,.16,.52],cost_yuna:[.33,.23,.50],cost_yura:[.37,.22,.52],cost_minase:[.37,.26,.52],cost_riko:[.44,.20,.52],
+cost_kenji:[.37,.15,.50],cost_saki:[.33,.17,.55],cost_camera:[.37,.18,.52],cost_staff:[.37,.15,.55],
+cost_kotori_ur0:[.37,.25,.52],cost_aoi_ur0:[.37,.31,.52],cost_yuna_sr0:[.33,.27,.50],cost_yuna_ur0:[.33,.33,.50],
+cost_yura_sr0:[.37,.25,.52],cost_yura_sr1:[.37,.25,.52],cost_yura_ur0:[.37,.31,.52],
+cost_minase_sr0:[.37,.28,.52],cost_minase_ur0:[.37,.35,.52],cost_riko_sr0:[.44,.22,.52],cost_riko_sr1:[.44,.22,.52],cost_riko_ur0:[.48,.26,.52], cost_minase_r1:[0.246,0.129,.50],cost_minase_r2:[0.246,0.129,.50],cost_minase_sr0:[0.246,0.213,.50],cost_minase_sr1:[0.246,0.153,.50],cost_minase_ur0:[0.246,0.298,.50],cost_riko_r1:[0.285,0.129,.50],cost_riko_r2:[0.219,0.103,.50],cost_riko_sr0:[0.285,0.213,.50],cost_riko_sr1:[0.285,0.153,.50],cost_riko_ur0:[0.285,0.298,.50],cost_yuna_r1:[0.273,0.129,.50],cost_yuna_r2:[0.240,0.116,.50],cost_yuna_sr0:[0.273,0.213,.50],cost_yuna_sr1:[0.273,0.153,.50],cost_yuna_ur0:[0.273,0.298,.50],cost_yura_r1:[0.266,0.129,.50],cost_yura_r2:[0.256,0.125,.50],cost_yura_sr0:[0.266,0.213,.50],cost_yura_sr1:[0.266,0.153,.50],cost_yura_ur0:[0.266,0.298,.50],cost_kotori_r1:[0.23,0.15,.50],cost_kotori_r2:[0.205,0.137,.50],cost_kotori_sr0:[0.233,0.147,.50],cost_kotori_sr1:[0.222,0.175,.50],cost_kotori_ur0:[0.2,0.317,.50],cost_aoi_r1:[0.245,0.142,.50],cost_aoi_r2:[0.22,0.133,.50],cost_aoi_sr0:[0.245,0.147,.50],cost_aoi_sr1:[0.245,0.142,.50],cost_aoi_ur0:[0.2,0.358,.50]};
+function met(src){
+  if(!src)return null;
+  var f=String(src).split("/").pop().replace(/\.webp.*$/,"");
+  if(F[f])return F[f];
+  var m=f.match(/^(full|char|cost|card|cut)_([a-z]+)(?:_(.+))?$/);
+  if(!m)return null;
+  if(m[1]==="card")return m[2]==="paradise"?[.22,.14,.50]:[.29,.10,.50];
+  if(m[1]==="cost"&&m[3]==="r0"&&F["full_"+m[2]]&&(m[2]==="kotori"||m[2]==="aoi"||m[2]==="yuna"||m[2]==="yura"||m[2]==="minase"||m[2]==="riko"))return F["full_"+m[2]];
+  var k=(m[1]==="cut"?"full":m[1])+"_"+m[2];
+  return F[k]||F["char_"+m[2]]||null;
+}
+function fitHome(){
+  var hero=document.querySelector(".hero-area"),stage=document.querySelector(".stage-home");
+  if(!hero||!stage)return;
+  var W=hero.clientWidth,H=hero.clientHeight;
+  if(!W||!H)return;
+  var full=stage.classList.contains("pat-b");
+  var faceH=(full?0.145:0.175)*W;
+  var pos={"cut-p0":[0.24,full?0.03:0.035],"cut-p1":[0.76,full?0.03:0.035],
+           "cut-main":[0.50,full?0.27:0.295],
+           "cut-p2":[0.24,full?0.52:0.555],"cut-p3":[0.76,full?0.52:0.555]};
+  var btns=hero.querySelectorAll("#collage .cutbtn");
+  for(var i=0;i<btns.length;i++){
+    var btn=btns[i],img=btn.querySelector("img");
+    if(!img)continue;
+    var key=null;
+    for(var k in pos)if(btn.classList.contains(k))key=k;
+    if(!key)continue;
+    var m=met(img.getAttribute("src"));
+    if(!m)continue;
+    var imgW=Math.min(faceH/m[0],W*0.64);
+    var bw=W*0.44,bh=H*0.64;
+    var bl=pos[key][0]*W-bw/2,bt=pos[key][1]*H;
+    btn.style.left=bl+"px";btn.style.top=bt+"px";btn.style.width=bw+"px";btn.style.height=bh+"px";
+    btn.style.right="auto";btn.style.bottom="auto";btn.style.transform="none";
+    img.style.width=imgW+"px";img.style.height="auto";
+    img.style.left=(pos[key][0]*W-m[2]*imgW-bl)+"px";
+    img.style.top=(-m[1]*imgW)+"px";
+    img.style.transform="none";
+    var nw=img.naturalWidth,nh=img.naturalHeight;
+    var bust=nw&&nh&&(nh/nw<1.75);
+    if(img.classList.contains("bustfade")!==!!bust)img.classList.toggle("bustfade",!!bust);
+    if(!nw)img.addEventListener("load",fitHome,{once:true});
+  }
+}
+function ctxOf(img){
+  var el;
+  if(el=img.closest(".pcard .art"))return{box:el,face:0,cy:0.42,fr:0.40};
+  if(el=img.closest(".rvcard-art"))return{box:el,face:0,cy:0.40,fr:0.36};
+  if(el=img.closest(".modal-sheet .bigart:not(.wp):not(.cardart)"))return{box:el,face:0,cy:0.42,fr:0.40};
+  if(el=img.closest(".form-slot"))return{wrap:1,face:el.classList.contains("form-mini")?17:(el.classList.contains("fs-center")?48:40),cy:0.44};
+  if(img.closest(".form-chip"))return{wrap:1,face:36,cy:0.44};
+  if(img.closest(".form-cost")||img.closest(".home-cost"))return{wrap:1,face:46,cy:0.42};
+  if(img.closest(".grc"))return{wrap:1,face:62,cy:0.42};
+  return null;
+}
+var SEL=".pcard .art img,.form-slot>img,.form-chip>img,.form-cost>img,.home-cost>img,.grc>img,.rvcard-art img,.modal-sheet .bigart:not(.wp):not(.cardart) img,.facebox>img.facefit-main";
+function fitImg(img){
+  if(img.classList.contains("facebg"))return;
+  var ctx=ctxOf(img);
+  if(!ctx)return;
+  var box=img.closest(".facebox")||ctx.box;
+  if(!box){
+    if(!ctx.wrap)return;
+    box=document.createElement("span");box.className="facebox";
+    img.parentNode.insertBefore(box,img);box.appendChild(img);
+  }
+  img.classList.add("facefit-main");
+  var m=met(img.getAttribute("src"));
+  if(!m)return;
+  var bw=box.clientWidth||Math.max(56,(Math.min(window.innerWidth,430)-44)/5);
+  var bh=box.clientHeight||66;
+  var faceH=ctx.face||bh*(ctx.fr||0.4);
+  var imgW=faceH/m[0];
+  img.style.width=imgW+"px";img.style.height="auto";
+  img.style.left=(bw/2-m[2]*imgW)+"px";
+  img.style.top=(ctx.cy*bh-(m[1]+m[0]/2)*imgW)+"px";
+  img.style.transform="none";
+  var bg=box.querySelector("img.facebg");
+  if(bg&&bg.getAttribute("src")!==img.getAttribute("src"))bg.src=img.getAttribute("src")||"";
+}
+function scan(root){
+  if(!root||root.nodeType!==1)return;
+  if(root.matches&&root.matches(SEL))fitImg(root);
+  if(root.querySelectorAll){
+    var imgs=root.querySelectorAll(SEL);
+    for(var i=0;i<imgs.length;i++)fitImg(imgs[i]);
+  }
+}
+function refit(){fitHome();scan(document.body);}
+var pending=false;
+function schedule(){
+  if(pending)return;pending=true;
+  requestAnimationFrame(function(){pending=false;refit();});
+}
+var mo=new MutationObserver(function(muts){
+  for(var i=0;i<muts.length;i++){
+    var mu=muts[i];
+    if(mu.type==="attributes"){
+      var t=mu.target;
+      if(t.tagName==="IMG"&&!t.classList.contains("facebg"))schedule();
+      continue;
+    }
+    if(mu.addedNodes.length)schedule();
+  }
+});
+mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
+var rzT=null;
+window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(refit,80);});
+document.addEventListener("click",function(){setTimeout(schedule,80);},true);
+refit();
+setTimeout(refit,600);
+window.__fitFaces2=refit;
 })();
 </script>
 
