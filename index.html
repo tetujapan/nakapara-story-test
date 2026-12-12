@@ -4542,7 +4542,9 @@ function cardData(card){
 }
 
 /* 誕生日（判明分のみ）。未登録のキャラはカード詳細で「誕生日：確認中」と表示される。判明したらここに追加する */
-var BIRTHDAYS={momona:"1月10日",akari:"10月15日",kaede:"1月7日",nana:"3月22日",misa:"9月9日",paradise:"4月12日"};
+var BIRTHDAYS={momona:"1月10日",akari:"10月15日",kaede:"1月7日",nana:"3月22日",misa:"9月9日",paradise:"4月12日",yuna:"2月18日",riko:"4月24日",kotori:"6月11日",minase:"7月7日",aoi:"11月30日",yura:"12月3日"};
+/* AIアイドル6人の血液型（kotori=白瀬ゆの／aoi=黒宮瑠衣／yuna=涼川澪／yura=春乃うらら／minase=水瀬碧／riko=結城莉子） */
+var BLOODTYPES={kotori:"A型",aoi:"B型",yuna:"AB型",yura:"O型",minase:"O型",riko:"B型"};
 var FACEPOS={momona:"50% 13%",akari:"50% 17%",kaede:"50% 12%",nana:"50% 13%",misa:"50% 17%",paradise:"50% 14%",kenji:"50% 10%",saki:"50% 10%",yuna:"50% 20%",camera:"50% 10%",staff:"50% 10%",kotori:"50% 15%",aoi:"50% 12%",yura:"50% 12%",minase:"50% 14%",riko:"50% 10%"};
 
 var CARDART={"paradise-R0":"assets/card_paradise_r0.webp","paradise-R1":"assets/card_paradise_r1.webp","paradise-R2":"assets/card_paradise_r2.webp","paradise-SR0":"assets/card_paradise_sr0.webp","paradise-SR1":"assets/card_paradise_sr1.webp","paradise-UR0":"assets/card_paradise_ur0.webp",
@@ -4811,7 +4813,7 @@ function openCard(id){
   $("modalSheet").innerHTML='<button type="button" class="jewelbtn mclose" aria-label="閉じる">✕</button><div class="bigart cardart" role="button" tabindex="0" aria-label="カード画像を全画面で表示" title="タップで全画面表示">'+charArt(c,CARDS.indexOf(card),true,card.id)+'<span class="cardart-hint">🔍 タップで全画面</span></div>'
     +'<h3 style="font-size:19px;margin-top:12px">'+c.name+' ・ '+card.title+' <span class="rar '+card.rar+'" style="position:static;display:inline-block;vertical-align:2px">'+(card.limited?"限定":card.rar)+'</span></h3>'
     +pipsHTML(card)
-    +'<p class="note" style="margin-top:6px;color:#ffd97a;font-weight:900;font-size:14px">🎂 誕生日：'+(BIRTHDAYS[c.id]||"確認中")+'</p>'
+    +'<p class="note" style="margin-top:6px;color:#ffd97a;font-weight:900;font-size:14px">🎂 誕生日：'+(BIRTHDAYS[c.id]||"確認中")+(BLOODTYPES[c.id]?'　🩸 血液型：'+BLOODTYPES[c.id]:"")+'</p>'
     +'<p class="note" style="margin-top:4px">'+d.no+' ／ '+(owned?"所持中":"未所持（ガチャまたは交換で入手）")+(card.limited?" ／ 撮影会ピックアップ限定カード":"")+'</p>'
     +'<div class="quote"><span>'+c.name+'の一言</span><p>'+(owned?d.quote:"（入手すると本人の一言セリフが見られます）")+'</p></div>'
     +'<p class="note" style="margin-top:10px">フレーバーテキスト：'+d.flavor+'</p>'
