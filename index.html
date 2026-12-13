@@ -38,7 +38,6 @@
 <script defer src="assets-data-33.js"></script>
 <script defer src="assets-data-34.js"></script>
 <script defer src="assets-data-35.js"></script>
-<script defer src="assets-data-36.js"></script>
 <script>
 /* __ASSET_PRELUDE__ v2: resolve 'assets/<name>' references to embedded data URIs.
    Covers: img src setter, setAttribute('src'), innerHTML strings (src=/href=/url()),
@@ -2844,15 +2843,21 @@ img{-webkit-user-drag:none}
 
 <div class="view" id="v-coll">
   <section style="margin-top:14px">
-    <div id="formStrip"></div>
     <div class="sec-head"><h2>🗂️ コレクション</h2><p id="collCount"></p></div>
-    <p class="note" style="margin-bottom:10px;font-size:12.5px">👆 タップで拡大表示 ・ 🏆 集めた種類の数に応じて特典解放！</p>
-    <div id="formBox"></div>
+    <p class="note coll-note">👆 タップで拡大表示 ・ 🏆 集めた種類の数で特典解放！</p>
     <div class="filters" id="collFilters"></div>
     <div class="deck" id="collGrid" style="margin-top:4px"></div>
     <div id="compBox" style="margin-top:16px"></div><div id="extraBox" style="margin-top:14px"></div>
     <div id="shotBox" style="margin-top:16px"></div>
     <p class="note" style="margin-top:10px;font-size:12.5px">🎟️ 未所持は交換PtでGET（R 100pt／SR 500pt）・ URはガチャ限定</p>
+  </section>
+</div>
+
+<div class="view" id="v-form">
+  <section style="margin-top:14px">
+    <div class="sec-head"><h2>⭐ 編成</h2><p>中央が推し</p></div>
+    <div id="formStrip"></div>
+    <div id="formBox"></div>
   </section>
 </div>
 
@@ -4411,7 +4416,8 @@ img{-webkit-user-drag:none}
   <button type="button" class="tab on" data-v="home"><span class="ic">🏠</span>ホーム</button>
   <button type="button" class="tab" data-v="story"><span class="ic">📖</span>ストーリー</button>
   <button type="button" class="tab" data-v="gacha"><span class="ic">📸</span>ガチャ</button>
-  <button type="button" class="tab" data-v="coll"><span class="ic">🗂️</span>コレクション</button>
+  <button type="button" class="tab" data-v="form"><span class="ic">⭐</span>編成</button>
+  <button type="button" class="tab" data-v="coll"><span class="ic">🗂️</span>カード</button>
   <button type="button" class="tab" data-v="game"><span class="ic">🎮</span>ゲーセン</button>
   <button type="button" class="tab" data-v="idea"><span class="ic">⚙️</span>MENU<span class="tab-dot" id="menuDot" hidden></span></button>
 </div></nav>
@@ -4568,7 +4574,7 @@ function pipsHTML(card){
   var s=""; for(var i=0;i<n;i++)s+="◆";
   return '<div class="pips '+card.rar+'">'+s+(card.limited?' <span style="letter-spacing:.06em">限定</span>':"")+'</div>';
 }
-var CUTDIM={momona:[478,1000],akari:[561,1000],kaede:[482,1000],nana:[656,996],misa:[452,996],paradise:[600,1694],kenji:[600,1833],saki:[600,1939],yuna:[600,1992],camera:[600,1879],staff:[600,1869],kotori:[600,2182],aoi:[600,1724],yura:[600,2139],minase:[600,2076],riko:[600,2826]};
+var CUTDIM={momona:[640,1760],akari:[640,1760],kaede:[640,1760],nana:[640,1760],misa:[640,1760],paradise:[640,1760],kenji:[640,1760],saki:[640,1760],yuna:[640,1760],camera:[640,1760],staff:[640,1760],kotori:[640,1760],aoi:[640,1760],yura:[640,1760],minase:[640,1760],riko:[640,1760]};
 function cutImg(c,cls){
   var d=CUTDIM[c.id]||[600,1600];
   return '<img class="'+cls+'" src="assets/full_'+c.id+'.webp" width="'+d[0]+'" height="'+d[1]+'" alt="'+c.name+'" decoding="async" onload="this.classList.add(\'ld\')" onerror="this.onerror=null;this.src=\'assets/char_'+c.id+'.webp\';this.classList.add(\'ld\')">';
@@ -4772,11 +4778,16 @@ function renderComp(){
 function renderFilters(){
   var host=$("collFilters"); if(!host)return;
   var chars=[["all","全員"]].concat(ALLCHARS.map(function(c){return [c.id,c.name];}));
-  var html=chars.map(function(p){return '<button type="button" data-fc="'+p[0]+'" class="'+(S.filterChar===p[0]?"on":"")+'">'+p[1]+'</button>';}).join("")
-    +[["all","全レア"],["R","R"],["SR","SR"],["UR","UR"],["LTD","限定"]].map(function(p){return '<button type="button" data-fr="'+p[0]+'" class="'+(S.filterRar===p[0]?"on":"")+'">'+p[1]+'</button>';}).join("");
-  host.innerHTML=html;
-  host.querySelectorAll("[data-fc]").forEach(function(b){b.addEventListener("click",function(){S.filterChar=this.getAttribute("data-fc");renderColl();});});
-  host.querySelectorAll("[data-fr]").forEach(function(b){b.addEventListener("click",function(){S.filterRar=this.getAttribute("data-fr");renderColl();});});
+  var rars=[["all","全レア"],["R","R"],["SR","SR"],["UR","UR"],["LTD","限定"]];
+  host.innerHTML='<label class="fsel"><span>キャラ</span><select id="collSelChar" aria-label="キャラで絞り込む">'
+    +chars.map(function(p){return '<option value="'+p[0]+'"'+(S.filterChar===p[0]?" selected":"")+'>'+p[1]+'</option>';}).join("")
+    +'</select></label>'
+    +'<label class="fsel fsel-rar"><span>レア</span><select id="collSelRar" aria-label="レアリティで絞り込む">'
+    +rars.map(function(p){return '<option value="'+p[0]+'"'+(S.filterRar===p[0]?" selected":"")+'>'+p[1]+'</option>';}).join("")
+    +'</select></label>';
+  var sc=$("collSelChar"),sr=$("collSelRar");
+  if(sc)sc.addEventListener("change",function(){S.filterChar=this.value;renderColl();});
+  if(sr)sr.addEventListener("change",function(){S.filterRar=this.value;renderColl();});
 }
 function renderColl(){
   renderFilters(); renderComp();
@@ -12655,49 +12666,17 @@ body.vn-playing #vnEnd .btn{min-height:40px;padding:7px 14px;font-size:12.5px}
   text-shadow:0 1px 0 rgba(255,255,255,.55)}
 .hero-mode-btn:active{transform:scale(.96)}
 
-/* ホームコラージュ：5人全員を同じスケールに統一（推し含め例外なし）し、全体を約2割小さくして背景と余白を見せる。
-   写真ごとに「頭の高さ÷画像の高さ」が違う（ももな.293／あかり.340／楓.288／奈々.325／みさ.352）ため、
-   人物ごとの表示幅をその逆比で決め、どの枠に立っても頭の大きさが揃うようにする。
-   枠の中心＝顔の中心。--tx は画像内の顔中心位置ぶんだけ画像をずらす値。 */
-.stage-home .cutbtn{width:36%;right:auto;bottom:auto;transform:none}
-.stage-home .cutbtn img{position:absolute;left:50%;top:0;max-width:none;height:auto;
-  transform:translateX(var(--tx,-50%));transition:width .38s ease,transform .38s ease}
-.stage-home .cutbtn::after{display:none}
-.stage-home .cutbtn[data-member="momona"]{--tx:-54%}
-.stage-home .cutbtn[data-member="akari"]{--tx:-49%}
-.stage-home .cutbtn[data-member="kaede"]{--tx:-47%}
-.stage-home .cutbtn[data-member="nana"]{--tx:-47%}
-.stage-home .cutbtn[data-member="misa"]{--tx:-45%}
-/* 顔中心の横位置：後列 22%/78%、中央 50%、前列 23%/77%（顔が画面端で切れない） */
-.stage-home .cut-p0{left:4%;z-index:2}
-.stage-home .cut-p1{left:60%;z-index:2}
-.stage-home .cut-main{left:32%;z-index:4}
-.stage-home .cut-p2{left:5%;z-index:6}
-.stage-home .cut-p3{left:59%;z-index:6}
-
-/* アップ：頭の高さ＝ヒーロー高の約19.5%で全員統一 */
-.stage-home.pat-a .cutbtn{height:52%}
-.stage-home.pat-a .cut-p0,.stage-home.pat-a .cut-p1{top:6%}
-.stage-home.pat-a .cut-main{top:25%}
-.stage-home.pat-a .cut-p2,.stage-home.pat-a .cut-p3{top:44%}
-.stage-home.pat-a .cutbtn img{width:146%}
-.stage-home.pat-a .cutbtn[data-member="momona"] img[src*="full_"]{width:145%}
-.stage-home.pat-a .cutbtn[data-member="akari"] img[src*="full_"]{width:146%}
-.stage-home.pat-a .cutbtn[data-member="kaede"] img[src*="full_"]{width:149%}
-.stage-home.pat-a .cutbtn[data-member="nana"] img[src*="full_"]{width:179%}
-.stage-home.pat-a .cutbtn[data-member="misa"] img[src*="full_"]{width:114%}
-
-/* 全身：頭の高さ＝ヒーロー高の約14.5%で全員統一 */
-.stage-home.pat-b .cutbtn{height:48%}
-.stage-home.pat-b .cut-p0,.stage-home.pat-b .cut-p1{top:11%}
-.stage-home.pat-b .cut-main{top:31%}
-.stage-home.pat-b .cut-p2,.stage-home.pat-b .cut-p3{top:51%}
-.stage-home.pat-b .cutbtn img{width:108%}
-.stage-home.pat-b .cutbtn[data-member="momona"] img[src*="full_"]{width:108%}
-.stage-home.pat-b .cutbtn[data-member="akari"] img[src*="full_"]{width:109%}
-.stage-home.pat-b .cutbtn[data-member="kaede"] img[src*="full_"]{width:111%}
-.stage-home.pat-b .cutbtn[data-member="nana"] img[src*="full_"]{width:133%}
-.stage-home.pat-b .cutbtn[data-member="misa"] img[src*="full_"]{width:85%}
+/* コレクション：フィルターは1行（キャラ／レアのセレクト）にしてカードを主役に */
+#v-coll .filters{display:flex;gap:8px;flex-wrap:nowrap;margin:0 0 8px}
+#v-coll .fsel{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:7px;
+  background:linear-gradient(180deg,#2b3568,#141b3d);border:1px solid rgba(255,255,255,.3);
+  border-radius:9px;padding:0 4px 0 11px;min-height:38px}
+#v-coll .fsel-rar{flex:0 0 38%}
+#v-coll .fsel span{flex:none;font-size:10.5px;font-weight:900;letter-spacing:.08em;color:#ffe9a8}
+#v-coll .fsel select{flex:1 1 auto;min-width:0;height:36px;border:none;background:transparent;
+  color:#fff;font-family:inherit;font-size:13.5px;font-weight:800;outline:none}
+#v-coll .fsel select option{color:#1d0f38;background:#fff}
+#v-coll .coll-note{margin:0 0 8px!important;font-size:11.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 #v-home{overflow:clip}
 
@@ -13684,7 +13663,7 @@ function renderFormation(){
       return '<div class="form-slot fs-empty '+s[2]+((formSel&&formSel.type==="slot"&&formSel.slot===s[0])?" sel":"")+'" data-slot="'+s[0]+'" data-char="" aria-label="'+s[1]+'の空き枠"><span class="fs-tag">'+s[1]+'</span><span class="fs-face">＋</span><span class="fs-name">空き枠</span></div>';
     }
     var c=formCharObj(cid);
-    return '<div class="form-slot '+s[2]+((formSel&&formSel.type==="slot"&&formSel.slot===s[0])?" sel":"")+'" data-slot="'+s[0]+'" data-char="'+c.id+'" role="button" aria-label="'+s[1]+'の枠：'+c.name+'（ドラッグで入れ替え）"><span class="fs-tag">'+s[1]+'</span><img src="'+formSlotArt(s[0],c.id)+'" alt="'+c.name+'" draggable="false" onerror="this.onerror=null;this.src=\'assets/char_'+c.id+'.webp\'"><span class="fs-name">'+c.name+'</span>'+formCostTag(s[0])+formCostBtnHTML(s[0],c.id,0)+'</div>';
+    return '<div class="form-slot '+s[2]+((formSel&&formSel.type==="slot"&&formSel.slot===s[0])?" sel":"")+'" data-slot="'+s[0]+'" data-char="'+c.id+'" role="button" aria-label="'+s[1]+'の枠：'+c.name+'（ドラッグで入れ替え）"><span class="fs-tag">'+s[1]+'</span><img src="'+formSlotArt(s[0],c.id)+'" alt="'+c.name+'" draggable="false" onerror="this.onerror=null;this.src=\'assets/full_'+c.id+'.webp\'"><span class="fs-name">'+c.name+'</span>'+formCostTag(s[0])+formCostBtnHTML(s[0],c.id,0)+'</div>';
   }).join("");
 
   var posOf={}; FORM_SLOTS.forEach(function(s){posOf[s[0]]=s[1];});
@@ -13694,13 +13673,13 @@ function renderFormation(){
   var pool=poolList.map(function(c){
     var pk=null; FORM_KEYS.forEach(function(k){if(S.form[k]===c.id)pk=k;});
     var placed=!!pk;
-    return '<div class="form-chip'+(placed?" placed":"")+((formSel&&formSel.type==="chip"&&formSel.char===c.id)?" sel":"")+'" data-char="'+c.id+'" role="button" aria-label="'+c.name+(placed?'（'+posOf[pk]+'に配置中）':'（ドラッグで枠へ差し替え）')+'"><img src="'+(placed?formSlotArt(pk,c.id):"assets/char_"+c.id+".webp")+'" alt="'+c.name+'" draggable="false" onerror="this.onerror=null;this.src=\'assets/full_'+c.id+'.webp\'"><span>'+c.name+'</span>'+(placed?'<em>配置中</em><span class="fc-pos">'+posOf[pk]+'</span>':"")+formCostBtnHTML(pk,c.id,0)+'</div>';
+    return '<div class="form-chip'+(placed?" placed":"")+((formSel&&formSel.type==="chip"&&formSel.char===c.id)?" sel":"")+'" data-char="'+c.id+'" role="button" aria-label="'+c.name+(placed?'（'+posOf[pk]+'に配置中）':'（ドラッグで枠へ差し替え）')+'"><img src="'+(placed?formSlotArt(pk,c.id):"assets/full_"+c.id+".webp")+'" alt="'+c.name+'" draggable="false" onerror="this.onerror=null;this.src=\'assets/full_'+c.id+'.webp\'"><span>'+c.name+'</span>'+(placed?'<em>配置中</em><span class="fc-pos">'+posOf[pk]+'</span>':"")+formCostBtnHTML(pk,c.id,0)+'</div>';
   }).join("");
-  host.innerHTML='<div class="form-box"><div class="form-head"><b>⭐ レギュラーメンバー編成</b><span>ホームの並び ・ 中央が推し</span></div>'
+  host.innerHTML='<div class="form-box">'
     +'<div class="form-map">'+slots+'</div>'
     +'<div class="form-selbar'+(formSel?" on":"")+'" id="formSelBar">'+formSelText()+'</div>'
     +'<div class="form-costbar'+(formCostTarget()?" on":"")+'" id="formCostBar">'+formCostBarHTML()+'</div>'
-    +'<div class="form-pool-h">候補 ― メンバー（タップ選択／長押しドラッグで差し替え）</div>'
+    +'<div class="form-pool-h">候補</div>'
     +'<div class="form-pool">'+(pool||'<p class="note">所持カードがまだありません</p>')+'</div></div>';
   renderFormStrip();
   formStripSync();
@@ -13716,7 +13695,7 @@ function renderFormStrip(){
     var sel=(formSel&&formSel.type==="slot"&&formSel.slot===k)?" sel":"";
     if(!cid)return '<div class="form-slot form-mini fs-empty '+cls[k]+sel+'" data-slot="'+k+'" data-char="" aria-label="'+labels[k]+'の空き枠"><span class="fs-tag">'+labels[k]+'</span><span class="fs-name">空き枠</span></div>';
     var c=formCharObj(cid);
-    return '<div class="form-slot form-mini '+cls[k]+sel+'" data-slot="'+k+'" data-char="'+c.id+'" role="button" aria-label="'+labels[k]+'の枠：'+c.name+'（タップかドラッグで入れ替え）"><span class="fs-tag">'+labels[k]+'</span><img src="'+formSlotArt(k,c.id)+'" alt="'+c.name+'" draggable="false" onerror="this.onerror=null;this.src=\'assets/char_'+c.id+'.webp\'"><span class="fs-name">'+c.name+'</span>'+formCostBtnHTML(k,c.id,1)+'</div>';
+    return '<div class="form-slot form-mini '+cls[k]+sel+'" data-slot="'+k+'" data-char="'+c.id+'" role="button" aria-label="'+labels[k]+'の枠：'+c.name+'（タップかドラッグで入れ替え）"><span class="fs-tag">'+labels[k]+'</span><img src="'+formSlotArt(k,c.id)+'" alt="'+c.name+'" draggable="false" onerror="this.onerror=null;this.src=\'assets/full_'+c.id+'.webp\'"><span class="fs-name">'+c.name+'</span>'+formCostBtnHTML(k,c.id,1)+'</div>';
   }).join("")+'</div>';
   var view=$("v-coll");
   if(view&&!view._stripBound){view._stripBound=1;view.addEventListener("scroll",formStripSync,{passive:true});}
@@ -13737,9 +13716,10 @@ try{renderFormation();}catch(e){}
 
 function formPosLabel(key){for(var i=0;i<FORM_SLOTS.length;i++)if(FORM_SLOTS[i][0]===key)return FORM_SLOTS[i][1];return key;}
 function formSelText(){
-  if(!formSel)return "タップで選んで、置きたい枠をタップ — 長押しドラッグでも入れ替えできます";
-  if(formSel.type==="chip")return "「"+formCharObj(formSel.char).name+"」を選択中 — 置きたい枠をタップ（もう一度タップで取消）";
-  return "「"+formPosLabel(formSel.slot)+(formSel.char?"："+formCharObj(formSel.char).name:"")+"」を選択中 — 入れ替えたい枠か候補をタップ（もう一度タップで取消）";
+  if(!formSel)return "";
+  var posOf={}; FORM_SLOTS.forEach(function(x){posOf[x[0]]=x[1];});
+  if(formSel.type==="slot")return "「"+posOf[formSel.slot]+"」← 候補をタップ";
+  return formCharObj(formSel.char).name+" → 枠をタップ";
 }
 function formSelRefresh(){
   var box=$("formBox"); if(!box)return;
@@ -13915,7 +13895,7 @@ var COSTCUTS={};
 });
 ["R0","R1","R2","SR0","SR1","UR0"].forEach(function(r){COSTCUTS["yuna-"+r]=1;});
 
-var COSTDIM={"akari-LTD":[600,1369],"akari-R0":[600,1393],"akari-R1":[600,1768],"akari-R2":[600,2053],"akari-R3":[600,1264],"akari-R4":[600,2035],"akari-R5":[600,1463],"akari-R6":[600,1778],"akari-R7":[600,2020],"akari-SR0":[600,1440],"akari-SR1":[600,1520],"akari-SR2":[600,2011],"akari-SR3":[600,1438],"akari-SR4":[600,1973],"akari-SR5":[600,1519],"akari-UR0":[600,1495],"akari-UR1":[600,1386],"akari-UR2":[600,1962],"aoi-R0":[600,1724],"kaede-LTD":[600,2220],"kaede-R0":[600,1464],"kaede-R1":[600,2374],"kaede-R2":[600,1993],"kaede-R3":[600,1563],"kaede-R4":[600,1896],"kaede-R5":[600,1767],"kaede-R6":[600,1963],"kaede-R7":[600,2059],"kaede-SR0":[600,1962],"kaede-SR1":[600,2152],"kaede-SR2":[600,1974],"kaede-SR3":[600,1714],"kaede-SR4":[600,2300],"kaede-SR5":[600,2144],"kaede-UR0":[600,1648],"kaede-UR1":[600,1514],"kaede-UR2":[600,2034],"misa-R0":[600,1331],"misa-R1":[600,1673],"misa-R2":[600,2037],"misa-R3":[600,1426],"misa-R4":[600,2043],"misa-R5":[600,1262],"momona-LTD":[600,1197],"momona-R0":[600,1396],"momona-R1":[600,1906],"momona-R2":[600,2029],"momona-R3":[600,1293],"momona-R4":[600,2019],"momona-R5":[600,1300],"momona-R6":[600,1866],"momona-R7":[600,2068],"momona-SR0":[600,1252],"momona-SR1":[600,1389],"momona-SR2":[600,1911],"momona-SR3":[600,1112],"momona-SR4":[600,2063],"momona-SR5":[600,1643],"momona-UR0":[600,1414],"momona-UR1":[600,1245],"momona-UR2":[600,1997],"nana-LTD":[600,1324],"nana-R0":[600,1513],"nana-R1":[600,1617],"nana-R2":[600,2164],"nana-R3":[600,1368],"nana-R4":[600,1994],"nana-R5":[600,1309],"nana-R6":[600,1840],"nana-R7":[600,2139],"nana-SR0":[600,1952],"nana-SR1":[600,1410],"nana-SR2":[600,2018],"nana-SR3":[600,2238],"nana-SR4":[600,1920],"nana-SR5":[600,1956],"nana-UR0":[600,1226],"nana-UR1":[600,1567],"nana-UR2":[600,1998],"aoi-R1":[600,1474],"aoi-R2":[600,1474],"aoi-SR0":[600,1474],"aoi-SR1":[600,1474],"aoi-UR0":[600,1474],"camera-R0":[600,1860],"camera-R1":[600,1900],"camera-SR0":[600,1885],"kenji-R0":[600,1831],"kenji-R1":[600,1860],"kenji-SR0":[600,1463],"kotori-SR0":[600,1474],"kotori-R0":[600,2182],"kotori-R1":[600,1474],"kotori-R2":[600,1474],"kotori-SR1":[600,1474],"kotori-UR0":[600,1474],"misa-LTD":[600,1468],"misa-R6":[600,1793],"misa-R7":[600,2166],"misa-SR0":[600,2026],"misa-SR1":[600,1227],"misa-SR2":[600,2025],"misa-SR3":[600,2042],"misa-SR4":[600,2199],"misa-SR5":[600,1602],"misa-UR0":[600,1287],"misa-UR1":[600,1234],"misa-UR2":[600,2002],"paradise-R0":[600,1966],"paradise-R1":[600,2030],"paradise-R2":[600,1993],"paradise-SR0":[600,1962],"paradise-SR1":[600,1968],"paradise-UR0":[600,2007],"saki-R0":[600,1941],"saki-R1":[600,1955],"saki-SR0":[600,2016],"staff-R0":[600,1897],"staff-R1":[600,1936],"staff-SR0":[600,1919],"yuna-R0":[600,1992],"yuna-R1":[600,1474],"yuna-SR0":[600,1474],"yura-R0":[600,2139],"yura-R1":[600,1474],"yura-R2":[600,1474],"yura-SR0":[600,1474],"yura-SR1":[600,1474],"yura-UR0":[600,1474],"minase-R0":[600,2076],"minase-R1":[600,1474],"minase-R2":[600,1474],"minase-SR0":[600,1474],"minase-SR1":[600,1474],"minase-UR0":[600,1474],"riko-R0":[600,2826],"riko-R1":[600,1474],"riko-R2":[600,1474],"riko-SR0":[600,1474],"riko-SR1":[600,1474],"riko-UR0":[600,1474],"yuna-R2":[600,1474],"yuna-SR1":[600,1474],"yuna-UR0":[600,1474]};
+var COSTDIM={"akari-LTD":[640,1760],"akari-R0":[640,1760],"akari-R1":[640,1760],"akari-R2":[640,1760],"akari-R3":[640,1760],"akari-R4":[640,1760],"akari-R5":[640,1760],"akari-R6":[640,1760],"akari-R7":[640,1760],"akari-SR0":[640,1760],"akari-SR1":[640,1760],"akari-SR2":[640,1760],"akari-SR3":[640,1760],"akari-SR4":[640,1760],"akari-SR5":[640,1760],"akari-UR0":[640,1760],"akari-UR1":[640,1760],"akari-UR2":[640,1760],"aoi-R0":[640,1760],"kaede-LTD":[640,1760],"kaede-R0":[640,1760],"kaede-R1":[640,1760],"kaede-R2":[640,1760],"kaede-R3":[640,1760],"kaede-R4":[640,1760],"kaede-R5":[640,1760],"kaede-R6":[640,1760],"kaede-R7":[640,1760],"kaede-SR0":[640,1760],"kaede-SR1":[640,1760],"kaede-SR2":[640,1760],"kaede-SR3":[640,1760],"kaede-SR4":[640,1760],"kaede-SR5":[640,1760],"kaede-UR0":[640,1760],"kaede-UR1":[640,1760],"kaede-UR2":[640,1760],"misa-R0":[640,1760],"misa-R1":[640,1760],"misa-R2":[640,1760],"misa-R3":[640,1760],"misa-R4":[640,1760],"misa-R5":[640,1760],"momona-LTD":[640,1760],"momona-R0":[640,1760],"momona-R1":[640,1760],"momona-R2":[640,1760],"momona-R3":[640,1760],"momona-R4":[640,1760],"momona-R5":[640,1760],"momona-R6":[640,1760],"momona-R7":[640,1760],"momona-SR0":[640,1760],"momona-SR1":[640,1760],"momona-SR2":[640,1760],"momona-SR3":[640,1760],"momona-SR4":[640,1760],"momona-SR5":[640,1760],"momona-UR0":[640,1760],"momona-UR1":[640,1760],"momona-UR2":[640,1760],"nana-LTD":[640,1760],"nana-R0":[640,1760],"nana-R1":[640,1760],"nana-R2":[640,1760],"nana-R3":[640,1760],"nana-R4":[640,1760],"nana-R5":[640,1760],"nana-R6":[640,1760],"nana-R7":[640,1760],"nana-SR0":[640,1760],"nana-SR1":[640,1760],"nana-SR2":[640,1760],"nana-SR3":[640,1760],"nana-SR4":[640,1760],"nana-SR5":[640,1760],"nana-UR0":[640,1760],"nana-UR1":[640,1760],"nana-UR2":[640,1760],"aoi-R1":[640,1760],"aoi-R2":[640,1760],"aoi-SR0":[640,1760],"aoi-SR1":[640,1760],"aoi-UR0":[640,1760],"camera-R0":[640,1760],"camera-R1":[640,1760],"camera-SR0":[640,1760],"kenji-R0":[640,1760],"kenji-R1":[640,1760],"kenji-SR0":[640,1760],"kotori-SR0":[640,1760],"kotori-R0":[640,1760],"kotori-R1":[640,1760],"kotori-R2":[640,1760],"kotori-SR1":[640,1760],"kotori-UR0":[640,1760],"misa-LTD":[640,1760],"misa-R6":[640,1760],"misa-R7":[640,1760],"misa-SR0":[640,1760],"misa-SR1":[640,1760],"misa-SR2":[640,1760],"misa-SR3":[640,1760],"misa-SR4":[640,1760],"misa-SR5":[640,1760],"misa-UR0":[640,1760],"misa-UR1":[640,1760],"misa-UR2":[640,1760],"paradise-R0":[640,1760],"paradise-R1":[640,1760],"paradise-R2":[640,1760],"paradise-SR0":[640,1760],"paradise-SR1":[640,1760],"paradise-UR0":[640,1760],"saki-R0":[640,1760],"saki-R1":[640,1760],"saki-SR0":[640,1760],"staff-R0":[640,1760],"staff-R1":[640,1760],"staff-SR0":[640,1760],"yuna-R0":[640,1760],"yuna-R1":[640,1760],"yuna-SR0":[640,1760],"yura-R0":[640,1760],"yura-R1":[640,1760],"yura-R2":[640,1760],"yura-SR0":[640,1760],"yura-SR1":[640,1760],"yura-UR0":[640,1760],"minase-R0":[640,1760],"minase-R1":[640,1760],"minase-R2":[640,1760],"minase-SR0":[640,1760],"minase-SR1":[640,1760],"minase-UR0":[640,1760],"riko-R0":[640,1760],"riko-R1":[640,1760],"riko-R2":[640,1760],"riko-SR0":[640,1760],"riko-SR1":[640,1760],"riko-UR0":[640,1760],"yuna-R2":[640,1760],"yuna-SR1":[640,1760],"yuna-UR0":[640,1760]};
 function formCostCut(cardId){
   if(!cardId||!COSTCUTS[cardId])return null;
   return "assets/cost_"+cardId.toLowerCase().replace("-","_")+".webp";
@@ -13925,14 +13905,16 @@ function cardsOfChar(cid){var out=[];for(var i=0;i<CARDS.length;i++)if(CARDS[i].
 function formCostOf(slot){return (S.formCard&&S.formCard[slot])||"";}
 function formSlotArt(slot,cid){
   var cc=formCostOf(slot);
-  if(cc&&CARDART[cc])return CARDART[cc];
-  return "assets/char_"+cid+".webp";
+  var cut=cc?formCostCut(cc):null;
+  if(cut)return cut;
+  return "assets/full_"+cid+".webp";
 }
 function formArtFor(slot,char){
   if(slot)return formSlotArt(slot,char);
   var pk=formCostPick[char];
-  if(pk&&CARDART[pk])return CARDART[pk];
-  return "assets/char_"+char+".webp";
+  var cut=pk?formCostCut(pk):null;
+  if(cut)return cut;
+  return "assets/full_"+char+".webp";
 }
 function formCostTag(slot){
   var cc=formCostOf(slot); if(!cc)return "";
@@ -13959,7 +13941,7 @@ function formCostBarHTML(){
     return '<button type="button" class="form-cost'+(cur===k.id?" sel":"")+'" data-cost="'+k.id+'" aria-label="'+c.name+'の衣装：'+k.title+'（'+(k.limited?"限定":k.rar)+'）"><img src="'+art+'" alt="" draggable="false" onerror="this.onerror=null;this.src=\'assets/char_'+t.char+'.webp\'"><span class="fc-rar r'+k.rar+'">'+(k.limited?"限定":k.rar)+'</span><span class="fc-ttl">'+k.title+'</span></button>';
   }).join("");
   return '<div class="form-cost-h">'+c.name+' の衣装<small>タップで着替え ― 編成の枠とホームの立ち姿に反映されます</small></div><div class="form-costs">'
-    +'<button type="button" class="form-cost'+(cur===""?" sel":"")+'" data-cost="" aria-label="'+c.name+'の衣装：いつもの姿"><img src="assets/char_'+t.char+'.webp" alt="" draggable="false"><span class="fc-rar rD">標準</span><span class="fc-ttl">いつもの姿</span></button>'
+    +'<button type="button" class="form-cost'+(cur===""?" sel":"")+'" data-cost="" aria-label="'+c.name+'の衣装：いつもの姿"><img src="assets/full_'+t.char+'.webp" alt="" draggable="false"><span class="fc-rar rD">標準</span><span class="fc-ttl">いつもの姿</span></button>'
     +opts+'</div>';
 }
 
@@ -14176,7 +14158,7 @@ formCostBarHTML=function(){
     return '<button type="button" class="form-cost'+(cur===k.id?" sel":"")+'" data-cost="'+k.id+'" aria-label="'+c.name+'の衣装：'+k.title+'（'+(k.limited?"限定":k.rar)+'）">'+badge(cur===k.id)+'<img src="'+art+'" alt="" draggable="false" onerror="this.onerror=null;this.src=\'assets/char_'+t.char+'.webp\'"><span class="fc-rar r'+k.rar+'">'+(k.limited?"限定":k.rar)+'</span><span class="fc-ttl">'+k.title+'</span></button>';
   }).join("");
   return '<div class="form-cost-h">'+c.name+' の衣装を選んでください<small>選択中：<b>'+curName+'</b> ・ タップで着替え ― 編成の枠とホームの立ち姿に反映されます</small></div><div class="form-costs">'
-    +'<button type="button" class="form-cost'+(cur===""?" sel":"")+'" data-cost="" aria-label="'+c.name+'の衣装：いつもの姿">'+badge(cur==="")+'<img src="assets/char_'+t.char+'.webp" alt="" draggable="false"><span class="fc-rar rD">標準</span><span class="fc-ttl">いつもの姿</span></button>'
+    +'<button type="button" class="form-cost'+(cur===""?" sel":"")+'" data-cost="" aria-label="'+c.name+'の衣装：いつもの姿">'+badge(cur==="")+'<img src="assets/full_'+t.char+'.webp" alt="" draggable="false"><span class="fc-rar rD">標準</span><span class="fc-ttl">いつもの姿</span></button>'
     +opts+'</div>';
 };
 
@@ -19878,9 +19860,9 @@ if(typeof renderFormation==="function"){
 }
 
 formSelText=function(){
-  if(!formSel)return "タップで選んで、置きたい枠をタップ — 長押しドラッグでも入れ替えできます（選ぶと下に衣装バーが出ます）";
-  if(formSel.type==="chip")return "「"+formCharObj(formSel.char).name+"」を選択中 — 置きたい枠をタップ（もう一度タップで取消）・ 衣装は下のバーで着せ替え";
-  return "「"+formPosLabel(formSel.slot)+(formSel.char?"："+formCharObj(formSel.char).name:"")+"」を選択中 — 入れ替えたい枠か候補をタップ（もう一度タップで取消）・ 衣装は下のバーで着せ替え";
+  if(!formSel)return "";
+  if(formSel.type==="chip")return formCharObj(formSel.char).name+" → 枠をタップ";
+  return "「"+formPosLabel(formSel.slot)+"」← 候補をタップ";
 };
 
 (function(){
@@ -24905,209 +24887,6 @@ window.__cdMove=function(){return cdFindMove();};
 </script>
 
 <style>
-/* 顔サイズ統一：画像の大きさではなく「頭頂〜あご」の高さで全キャラを揃える */
-.stage-home .cutbtn img{transform:none;transition:width .38s ease,left .38s ease,top .38s ease}
-.facebox{position:relative;display:block;overflow:hidden;width:100%;border-radius:8px;background:#241243;pointer-events:none}
-.form-slot .facebox{height:64px;flex:none}
-.form-slot.fs-center .facebox{flex:1 1 auto;height:auto;min-height:80px}
-.form-slot.form-mini .facebox{height:30px;min-height:0}
-.form-slot.form-mini.fs-center .facebox{flex:none;height:30px;min-height:0}
-.form-chip .facebox{height:54px}
-.form-cost .facebox,.home-cost .facebox{height:106px}
-.grc .facebox{height:148px;flex:none;border-radius:0}
-.pcard .art{position:relative}
-.modal-sheet .bigart{position:relative}
-.rvcard-art{position:relative}
-img.facebg{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover!important;
-  filter:blur(16px) brightness(.58);transform:scale(1.18);pointer-events:none}
-img.facefit-main{position:absolute!important;max-width:none!important;height:auto!important;object-fit:fill;pointer-events:none}
-@media (prefers-reduced-motion: reduce){.stage-home .cutbtn img{transition:none}}
-</style>
-<script>
-(function(){
-"use strict";
-/* 実測表：[顔の高さ÷画像幅, 頭頂位置÷画像幅, 顔中心x÷画像幅]
-   全キャラ（実写5人・AIアイドル6人・社長・サポート）の切り抜き／基本画像／衣装／カードを
-   グリッドで実測した値。衣装バリエーションは同画角のため代表値＋バニー・帽子等の例外値。 */
-var FACE={"full_momona": [0.471, 0.031, 0.55], "full_akari": [0.446, 0.036, 0.52], "full_kaede": [0.498, 0.021, 0.5], "full_nana": [0.41, 0.03, 0.52], "full_misa": [0.683, 0.044, 0.45], "full_paradise": [0.268, 0.198, 0.52], "full_kenji": [0.336, 0.076, 0.5], "full_saki": [0.323, 0.097, 0.62], "full_yuna": [0.407, 0.049, 0.5], "full_camera": [0.36, 0.094, 0.5], "full_staff": [0.343, 0.062, 0.52], "full_kotori": [0.327, 0.055, 0.52], "full_aoi": [0.316, 0.057, 0.48], "full_yura": [0.53, 0.048, 0.52], "full_minase": [0.562, 0.046, 0.54], "full_riko": [0.513, 0.054, 0.58], "char_momona": [0.315, 0.09, 0.52], "char_akari": [0.36, 0.075, 0.52], "char_kaede": [0.345, 0.06, 0.5], "char_nana": [0.39, 0.06, 0.55], "char_misa": [0.435, 0.105, 0.46], "char_paradise": [0.165, 0.195, 0.5], "char_kenji": [0.63, 0.105, 0.52], "char_saki": [0.51, 0.12, 0.62], "char_camera": [0.51, 0.12, 0.52], "char_staff": [0.57, 0.105, 0.54], "char_kotori": [0.51, 0.045, 0.54], "char_aoi": [0.48, 0.075, 0.52], "char_yura": [0.555, 0.06, 0.52], "char_minase": [0.615, 0.06, 0.54], "char_riko": [0.51, 0.06, 0.58], "cost_momona": [0.523, 0.042, 0.55], "cost_akari": [0.464, 0.036, 0.52], "cost_kaede": [0.54, 0.021, 0.5], "cost_nana": [0.455, 0.03, 0.52], "cost_misa": [0.727, 0.066, 0.45], "cost_paradise": [0.279, 0.213, 0.52], "cost_kenji": [0.336, 0.076, 0.5], "cost_saki": [0.324, 0.097, 0.62], "cost_yuna": [0.498, 0.042, 0.5], "cost_camera": [0.356, 0.093, 0.5], "cost_staff": [0.348, 0.063, 0.52], "cost_kotori": [0.503, 0.044, 0.52], "cost_aoi": [0.524, 0.033, 0.54], "cost_yura": [0.568, 0.035, 0.56], "cost_minase": [0.474, 0.04, 0.52], "cost_riko": [0.556, 0.036, 0.56], "card_paradise": [0.195, 0.18, 0.48], "card_kotori": [0.525, 0.05, 0.52], "card_aoi": [0.525, 0.05, 0.54], "card_yura": [0.487, 0.062, 0.58], "card_minase": [0.475, 0.075, 0.5], "card_riko": [0.475, 0.087, 0.52], "card_yuna": [0.475, 0.075, 0.52], "char_yuna": [0.585, 0.07, 0.5], "cost_kotori_r0": [0.327, 0.055, 0.52], "cost_aoi_r0": [0.316, 0.057, 0.48], "cost_kotori_ur0": [0.493, 0.209, 0.54], "cost_aoi_ur0": [0.512, 0.205, 0.54], "cost_yura_ur0": [0.486, 0.243, 0.54], "cost_minase_ur0": [0.415, 0.176, 0.52], "cost_riko_ur0": [0.527, 0.242, 0.54], "cost_yuna_ur0": [0.446, 0.185, 0.5], "cost_kotori_sr1": [0.439, 0.125, 0.52], "cost_yura_sr0": [0.445, 0.125, 0.54], "cost_yura_sr1": [0.484, 0.121, 0.54], "cost_minase_sr0": [0.416, 0.119, 0.52], "cost_riko_sr0": [0.405, 0.121, 0.52], "cost_riko_sr1": [0.446, 0.149, 0.52], "cost_yuna_sr0": [0.451, 0.123, 0.5], "card_kotori_r0": [0.51, 0.045, 0.54], "card_aoi_r0": [0.48, 0.075, 0.52], "card_kotori_ur0": [0.525, 0.21, 0.52], "card_aoi_ur0": [0.525, 0.21, 0.54], "card_yura_ur0": [0.487, 0.21, 0.58], "card_minase_ur0": [0.475, 0.21, 0.5], "card_yuna_ur0": [0.475, 0.21, 0.52], "card_riko_ur0": [0.475, 0.24, 0.52], "cost_minase_r1": [0.320, 0.069, 0.5], "cost_minase_r2": [0.320, 0.069, 0.5], "cost_minase_sr0": [0.320, 0.153, 0.5], "cost_minase_sr1": [0.320, 0.093, 0.5], "cost_minase_ur0": [0.320, 0.238, 0.5], "cost_riko_r1": [0.371, 0.069, 0.5], "cost_riko_r2": [0.284, 0.043, 0.5], "cost_riko_sr0": [0.371, 0.153, 0.5], "cost_riko_sr1": [0.371, 0.093, 0.5], "cost_riko_ur0": [0.371, 0.238, 0.5], "cost_yuna_r1": [0.355, 0.069, 0.5], "cost_yuna_r2": [0.312, 0.056, 0.5], "cost_yuna_sr0": [0.355, 0.153, 0.5], "cost_yuna_sr1": [0.355, 0.093, 0.5], "cost_yuna_ur0": [0.355, 0.238, 0.5], "cost_yura_r1": [0.346, 0.069, 0.5], "cost_yura_r2": [0.332, 0.065, 0.5], "cost_yura_sr0": [0.346, 0.153, 0.5], "cost_yura_sr1": [0.346, 0.093, 0.5], "cost_yura_ur0": [0.346, 0.238, 0.5], "cost_kotori_r1": [0.355, 0.025, 0.5], "cost_kotori_r2": [0.312, 0.03, 0.5], "cost_kotori_sr0": [0.355, 0.025, 0.5], "cost_kotori_sr1": [0.297, 0.1, 0.5], "cost_kotori_ur0": [0.308, 0.208, 0.5], "cost_aoi_r1": [0.357, 0.03, 0.5], "cost_aoi_r2": [0.32, 0.033, 0.5], "cost_aoi_sr0": [0.362, 0.03, 0.5], "cost_aoi_sr1": [0.357, 0.03, 0.5], "cost_aoi_ur0": [0.308, 0.25, 0.5]};
-function metric(src){
-  if(!src)return null;
-  var f=String(src).split("/").pop().replace(/\.webp.*$/,"");
-  if(FACE[f])return FACE[f];
-  var m=f.match(/^(full|char|cost|card|cut)_([a-z]+)/);
-  if(m){
-    var k=(m[1]==="cut"?"full":m[1])+"_"+m[2];
-    if(FACE[k])return FACE[k];
-    if(FACE["char_"+m[2]])return FACE["char_"+m[2]];
-  }
-  return null;
-}
-
-/* ---------- ホームコラージュ：推しが中央でも顔の高さは全員同じ ---------- */
-function fitHome(){
-  var hero=document.querySelector(".hero-area"),stage=document.querySelector(".stage-home");
-  if(!hero||!stage)return;
-  var W=hero.clientWidth,H=hero.clientHeight;
-  if(!W||!H)return;
-  var full=stage.classList.contains("pat-b");
-  var faceH=(full?0.15:0.20)*W;
-  /* [顔中心x(hero幅比), 頭頂y(hero高比), 枠left%, 枠top%] */
-  var pos={
-    "cut-p0":[0.225,full?0.09:0.06,4,full?11:6],
-    "cut-p1":[0.775,full?0.09:0.06,60,full?11:6],
-    "cut-main":[0.5,full?0.30:0.27,32,full?31:25],
-    "cut-p2":[0.23,full?0.51:0.48,5,full?51:44],
-    "cut-p3":[0.77,full?0.51:0.48,59,full?51:44]
-  };
-  var btns=hero.querySelectorAll("#collage .cutbtn");
-  for(var i=0;i<btns.length;i++){
-    var btn=btns[i],img=btn.querySelector("img");
-    if(!img)continue;
-    var key=null;
-    for(var k in pos)if(btn.classList.contains(k))key=k;
-    if(!key)continue;
-    var met=metric(img.getAttribute("src"));
-    if(!met)continue;
-    var imgW=faceH/met[0],p=pos[key];
-    img.style.width=imgW+"px";
-    img.style.height="auto";
-    img.style.left=(p[0]*W-met[2]*imgW-p[2]/100*W)+"px";
-    img.style.top=(p[1]*H-met[1]*imgW-p[3]/100*H)+"px";
-    img.style.transform="none";
-  }
-}
-
-/* ---------- 編成・カード表示：枠の中で顔の高さを揃える ---------- */
-var fitted=[];
-function contextOf(img){
-  if(!img||img.classList.contains("facebg"))return null;
-  var el;
-  if(el=img.closest(".pcard .art"))return{box:el,wrap:false,cy:0.40,face:function(b){return b.clientHeight*0.42;}};
-  if(el=img.closest(".rvcard-art"))return{box:el,wrap:false,cy:0.38,face:function(b){return b.clientHeight*0.34;}};
-  if(el=img.closest(".modal-sheet .bigart:not(.wp):not(.cardart)"))return{box:el,wrap:false,cy:0.40,face:function(b){return b.clientHeight*0.42;}};
-  if(el=img.closest(".form-slot")){
-    var mini=el.classList.contains("form-mini");
-    return{wrap:true,cy:el.classList.contains("fs-center")?0.28:0.46,face:function(b){
-      if(mini)return 19;
-      var map=b.closest(".form-map");
-      return map?map.clientWidth*0.11:40;
-    }};
-  }
-  if(img.closest(".form-chip"))return{wrap:true,cy:0.46,face:function(b){return b.clientWidth*0.52;}};
-  if(img.closest(".form-cost")||img.closest(".home-cost"))return{wrap:true,cy:0.42,face:function(){return 48;}};
-  if(img.closest(".grc"))return{wrap:true,cy:0.42,face:function(){return 64;}};
-  return null;
-}
-var SEL=".pcard .art img,.form-slot>img,.form-chip>img,.form-cost>img,.home-cost>img,.grc>img,.rvcard-art img,.modal-sheet .bigart:not(.wp):not(.cardart) img";
-function fitImg(img){
-  var ctx=img.__faceCtx;
-  if(!ctx)return;
-  var box=ctx.box;
-  if(!box||!box.clientWidth||!box.clientHeight)return;
-  var met=metric(img.getAttribute("src"));
-  if(!met)return;
-  var faceH=ctx.face(box);
-  if(!faceH)return;
-  var imgW=faceH/met[0];
-  img.style.width=imgW+"px";
-  img.style.height="auto";
-  img.style.left=(box.clientWidth/2-met[2]*imgW)+"px";
-  img.style.top=(ctx.cy*box.clientHeight-(met[1]+met[0]/2)*imgW)+"px";
-}
-function prepare(img){
-  if(img.dataset.facefit||img.classList.contains("facebg"))return;
-  var ctx=contextOf(img);
-  if(!ctx)return;
-  img.dataset.facefit="1";
-  img.classList.add("facefit-main");
-  img.removeAttribute("loading");
-  var box=ctx.box;
-  if(ctx.wrap){
-    box=document.createElement("span");
-    box.className="facebox";
-    img.parentNode.insertBefore(box,img);
-    box.appendChild(img);
-    ctx.box=box;
-  }
-  img.__faceCtx=ctx;
-  var bg=document.createElement("img");
-  bg.className="facebg";
-  bg.alt="";
-  bg.setAttribute("aria-hidden","true");
-  bg.src=img.getAttribute("src")||"";
-  box.insertBefore(bg,img);
-  img.__faceBg=bg;
-  fitted.push(img);
-  fitImg(img);
-  if(window.ResizeObserver&&!box.__faceRO){
-    box.__faceRO=new ResizeObserver(function(){fitImg(img);});
-    box.__faceRO.observe(box);
-  }
-}
-function scan(root){
-  if(!root||root.nodeType!==1)return;
-  if(root.matches&&root.matches(SEL))prepare(root);
-  if(root.querySelectorAll){
-    var imgs=root.querySelectorAll(SEL);
-    for(var i=0;i<imgs.length;i++)prepare(imgs[i]);
-    var icons=root.querySelectorAll(".ha-face img,.oshi-face img");
-    for(var j=0;j<icons.length;j++)faceIcon(icons[j]);
-  }
-}
-/* 涼川澪の顔ドアップは顔アイコン用だけに使う */
-function faceIcon(img){
-  var src=img.getAttribute("src")||"";
-  if(src.indexOf("char_yuna.webp")>=0){
-    img.src="assets/face_yuna.webp";
-    img.style.objectPosition="50% 32%";
-  }
-}
-function refitAll(){
-  fitHome();
-  fitted=fitted.filter(function(img){return img.isConnected;});
-  for(var i=0;i<fitted.length;i++)fitImg(fitted[i]);
-}
-
-if(typeof renderFeatured==="function"){
-  var _rfFace=renderFeatured;
-  renderFeatured=function(){var r=_rfFace.apply(this,arguments);try{fitHome();}catch(e){}return r;};
-}
-var modeBtn=document.getElementById("heroModeBtn");
-if(modeBtn)modeBtn.addEventListener("click",function(){fitHome();});
-
-var mo=new MutationObserver(function(muts){
-  var home=false;
-  for(var i=0;i<muts.length;i++){
-    var m=muts[i];
-    if(m.type==="attributes"){
-      var t=m.target;
-      if(t.closest&&t.closest("#collage"))home=true;
-      else if(t.__faceCtx){if(t.__faceBg)t.__faceBg.src=t.getAttribute("src")||"";fitImg(t);}
-      else if(t.closest&&t.closest(".ha-face,.oshi-face"))faceIcon(t);
-      continue;
-    }
-    for(var j=0;j<m.addedNodes.length;j++){
-      var n=m.addedNodes[j];
-      if(n.nodeType!==1)continue;
-      if(n.closest&&n.closest("#collage"))home=true;
-      scan(n);
-    }
-  }
-  if(home)fitHome();
-});
-mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
-var rzT=null;
-window.addEventListener("resize",function(){
-  clearTimeout(rzT);rzT=setTimeout(refitAll,80);
-});
-scan(document.body);
-fitHome();
-requestAnimationFrame(function(){refitAll();});
-window.__fitFaces=refitAll;
-})();
-</script>
-
-<style>
 /* カード詳細：縦長カードを切り取らず大きく表示（顔が切れない構図） */
 .modal-sheet .bigart.cardart{position:relative;cursor:zoom-in;background:#120826;-webkit-tap-highlight-color:transparent}
 .modal-sheet .bigart.cardart:focus-visible{outline:3px solid #ffd97a;outline-offset:2px}
@@ -25164,158 +24943,194 @@ window.__openCardZoom=openZoom;
 </script>
 
 <style>
-/* ===== 顔サイズ・トリミング再調整（髪を除く顔で統一） ===== */
+/* ===== 画像統一（2026-12-13）：顔サイズ・位置は画像自体に焼き込み済み。
+   full_/cost_ は全て 640x1760・顔中心x=中央・顎y=320・目〜顎=84px。
+   card_ は全て 720x960・顔中心x=中央・顎y=460・目〜顎=125px。
+   ここでは枠の配置だけを決める（JSでの画像フィットは廃止）。 */
+
+/* --- タブ7つ --- */
+.tabbar-in{grid-template-columns:repeat(7,1fr)}
+.tab{font-size:9.5px;padding:8px 0 9px}
+
+/* --- ホーム：5人全員画面内・推し中央・顔サイズ同一 --- */
+.stage-home{container-type:size}
 #collage{position:absolute;inset:0}
-.stage-home .cutbtn{position:absolute;width:44%;height:64%;overflow:visible;background:none;border:none;padding:0}
-.stage-home .cutbtn img{position:absolute;max-width:none;height:auto;object-fit:fill;pointer-events:none;
-  filter:drop-shadow(0 10px 16px rgba(0,0,0,.5));transition:left .35s ease,top .35s ease,width .35s ease}
-.stage-home .cutbtn img.bustfade{-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 99%);
-  mask-image:linear-gradient(180deg,#000 82%,transparent 99%)}
-.stage-home .cut-name{z-index:20}
-.form-chip,.form-slot{overflow:hidden!important}
-.pcard .art{overflow:hidden!important;position:relative}
-.facebox{flex:none!important;min-height:0!important;overflow:hidden!important;position:relative!important;display:block;width:100%}
-.form-chip .facebox{height:66px!important}
-.form-slot .facebox{height:74px!important}
-.form-slot.fs-center .facebox{height:124px!important}
-.form-slot.form-mini .facebox{height:30px!important}
-.form-cost .facebox,.home-cost .facebox{height:106px!important}
-.grc .facebox{height:148px!important}
-img.facefit-main{position:absolute!important;max-width:none!important;height:auto!important;object-fit:fill!important}
-.modal-sheet .bigart.cardart{background:#17102e}
-.modal-sheet .bigart.cardart .charart{display:block;width:100%;height:auto;max-height:72dvh;object-fit:contain;object-position:50% 50%;margin:0 auto}
-@media (prefers-reduced-motion: reduce){.stage-home .cutbtn img{transition:none}}
+.stage-home{--sw:min(38cqh,50cqw)}
+.stage-home.pat-b{--sw:min(27cqh,37cqw)}
+.stage-home .cutbtn{position:absolute;width:var(--sw);aspect-ratio:640/1760;
+  right:auto;bottom:auto;transform:none;overflow:visible;background:none;border:none;padding:0;
+  transition:left .38s ease,top .38s ease,width .38s ease}
+.stage-home.pat-a .cutbtn,.stage-home.pat-b .cutbtn{height:auto}
+.stage-home .cutbtn img{position:static;display:block;width:100%;height:100%;max-width:none;
+  object-fit:fill;transform:none;pointer-events:none;
+  filter:drop-shadow(0 10px 16px rgba(0,0,0,.5));transition:filter .2s ease}
+.stage-home .cutbtn::after{display:none}
+/* アップ：顔中心 後列23/77%・中央50%・前列23/77%、顎 後列24%・中央47%・前列70% */
+.stage-home.pat-a .cut-p0{left:calc(21.5% - var(--sw)/2);top:2.6%;z-index:2}
+.stage-home.pat-a .cut-p1{left:calc(78.5% - var(--sw)/2);top:2.6%;z-index:2}
+.stage-home.pat-a .cut-main{left:calc(50% - var(--sw)/2);top:25.6%;z-index:5}
+.stage-home.pat-a .cut-p2{left:calc(21.5% - var(--sw)/2);top:48.6%;z-index:4}
+.stage-home.pat-a .cut-p3{left:calc(78.5% - var(--sw)/2);top:48.6%;z-index:4}
+.stage-home.pat-a .cutbtn img{-webkit-mask-image:linear-gradient(180deg,#000 48%,transparent 63%);
+  mask-image:linear-gradient(180deg,#000 48%,transparent 63%)}
+/* 全身：5人とも足元まで画面内 */
+.stage-home.pat-b .cut-p0{left:calc(21.5% - var(--sw)/2);top:4.5%;z-index:2}
+.stage-home.pat-b .cut-p1{left:calc(78.5% - var(--sw)/2);top:4.5%;z-index:2}
+.stage-home.pat-b .cut-main{left:calc(50% - var(--sw)/2);top:23.5%;z-index:5}
+.stage-home.pat-b .cut-p2{left:calc(21.5% - var(--sw)/2);top:42.5%;z-index:4}
+.stage-home.pat-b .cut-p3{left:calc(78.5% - var(--sw)/2);top:42.5%;z-index:4}
+.stage-home.pat-b .cutbtn img{-webkit-mask-image:none;mask-image:none}
+/* 実写5人は上半身カットのため全身表示では腰下をフェード */
+.stage-home.pat-b .cutbtn[data-member="momona"] img,.stage-home.pat-b .cutbtn[data-member="akari"] img,
+.stage-home.pat-b .cutbtn[data-member="kaede"] img,.stage-home.pat-b .cutbtn[data-member="nana"] img,
+.stage-home.pat-b .cutbtn[data-member="misa"] img{
+  -webkit-mask-image:linear-gradient(180deg,#000 46%,transparent 57%);
+  mask-image:linear-gradient(180deg,#000 46%,transparent 57%)}
+/* ラベルは本人のいる側に */
+.stage-home .lbl-p0{top:12px;left:12px;right:auto;bottom:auto;transform:none}
+.stage-home .lbl-p1{top:12px;right:12px;left:auto;bottom:auto;transform:none}
+.stage-home .lbl-p2{bottom:12px;left:12px;right:auto;top:auto;transform:none}
+.stage-home .lbl-p3{bottom:12px;right:12px;left:auto;top:auto;transform:none}
+.stage-home .lbl-main{bottom:12px;left:50%;right:auto;top:auto;transform:translateX(-50%)}
+
+/* --- コレクション：枠なし・全カード同サイズ・中央 --- */
+.pcard{border:none!important;box-shadow:none!important;background:transparent!important;padding:0!important}
+.pcard .art{display:block;position:relative;aspect-ratio:3/4;border:none!important;border-radius:12px;
+  overflow:hidden;background:#1a0b30}
+.pcard .art img.charart{display:block;width:100%;height:100%;object-fit:cover;
+  object-position:50% 50%!important}
+.pcard.locked .art img{filter:grayscale(1) brightness(.55)}
+
+/* --- カード詳細：枠なし・全て同じサイズ --- */
+.modal-sheet .bigart.cardart{border:none!important;background:transparent!important;
+  border-radius:16px;overflow:hidden;padding:0!important}
+.modal-sheet .bigart.cardart .charart{display:block;width:100%;height:auto;aspect-ratio:3/4;
+  max-height:none;object-fit:cover;object-position:50% 50%!important;margin:0;border-radius:16px}
+.modal-sheet .bigart:not(.cardart) img.charart{object-position:50% 50%!important}
+
+/* --- ガチャ結果・開封：枠なし --- */
+.grc{border:none!important}
+.grc img{object-position:50% 32%}
+.rvcard-art img{object-position:50% 50%!important}
+
+/* --- 編成タブ --- */
+#v-form.on{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+#formStrip{display:none!important}
+.form-head{display:none}
+.form-box{background:transparent;border:none;box-shadow:none;padding:0}
+.form-map{margin-top:0;padding:8px;border:none;border-radius:16px}
+.form-slot{overflow:hidden;touch-action:none}
+.form-slot img{height:96px;object-fit:cover;object-position:50% 0%;background:transparent;
+  transform:scale(1.6);transform-origin:50% 20%}
+.form-slot.fs-center img{height:150px;min-height:0;flex:none}
+.form-slot .fs-tag{position:relative;z-index:2}
+.form-slot .fs-name{position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.9),0 0 8px rgba(0,0,0,.7)}
+.form-chip span,.form-chip em{position:relative;z-index:2;text-shadow:0 1px 4px rgba(0,0,0,.9)}
+.form-slot .form-costbtn{position:relative;z-index:2}
+.form-selbar{display:none}
+.form-selbar.on{display:block}
+.form-pool-h{font-size:12px;margin:14px 0 6px}
+.form-chip{overflow:hidden}
+.form-chip img{height:64px;object-fit:cover;object-position:50% 0%;background:transparent;
+  transform:scale(1.6);transform-origin:50% 20%}
+.form-cost img{height:96px;object-fit:cover;object-position:50% 50%}
+.form-ghost img{object-fit:cover;object-position:50% 0%}
+@media (prefers-reduced-motion: reduce){.stage-home .cutbtn{transition:none}}
 </style>
 <script>
 (function(){
 "use strict";
-/* 実測値 [顔の高さ(額〜顎)÷画像幅, 顔上端÷画像幅, 顔中心x÷画像幅] 髪のボリュームは含めない */
-var F={
-full_momona:[.39,.10,.52],full_akari:[.41,.11,.50],full_kaede:[.37,.10,.50],full_nana:[.29,.12,.52],full_misa:[.34,.25,.47],full_paradise:[.35,.17,.50],
-full_kotori:[.37,.13,.52],full_aoi:[.37,.15,.52],full_yuna:[.315,.125,.50],full_yura:[.333,.15,.52],full_minase:[.37,.15,.52],full_riko:[.555,.26,.50],
-full_kenji:[.37,.15,.50],full_saki:[.33,.17,.55],full_camera:[.37,.18,.52],full_staff:[.37,.15,.55],
-char_momona:[.278,.097,.52],char_akari:[.333,.087,.50],char_kaede:[.305,.085,.50],char_nana:[.25,.11,.53],char_misa:[.305,.205,.47],char_paradise:[.305,.175,.50],
-char_kotori:[.416,.214,.52],char_aoi:[.416,.214,.52],char_yuna:[.37,.167,.50],char_yura:[.37,.167,.50],char_minase:[.37,.167,.50],char_riko:[.393,.17,.50],
-char_kenji:[.555,.315,.48],char_saki:[.444,.306,.58],char_camera:[.50,.31,.52],char_staff:[.50,.34,.55],
-cost_momona:[.37,.11,.55],cost_akari:[.41,.11,.50],cost_kaede:[.37,.11,.50],cost_nana:[.29,.13,.52],cost_misa:[.34,.25,.47],cost_paradise:[.37,.21,.50],
-cost_kotori:[.37,.18,.52],cost_aoi:[.37,.16,.52],cost_yuna:[.33,.23,.50],cost_yura:[.37,.22,.52],cost_minase:[.37,.26,.52],cost_riko:[.44,.20,.52],
-cost_kenji:[.37,.15,.50],cost_saki:[.33,.17,.55],cost_camera:[.37,.18,.52],cost_staff:[.37,.15,.55],
-cost_kotori_ur0:[.37,.25,.52],cost_aoi_ur0:[.37,.31,.52],cost_yuna_sr0:[.33,.27,.50],cost_yuna_ur0:[.33,.33,.50],
-cost_yura_sr0:[.37,.25,.52],cost_yura_sr1:[.37,.25,.52],cost_yura_ur0:[.37,.31,.52],
-cost_minase_sr0:[.37,.28,.52],cost_minase_ur0:[.37,.35,.52],cost_riko_sr0:[.44,.22,.52],cost_riko_sr1:[.44,.22,.52],cost_riko_ur0:[.48,.26,.52], cost_minase_r1:[0.246,0.129,.50],cost_minase_r2:[0.246,0.129,.50],cost_minase_sr0:[0.246,0.213,.50],cost_minase_sr1:[0.246,0.153,.50],cost_minase_ur0:[0.246,0.298,.50],cost_riko_r1:[0.285,0.129,.50],cost_riko_r2:[0.219,0.103,.50],cost_riko_sr0:[0.285,0.213,.50],cost_riko_sr1:[0.285,0.153,.50],cost_riko_ur0:[0.285,0.298,.50],cost_yuna_r1:[0.273,0.129,.50],cost_yuna_r2:[0.240,0.116,.50],cost_yuna_sr0:[0.273,0.213,.50],cost_yuna_sr1:[0.273,0.153,.50],cost_yuna_ur0:[0.273,0.298,.50],cost_yura_r1:[0.266,0.129,.50],cost_yura_r2:[0.256,0.125,.50],cost_yura_sr0:[0.266,0.213,.50],cost_yura_sr1:[0.266,0.153,.50],cost_yura_ur0:[0.266,0.298,.50],cost_kotori_r1:[0.23,0.15,.50],cost_kotori_r2:[0.205,0.137,.50],cost_kotori_sr0:[0.233,0.147,.50],cost_kotori_sr1:[0.222,0.175,.50],cost_kotori_ur0:[0.2,0.317,.50],cost_aoi_r1:[0.245,0.142,.50],cost_aoi_r2:[0.22,0.133,.50],cost_aoi_sr0:[0.245,0.147,.50],cost_aoi_sr1:[0.245,0.142,.50],cost_aoi_ur0:[0.2,0.358,.50]};
-function met(src){
-  if(!src)return null;
-  var f=String(src).split("/").pop().replace(/\.webp.*$/,"");
-  if(F[f])return F[f];
-  var m=f.match(/^(full|char|cost|card|cut)_([a-z]+)(?:_(.+))?$/);
-  if(!m)return null;
-  if(m[1]==="card")return m[2]==="paradise"?[.22,.14,.50]:[.29,.10,.50];
-  if(m[1]==="cost"&&m[3]==="r0"&&F["full_"+m[2]]&&(m[2]==="kotori"||m[2]==="aoi"||m[2]==="yuna"||m[2]==="yura"||m[2]==="minase"||m[2]==="riko"))return F["full_"+m[2]];
-  var k=(m[1]==="cut"?"full":m[1])+"_"+m[2];
-  return F[k]||F["char_"+m[2]]||null;
+/* 編成：レギュラー5人の枠は即ドラッグで入れ替え（タップ選択→枠タップも併用可） */
+var drag=null,press=null;
+function slotEl(e){
+  var t=e.target;
+  if(!t||!t.closest)return null;
+  if(t.closest(".form-costbtn"))return null;
+  var el=t.closest("#formBox .form-slot");
+  return el;
 }
-function fitHome(){
-  var hero=document.querySelector(".hero-area"),stage=document.querySelector(".stage-home");
-  if(!hero||!stage)return;
-  var W=hero.clientWidth,H=hero.clientHeight;
-  if(!W||!H)return;
-  var full=stage.classList.contains("pat-b");
-  var faceH=(full?0.145:0.175)*W;
-  var pos={"cut-p0":[0.24,full?0.03:0.035],"cut-p1":[0.76,full?0.03:0.035],
-           "cut-main":[0.50,full?0.27:0.295],
-           "cut-p2":[0.24,full?0.52:0.555],"cut-p3":[0.76,full?0.52:0.555]};
-  var btns=hero.querySelectorAll("#collage .cutbtn");
-  for(var i=0;i<btns.length;i++){
-    var btn=btns[i],img=btn.querySelector("img");
-    if(!img)continue;
-    var key=null;
-    for(var k in pos)if(btn.classList.contains(k))key=k;
-    if(!key)continue;
-    var m=met(img.getAttribute("src"));
-    if(!m)continue;
-    var imgW=Math.min(faceH/m[0],W*0.64);
-    var bw=W*0.44,bh=H*0.64;
-    var bl=pos[key][0]*W-bw/2,bt=pos[key][1]*H;
-    btn.style.left=bl+"px";btn.style.top=bt+"px";btn.style.width=bw+"px";btn.style.height=bh+"px";
-    btn.style.right="auto";btn.style.bottom="auto";btn.style.transform="none";
-    img.style.width=imgW+"px";img.style.height="auto";
-    img.style.left=(pos[key][0]*W-m[2]*imgW-bl)+"px";
-    img.style.top=(-m[1]*imgW)+"px";
-    img.style.transform="none";
-    var nw=img.naturalWidth,nh=img.naturalHeight;
-    var bust=nw&&nh&&(nh/nw<1.75);
-    if(img.classList.contains("bustfade")!==!!bust)img.classList.toggle("bustfade",!!bust);
-    if(!nw)img.addEventListener("load",fitHome,{once:true});
+function ghostAt(x,y){
+  drag.ghost.style.left=x+"px";drag.ghost.style.top=y+"px";
+  drag.ghost.style.visibility="hidden";
+  var el=document.elementFromPoint(x,y);
+  drag.ghost.style.visibility="";
+  var slot=(el&&el.closest)?el.closest("#formBox .form-slot"):null;
+  var olds=document.querySelectorAll("#formBox .form-slot.drop-on");
+  for(var i=0;i<olds.length;i++)if(olds[i]!==slot)olds[i].classList.remove("drop-on");
+  if(slot&&slot!==drag.src)slot.classList.add("drop-on");
+  drag.over=(slot&&slot!==drag.src)?slot.getAttribute("data-slot"):null;
+}
+function cleanup(){
+  if(drag){
+    if(drag.ghost&&drag.ghost.parentNode)drag.ghost.parentNode.removeChild(drag.ghost);
+    if(drag.src)drag.src.classList.remove("drag-armed");
+    drag=null;
   }
+  press=null;
+  var olds=document.querySelectorAll("#formBox .form-slot.drop-on");
+  for(var i=0;i<olds.length;i++)olds[i].classList.remove("drop-on");
 }
-function ctxOf(img){
-  var el;
-  if(el=img.closest(".pcard .art"))return{box:el,face:0,cy:0.42,fr:0.40};
-  if(el=img.closest(".rvcard-art"))return{box:el,face:0,cy:0.40,fr:0.36};
-  if(el=img.closest(".modal-sheet .bigart:not(.wp):not(.cardart)"))return{box:el,face:0,cy:0.42,fr:0.40};
-  if(el=img.closest(".form-slot"))return{wrap:1,face:el.classList.contains("form-mini")?17:(el.classList.contains("fs-center")?48:40),cy:0.44};
-  if(img.closest(".form-chip"))return{wrap:1,face:36,cy:0.44};
-  if(img.closest(".form-cost")||img.closest(".home-cost"))return{wrap:1,face:46,cy:0.42};
-  if(img.closest(".grc"))return{wrap:1,face:62,cy:0.42};
-  return null;
-}
-var SEL=".pcard .art img,.form-slot>img,.form-chip>img,.form-cost>img,.home-cost>img,.grc>img,.rvcard-art img,.modal-sheet .bigart:not(.wp):not(.cardart) img,.facebox>img.facefit-main";
-function fitImg(img){
-  if(img.classList.contains("facebg"))return;
-  var ctx=ctxOf(img);
-  if(!ctx)return;
-  var box=img.closest(".facebox")||ctx.box;
-  if(!box){
-    if(!ctx.wrap)return;
-    box=document.createElement("span");box.className="facebox";
-    img.parentNode.insertBefore(box,img);box.appendChild(img);
-  }
-  img.classList.add("facefit-main");
-  var m=met(img.getAttribute("src"));
-  if(!m)return;
-  var bw=box.clientWidth||Math.max(56,(Math.min(window.innerWidth,430)-44)/5);
-  var bh=box.clientHeight||66;
-  var faceH=ctx.face||bh*(ctx.fr||0.4);
-  var imgW=faceH/m[0];
-  img.style.width=imgW+"px";img.style.height="auto";
-  img.style.left=(bw/2-m[2]*imgW)+"px";
-  img.style.top=(ctx.cy*bh-(m[1]+m[0]/2)*imgW)+"px";
-  img.style.transform="none";
-  var bg=box.querySelector("img.facebg");
-  if(bg&&bg.getAttribute("src")!==img.getAttribute("src"))bg.src=img.getAttribute("src")||"";
-}
-function scan(root){
-  if(!root||root.nodeType!==1)return;
-  if(root.matches&&root.matches(SEL))fitImg(root);
-  if(root.querySelectorAll){
-    var imgs=root.querySelectorAll(SEL);
-    for(var i=0;i<imgs.length;i++)fitImg(imgs[i]);
-  }
-}
-function refit(){fitHome();scan(document.body);}
-var pending=false;
-function schedule(){
-  if(pending)return;pending=true;
-  requestAnimationFrame(function(){pending=false;refit();});
-}
-var mo=new MutationObserver(function(muts){
-  for(var i=0;i<muts.length;i++){
-    var mu=muts[i];
-    if(mu.type==="attributes"){
-      var t=mu.target;
-      if(t.tagName==="IMG"&&!t.classList.contains("facebg"))schedule();
-      continue;
+document.addEventListener("pointerdown",function(e){
+  var el=slotEl(e);
+  if(!el)return;
+  e.stopPropagation();
+  press={slot:el.getAttribute("data-slot"),char:el.getAttribute("data-char")||"",
+    x0:e.clientX,y0:e.clientY,src:el,pid:e.pointerId,t0:Date.now()};
+},true);
+document.addEventListener("pointermove",function(e){
+  if(press&&!drag){
+    var dx=e.clientX-press.x0,dy=e.clientY-press.y0;
+    if(dx*dx+dy*dy>120&&press.char){
+      var g=document.createElement("div");
+      g.className="form-ghost";
+      g.innerHTML='<img src="'+formArtFor(press.slot,press.char)+'" alt=""><span>'+formCharObj(press.char).name+'</span>';
+      document.body.appendChild(g);
+      press.src.classList.add("drag-armed");
+      if(typeof formSel!=="undefined"&&formSel){formSel=null;formSelRefresh();}
+      drag={slot:press.slot,char:press.char,ghost:g,over:null,src:press.src};
+      ghostAt(e.clientX,e.clientY);
     }
-    if(mu.addedNodes.length)schedule();
   }
-});
-mo.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["src"]});
-var rzT=null;
-window.addEventListener("resize",function(){clearTimeout(rzT);rzT=setTimeout(refit,80);});
-document.addEventListener("click",function(){setTimeout(schedule,80);},true);
-refit();
-setTimeout(refit,600);
-window.__fitFaces2=refit;
+  if(drag){
+    e.stopPropagation();
+    if(e.cancelable)e.preventDefault();
+    ghostAt(e.clientX,e.clientY);
+  }
+},{capture:true,passive:false});
+document.addEventListener("pointerup",function(e){
+  if(drag){
+    e.stopPropagation();
+    var d=drag,over=d.over;
+    cleanup();
+    if(over)formDropApply({slot:d.slot,char:d.char},over);
+    return;
+  }
+  if(press){
+    e.stopPropagation();
+    var p=press;press=null;
+    if(Date.now()-p.t0<600)formTap(p.slot,p.char);
+  }
+},true);
+document.addEventListener("pointercancel",function(){cleanup();},true);
+
+/* 枠を選んだら候補へ、候補を選んだら枠へスクロールして結果を見せる */
+if(typeof formTap==="function"){
+  var _ft=formTap;
+  formTap=function(slot,char){
+    _ft(slot,char);
+    try{
+      if(typeof formSel!=="undefined"&&formSel){
+        if(formSel.type==="slot"){
+          var pool=document.querySelector("#formBox .form-pool");
+          if(pool)pool.scrollIntoView({behavior:"smooth",block:"nearest"});
+        }else{
+          var map=document.querySelector("#formBox .form-map");
+          if(map)map.scrollIntoView({behavior:"smooth",block:"nearest"});
+        }
+      }
+    }catch(err){}
+  };
+}
 })();
 </script>
 
