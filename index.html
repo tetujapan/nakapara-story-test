@@ -239,7 +239,7 @@ body{background:#180a24;margin:0}
 <div id="npSplash" role="status" aria-label="読み込み中">
   <div class="np-splash-hero"><img class="np-splash-girl np-girl-l" src="assets/sd3_momona.webp" alt="桃川ももな"><img class="np-splash-para" src="assets/paradise_official_v2.webp" alt="中川パラダイス"><img class="np-splash-girl np-girl-r" src="assets/sd3_akari.webp" alt="藤川あかり"></div>
   <!-- バージョン表示：更新のたびにここの番号を1つ上げ、MENU内「バージョン情報」も同じ番号に揃えること。画面最上部はヘッダーに隠れるので、必ずロゴの上のこの位置に置くこと -->
-  <div class="np-splash-version">バージョン v142</div>
+  <div class="np-splash-version">バージョン v143</div>
   <div class="np-splash-logo">PARA<b>BASE</b></div>
   <div class="np-splash-sub">MULTI-ENDING STORY GAME ・ 試作版</div>
   <div class="np-splash-track"><i id="npSplashBar"></i></div>
@@ -4456,7 +4456,7 @@ img{-webkit-user-drag:none}
         <div class="legal"><h3>バージョン情報</h3>
         <table class="legal-tbl">
           <tr><th>アプリ名</th><td>PARABASE</td></tr>
-          <tr><th>バージョン</th><td>試作版（Prototype）v142</td></tr>
+          <tr><th>バージョン</th><td>試作版（Prototype）v143</td></tr>
           <tr><th>運営</th><td>合同会社なかよしパラダイス</td></tr>
           <tr><th>対応環境</th><td>スマートフォン向けブラウザ</td></tr>
         </table>
@@ -4689,7 +4689,7 @@ function cardHTML(card,owned,isNew){
     +'<div class="meta"><div class="nm">'+c.name+'</div><div class="ttl">'+card.title+" ・ "+d.no+(owned?"":" ・ 未所持")+'</div>'+(owned?pipsHTML(card):"")+'</div></div>';
 }
 
-var S={coin:999999,pt:0,owned:{},endings:{},extraDone:false,extra2Done:false,scene:null,flags:{care:0,trust:0,info:0},extraScene:null,selected:null,started:false,filterChar:"all",filterRar:"all",bonusClaimed:false,missionsClaimed:{},shopOwned:{},gachaBusy:false,
+var S={coin:0,pt:0,owned:{},endings:{},extraDone:false,extra2Done:false,scene:null,flags:{care:0,trust:0,info:0},extraScene:null,selected:null,started:false,filterChar:"all",filterRar:"all",bonusClaimed:false,missionsClaimed:{},shopOwned:{},gachaBusy:false,
   oshi:"momona",form:{center:"momona",back0:"akari",back1:"kaede",front0:"nana",front1:"misa"},formCard:{},readScenes:{},log:[],skipMode:false,pulls:0,cardViews:0,wallpapers:{},
   lv:{},dupStock:{},deck:[],shots:[],btBusy:false};
 S.owned={}; S.owned["momona-R0"]=1; S.owned["momona-R1"]=1; S.owned["akari-R0"]=1;
