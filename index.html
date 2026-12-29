@@ -239,7 +239,7 @@ body{background:#180a24;margin:0}
 <div id="npSplash" role="status" aria-label="読み込み中">
   <div class="np-splash-hero"><img class="np-splash-girl np-girl-l" src="assets/sd3_momona.webp" alt="桃川ももな"><img class="np-splash-para" src="assets/paradise_official_v2.webp" alt="中川パラダイス"><img class="np-splash-girl np-girl-r" src="assets/sd3_akari.webp" alt="藤川あかり"></div>
   <!-- バージョン表示：更新のたびにここの番号を1つ上げ、MENU内「バージョン情報」も同じ番号に揃えること。画面最上部はヘッダーに隠れるので、必ずロゴの上のこの位置に置くこと -->
-  <div class="np-splash-version">バージョン v139</div>
+  <div class="np-splash-version">バージョン v140</div>
   <div class="np-splash-logo">PARA<b>BASE</b></div>
   <div class="np-splash-sub">MULTI-ENDING STORY GAME ・ 試作版</div>
   <div class="np-splash-track"><i id="npSplashBar"></i></div>
@@ -4456,7 +4456,7 @@ img{-webkit-user-drag:none}
         <div class="legal"><h3>バージョン情報</h3>
         <table class="legal-tbl">
           <tr><th>アプリ名</th><td>PARABASE</td></tr>
-          <tr><th>バージョン</th><td>試作版（Prototype）v139</td></tr>
+          <tr><th>バージョン</th><td>試作版（Prototype）v140</td></tr>
           <tr><th>運営</th><td>合同会社なかよしパラダイス</td></tr>
           <tr><th>対応環境</th><td>スマートフォン向けブラウザ</td></tr>
         </table>
@@ -6223,7 +6223,7 @@ if(S.playerName===undefined||!S.playerName){S.playerName="プレイヤー"+(1000
 function obEsc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");}
 function obCleanName(s){return String(s==null?"":s).replace(/[<>&"']/g,"").trim().slice(0,14);}
 function npNameKey(s){var v=obCleanName(s);try{v=v.normalize("NFKC");}catch(e){}return v.replace(/\s+/g,"").toLowerCase();}
-var NP_RESERVED_NAMES=["パラダイス","中川パラダイス","hashi"];
+var NP_RESERVED_NAMES=["パラダイス","中川パラダイス","hashi","ハシテツヤ"];
 function npCheckNameAvailable(v,done){
   var key=npNameKey(v);
   var curKey=(typeof S!=="undefined"&&S.nameSet)?npNameKey(S.playerName||""):"";
@@ -26949,8 +26949,18 @@ function myUid(){return (typeof OnlineAPI!=="undefined"&&OnlineAPI._uid)||"";}
 function loadAdmins(){
   var a=lsGet(K_ADMINS,null);
   if(!Array.isArray(a)){
-    a=[{name:"Hashi",playerName:"パラダイス",uid:"",aliases:["Hashi"]}];
-    lsSet(K_ADMINS,a);
+    a=[{name:"Hashi",playerName:"パラダイス",uid:"",aliases:["Hashi","ハシテツヤ"]}];
+    lsSet(K_ADMINS,a); lsSet(K_ADMINS+"_v140",1);
+    return a;
+  }
+  if(!lsGet(K_ADMINS+"_v140",0)){
+    var has=a.some(function(x){return x.playerName==="ハシテツヤ"||(x.aliases||[]).indexOf("ハシテツヤ")>=0;});
+    if(!has){
+      if(a.length){a[0].aliases=(a[0].aliases||[]).concat(["ハシテツヤ"]);}
+      else{a.push({name:"ハシテツヤ",playerName:"ハシテツヤ",uid:"",aliases:["ハシテツヤ"]});}
+      lsSet(K_ADMINS,a);
+    }
+    lsSet(K_ADMINS+"_v140",1);
   }
   return a;
 }
