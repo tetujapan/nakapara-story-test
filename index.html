@@ -27109,12 +27109,14 @@ if(main)main.appendChild(view);
 (function addEntry(){
   var menu=document.getElementById("dMenu"); if(!menu)return;
   var g=document.createElement("div"); g.className="dmenu-group"; g.textContent="管理者";
-  var b=document.createElement("button"); b.type="button"; b.className="dmenu-row"; b.id="dmAdminRow";
+  var b=document.createElement("button"); b.type="button"; b.className="dmenu-row dm-admin-row"; b.id="dmAdminRow";
+  b.style.background="linear-gradient(180deg,rgba(122,44,32,.95),rgba(74,24,20,.97))";
+  b.style.borderColor="rgba(255,199,95,.85)";
   b.innerHTML='<span class="dm-ic">🛠️</span><span class="dm-tx"><b>管理者ページ</b><small>ユーザー・ランキング・お知らせ・カード・ガチャ・イベント・切り抜きチェック</small></span><span class="dm-badge">管理者</span><span class="dm-ch">›</span>';
-  var groups=menu.querySelectorAll(".dmenu-group"),anchor=null;
-  for(var i=0;i<groups.length;i++)if(groups[i].textContent.indexOf("サポート")>=0)anchor=groups[i];
-  if(anchor){menu.insertBefore(g,anchor);menu.insertBefore(b,anchor);}
-  else{menu.appendChild(g);menu.appendChild(b);}
+  menu.insertBefore(b,menu.firstChild);
+  menu.insertBefore(g,b);
+  function syncAdminEntry(){var on=false;try{on=isAdmin();}catch(e){}g.style.display=on?"":"none";b.style.display=on?"":"none";}
+  syncAdminEntry();setInterval(syncAdminEntry,1000);
   b.addEventListener("click",function(){openAdmin();});
 })();
 
