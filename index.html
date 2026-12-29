@@ -239,7 +239,7 @@ body{background:#180a24;margin:0}
 <div id="npSplash" role="status" aria-label="読み込み中">
   <div class="np-splash-hero"><img class="np-splash-girl np-girl-l" src="assets/sd3_momona.webp" alt="桃川ももな"><img class="np-splash-para" src="assets/paradise_official_v2.webp" alt="中川パラダイス"><img class="np-splash-girl np-girl-r" src="assets/sd3_akari.webp" alt="藤川あかり"></div>
   <!-- バージョン表示：更新のたびにここの番号を1つ上げ、MENU内「バージョン情報」も同じ番号に揃えること。画面最上部はヘッダーに隠れるので、必ずロゴの上のこの位置に置くこと -->
-  <div class="np-splash-version">バージョン v141</div>
+  <div class="np-splash-version">バージョン v142</div>
   <div class="np-splash-logo">PARA<b>BASE</b></div>
   <div class="np-splash-sub">MULTI-ENDING STORY GAME ・ 試作版</div>
   <div class="np-splash-track"><i id="npSplashBar"></i></div>
@@ -2797,7 +2797,7 @@ img{-webkit-user-drag:none}
 
 <div class="view on" id="v-home">
   <div class="stage-home pat-a">
-    <div class="ticker"><span class="tk-tag" role="img" aria-label="中川パラダイスからのお知らせ"><img src="assets/paradise_official_v2.webp" alt=""></span><span class="tk-tx"><span class="tk-scroll">11月28日 パラダイス撮影会 連動ピックアップ開催中 ― ももな限定カードが登場</span></span><button type="button" class="hero-mode-btn" id="heroModeBtn" aria-label="アップ表示中。タップで全身表示に切り替え"><span class="hm-a on">アップ</span><span class="hm-b">全身</span></button></div>
+    <div class="ticker"><span class="tk-tx"><span class="tk-scroll">11月28日 パラダイス撮影会 連動ピックアップ開催中 ― ももな限定カードが登場 ― 名前と進行状況はこの端末に保存されます。ブラウザを閉じても消えません。機種変更やデータ削除に備える場合は、MENUの『アカウント』からメール登録してください。</span></span><button type="button" class="hero-mode-btn" id="heroModeBtn" aria-label="アップ表示中。タップで全身表示に切り替え"><span class="hm-a on">アップ</span><span class="hm-b">全身</span></button></div>
     <div class="hero-area">
       <img class="bgimg" src="assets/stage_bg.webp" alt="">
       <div id="collage"></div>
@@ -4456,7 +4456,7 @@ img{-webkit-user-drag:none}
         <div class="legal"><h3>バージョン情報</h3>
         <table class="legal-tbl">
           <tr><th>アプリ名</th><td>PARABASE</td></tr>
-          <tr><th>バージョン</th><td>試作版（Prototype）v141</td></tr>
+          <tr><th>バージョン</th><td>試作版（Prototype）v142</td></tr>
           <tr><th>運営</th><td>合同会社なかよしパラダイス</td></tr>
           <tr><th>対応環境</th><td>スマートフォン向けブラウザ</td></tr>
         </table>
@@ -23353,7 +23353,7 @@ window.__fxShichuOf=shichu; window.__fxKimonOf=kimon; window.__fxSkScoreOf=skSco
       +'<span style="font-size:10.5px;font-weight:900;letter-spacing:.3em;color:var(--gold)">PLAYER NAME</span>'
       +'<h3 style="font-size:19px;margin:5px 0 6px">'+(mandatory?"プレイヤー名を登録してください":"プレイヤー名の変更")+'</h3>'
       +'<p class="note" style="margin:0">ランキングとオンライン対戦で表示される、あなたの名前です（14文字まで）。</p>'
-      +(mandatory?'<p class="note" style="margin:4px 0 0">名前を教えてね！登録するとゲームをはじめられるよ。</p>':"")
+      +(mandatory?'<p class="note" style="margin:4px 0 0">名前を教えてね！登録するとゲームをはじめられるよ。</p><p class="note" style="margin:8px 2px 0;text-align:left;line-height:1.6">名前と進行状況はこの端末に保存されます。ブラウザを閉じても消えません。機種変更やデータ削除に備える場合は、MENUの『アカウント』からメール登録してください。</p>':"")
       +'</div>'
       +'<input class="ob-nameinput" id="pnNameInput" type="text" maxlength="14" value="'+obEsc(cur)+'" placeholder="名前を入力してください" autocomplete="off">'
       +'<div class="btnrow"><button type="button" class="btn gold" id="pnNameSave" style="flex:1">'+(mandatory?"この名前ではじめる":"この名前に変更する")+'</button>'
@@ -26947,7 +26947,7 @@ if(typeof formTap==="function"){
 var K_ADMINS="parabase_admins_v1",K_NOTICE="parabase_admin_notice_v1",
     K_PICKUP="parabase_admin_pickup_v1",K_GRANTS="parabase_admin_grants_v1",
     K_CLAIMED="parabase_admin_grants_claimed_v1",K_CUTNG="parabase_admin_cutng_v1";
-var DEFAULT_NOTICE="11月28日 パラダイス撮影会 連動ピックアップ開催中 ― ももな限定カードが登場";
+var DEFAULT_NOTICE="11月28日 パラダイス撮影会 連動ピックアップ開催中 ― ももな限定カードが登場 ― 名前と進行状況はこの端末に保存されます。ブラウザを閉じても消えません。機種変更やデータ削除に備える場合は、MENUの『アカウント』からメール登録してください。";
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -27296,7 +27296,7 @@ function panelNotice(){
   var n=lsGet(K_NOTICE,null);
   var cur=(n&&n.text)?n.text:DEFAULT_NOTICE;
   return '<h3>📢 お知らせ管理</h3><p class="adm-note">ホーム上部のティッカー文言を編集します。保存するとこの端末のホームにすぐ反映されます。</p>'
-    +'<textarea class="adm-ta" id="admNoticeTx" maxlength="120">'+esc(cur)+'</textarea>'
+    +'<textarea class="adm-ta" id="admNoticeTx" maxlength="240">'+esc(cur)+'</textarea>'
     +'<div class="adm-preview">📢 <span id="admNoticePrev">'+esc(cur)+'</span></div>'
     +(n&&n.at?'<p class="adm-note">前回保存：'+esc(fmtDate(n.at))+'（'+esc(n.by||"")+'）</p>':"")
     +'<div class="adm-row"><button type="button" class="adm-btn gold" id="admNoticeSave" style="flex:1">保存して反映</button>'
